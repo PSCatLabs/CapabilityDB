@@ -23,7 +23,8 @@ pub struct Progress {
 /// already hold the verified model (then nothing is downloaded).
 ///
 /// Files are checked in a temporary folder beside `dir` and moved into place
-/// together, so `dir` never holds part of a model. No token is read or sent.
+/// together, so `dir` never holds part of a model. No token is read or sent, and the user
+/// agent is the HTTP library's. A proxy set in the environment is used.
 pub fn fetch(dir: &Path, progress: &mut dyn FnMut(Progress)) -> Result<(), ModelError> {
     let agent = agent();
     fetch_from(dir, &FILES, &|file| open(&agent, file), progress)

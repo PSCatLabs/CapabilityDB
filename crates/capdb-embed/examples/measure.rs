@@ -1,6 +1,7 @@
 //! Times the model on this machine:
-//! `cargo run --release -p capdb-embed --example measure -- <model folder> [query]`
-//! With `query` it stops after the queries, to see the memory of a search.
+//! `cargo run --release -p capdb-embed --example measure -- <model folder> [query|batch]`
+//!
+//! `query` or `batch` stops after that part, to see its peak memory.
 
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
@@ -38,7 +39,8 @@ fn main() {
     };
     let (short, medium, long) = (documents(32), documents(128), documents(512));
     report("query", 200, || drop(model.embed_query(query).unwrap()));
-    if std::env::args_os().nth(2).is_some() {
+    let stop_after = std::env::args().nth(2).unwrap_or_default();
+    if stop_after == "query" {
         return;
     }
     report("32 documents of 32 tokens", 20, || {
@@ -51,6 +53,9 @@ fn main() {
         drop(model.embed_documents(&long).unwrap())
     });
 
+    if stop_after == "batch" {
+        return;
+    }
     let path = dir.join("model.safetensors");
     let bytes = std::fs::read(&path).unwrap();
     report("reading the weights", 10, || {
