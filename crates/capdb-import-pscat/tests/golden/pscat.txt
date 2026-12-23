@@ -1,0 +1,148 @@
+resource builtin/font | postscript-library | Built-in fonts | no licence | >=0.8.0, <0.10.0
+resource builtin/operator | postscript-library | Built-in operators | no licence | >=0.8.0, <0.10.0
+resource example/family_tree | example | Family Tree | CC0-1.0 | >=0.8.0, <0.10.0
+resource example/hortus | example | Hortus Machinalis | CC0-1.0 AND (MIT OR Apache-2.0) | >=0.8.0, <0.10.0
+resource example/paintkit_wash_demo | example | Paintkit — watercolor washes, edge pooling and paper grain | CC0-1.0 | >=0.8.0, <0.10.0
+resource library/artkit | postscript-library | artkit | MIT OR Apache-2.0 | >=0.8.0, <0.10.0
+resource library/aspect | postscript-library | aspect | MIT OR Apache-2.0 | >=0.7.0, <0.10.0
+resource library/fonts/neon | postscript-library | fonts/neon | MIT OR Apache-2.0 | >=0.8.0, <0.10.0
+resource library/functional | postscript-library | functional | MIT OR Apache-2.0 | >=0.7.0, <0.10.0
+resource library/graph | postscript-library | graph | MIT OR Apache-2.0 | >=0.6.0, <0.10.0
+resource library/paintkit | postscript-library | paintkit | MIT OR Apache-2.0 | >=0.8.0, <0.10.0
+resource library/styles/toon | postscript-library | styles/toon | MIT OR Apache-2.0 | >=0.8.0, <0.10.0
+resource skill/functional-postscript | skill | functional-postscript | MIT OR Apache-2.0 | >=0.7.0, <0.10.0
+resource skill/psviz | skill | psviz | MIT OR Apache-2.0 | >=0.8.0, <0.10.0
+record builtin/font#Courier | Courier and 1 more (built-in fonts) | - | 17w | Courier Courier-Bold
+record builtin/font#Symbol | Symbol (built-in font) | - | 14w | Symbol
+record builtin/operator#kernelimage | kernelimage (built-in operator) | - | 64w | kernelimage
+record builtin/operator#readreals | readreals (built-in operator) | - | 100w | readreals
+record example/family_tree#about | Family Tree | gallery/family_tree.ps:7-18 | 117w | 
+record example/family_tree#summary | Family Tree | gallery/family_tree.ps | 167w | family_tree
+record example/hortus#about | Hortus Machinalis | gallery/hortus.ps:6-18 | 105w | 
+record example/hortus#summary | Hortus Machinalis | gallery/hortus.ps | 76w | hortus
+record example/paintkit_wash_demo#about | Paintkit — watercolor washes, edge pooling and paper grain | examples/paintkit_wash_demo.ps:6-19 | 112w | 
+record example/paintkit_wash_demo#summary | Paintkit — watercolor washes, edge pooling and paper grain | examples/paintkit_wash_demo.ps | 29w | paintkit_wash_demo
+record library/artkit#about | artkit: a toolkit for generative art in PostScript | lib/artkit.ps:6-31 | 241w | 
+record library/artkit#about/2 | artkit: a toolkit for generative art in PostScript | lib/artkit.ps:32-54 | 269w | 
+record library/artkit#about/3 | artkit: a toolkit for generative art in PostScript | lib/artkit.ps:56-60 | 52w | 
+record library/artkit#carnival | carnival (artkit palette) | lib/artkit.ps:114-114 | 11w | carnival
+record library/artkit#chance | chance (artkit procedure) | lib/artkit.ps:66-66 | 11w | chance
+record library/artkit#contents | artkit: what it provides | - | 165w | 
+record library/artkit#dusk | dusk (artkit palette) | lib/artkit.ps:106-106 | 13w | dusk
+record library/artkit#ember | ember (artkit palette) | lib/artkit.ps:108-108 | 12w | ember
+record library/artkit#frnd | frnd (artkit procedure) | lib/artkit.ps:67-67 | 10w | frnd
+record library/artkit#jit | jit (artkit procedure) | lib/artkit.ps:71-71 | 25w | jit
+record library/artkit#meadow | meadow (artkit palette) | lib/artkit.ps:112-112 | 14w | meadow
+record library/artkit#mix3 | mix3 (artkit procedure) | lib/artkit.ps:82-82 | 17w | mix3
+record library/artkit#nocturne | nocturne (artkit palette) | lib/artkit.ps:118-118 | 12w | nocturne
+record library/artkit#oneof | oneof (artkit procedure) | lib/artkit.ps:77-77 | 14w | oneof
+record library/artkit#pal | pal (artkit procedure) | lib/artkit.ps:124-124 | 13w | pal
+record library/artkit#palpick | palpick (artkit procedure) | lib/artkit.ps:125-125 | 15w | palpick
+record library/artkit#parchment | parchment (artkit palette) | lib/artkit.ps:116-116 | 18w | parchment
+record library/artkit#shade | shade (artkit procedure) | lib/artkit.ps:90-90 | 20w | shade
+record library/artkit#stone | stone (artkit palette) | lib/artkit.ps:120-120 | 8w | stone
+record library/artkit#summary | artkit | - | 7w | artkit lib/artkit.ps
+record library/artkit#tide | tide (artkit palette) | lib/artkit.ps:110-110 | 13w | tide
+record library/aspect#about | aspect: Functional PostScript — explicit procedure advice | lib/aspect.ps:10-12 | 30w | 
+record library/aspect#aop-after | aop-after (aspect procedure) | lib/aspect.ps:20-23 | 20w | aop-after
+record library/aspect#aop-around | aop-around (aspect procedure) | lib/aspect.ps:27-30 | 22w | aop-around
+record library/aspect#aop-before | aop-before (aspect procedure) | lib/aspect.ps:14-17 | 20w | aop-before
+record library/aspect#aop-count | aop-count (aspect procedure) | lib/aspect.ps:58-61 | 20w | aop-count
+record library/aspect#aop-trace | aop-trace (aspect procedure) | lib/aspect.ps:80-83 | 19w | aop-trace
+record library/aspect#aop-wrap-def | aop-wrap-def (aspect procedure) | lib/aspect.ps:103-106 | 22w | aop-wrap-def
+record library/aspect#contents | aspect: what it provides | - | 68w | 
+record library/aspect#summary | aspect | - | 6w | aspect lib/aspect.ps
+record library/fonts/neon#Neon | Neon (fonts/neon type3 face) | lib/fonts/neon.ps:192-192 | 28w | Neon
+record library/fonts/neon#about | fonts/neon: /Neon, glass-tube capitals | lib/fonts/neon.ps:6-22 | 134w | 
+record library/fonts/neon#summary | fonts/neon | - | 3w | fonts/neon neon lib/fonts/neon.ps
+record library/functional#about | functional: Functional PostScript — explicit quotations and array combinators | lib/functional.ps:4-7 | 38w | 
+record library/functional#contents | functional: what it provides | - | 174w | 
+record library/functional#fp-compose | fp-compose (functional procedure) | lib/functional.ps:45-48 | 19w | fp-compose
+record library/functional#fp-curry | fp-curry (functional procedure) | lib/functional.ps:58-61 | 21w | fp-curry
+record library/functional#fp-dip | fp-dip (functional procedure) | lib/functional.ps:71-74 | 16w | fp-dip
+record library/functional#fp-each | fp-each (functional procedure) | lib/functional.ps:226-229 | 21w | fp-each
+record library/functional#fp-field | fp-field (functional procedure) | lib/functional.ps:243-246 | 23w | fp-field
+record library/functional#fp-filter | fp-filter (functional procedure) | lib/functional.ps:210-213 | 23w | fp-filter
+record library/functional#fp-fold | fp-fold (functional procedure) | lib/functional.ps:218-221 | 20w | fp-fold
+record library/functional#fp-keep | fp-keep (functional procedure) | lib/functional.ps:235-238 | 18w | fp-keep
+record library/functional#fp-map | fp-map (functional procedure) | lib/functional.ps:194-197 | 23w | fp-map
+record library/functional#fp-map-indexed | fp-map-indexed (functional procedure) | lib/functional.ps:202-205 | 21w | fp-map-indexed
+record library/functional#fp-map2 | fp-map2 (functional procedure) | lib/functional.ps:282-285 | 18w | fp-map2
+record library/functional#fp-range | fp-range (functional procedure) | lib/functional.ps:258-261 | 13w | fp-range
+record library/functional#fp-sort | fp-sort (functional procedure) | lib/functional.ps:365-368 | 16w | fp-sort
+record library/functional#fp-sort-by | fp-sort-by (functional procedure) | lib/functional.ps:349-352 | 18w | fp-sort-by
+record library/functional#fp-zip | fp-zip (functional procedure) | lib/functional.ps:268-271 | 15w | fp-zip
+record library/functional#summary | functional | - | 8w | functional lib/functional.ps
+record library/graph#about | graph: 2D/3D function-graphing procedures for pscat | lib/graph.ps:6-25 | 163w | 
+record library/graph#about/2 | graph: 2D/3D function-graphing procedures for pscat | lib/graph.ps:27-45 | 192w | 
+record library/graph#about/3 | graph: 2D/3D function-graphing procedures for pscat | lib/graph.ps:47-57 | 95w | 
+record library/graph#axes | axes (graph definition) | lib/graph.ps:121-121 | 40w | axes
+record library/graph#axes3 | axes3 (graph definition) | lib/graph.ps:213-213 | 14w | axes3
+record library/graph#glineto | glineto (graph definition) | lib/graph.ps:77-77 | 3w | glineto
+record library/graph#gmapx | gmapx (graph definition) | lib/graph.ps:73-73 | 6w | gmapx
+record library/graph#gmapy | gmapy (graph definition) | lib/graph.ps:74-74 | 6w | gmapy
+record library/graph#gmoveto | gmoveto (graph definition) | lib/graph.ps:76-76 | 3w | gmoveto
+record library/graph#plotfn | plotfn (graph definition) | lib/graph.ps:85-85 | 6w | plotfn
+record library/graph#plotparam | plotparam (graph definition) | lib/graph.ps:95-95 | 6w | plotparam
+record library/graph#plotpolar | plotpolar (graph definition) | lib/graph.ps:105-105 | 6w | plotpolar
+record library/graph#plotsurface | plotsurface (graph definition) | lib/graph.ps:199-199 | 10w | plotsurface
+record library/graph#project3 | project3 (graph definition) | lib/graph.ps:161-161 | 7w | project3
+record library/graph#setframe | setframe (graph definition) | lib/graph.ps:66-66 | 10w | setframe
+record library/graph#setview | setview (graph definition) | lib/graph.ps:155-155 | 8w | setview
+record library/graph#summary | graph | - | 5w | graph lib/graph.ps
+record library/graph#surfacecol | surfacecol (graph definition) | lib/graph.ps:189-189 | 7w | surfacecol
+record library/graph#surfacerow | surfacerow (graph definition) | lib/graph.ps:179-179 | 54w | surfacerow
+record library/paintkit#about | paintkit: pressure-sensitive ribbon strokes for artkit | lib/paintkit.ps:6-34 | 210w | 
+record library/paintkit#about/2 | paintkit: pressure-sensitive ribbon strokes for artkit | lib/paintkit.ps:36-46 | 94w | 
+record library/paintkit#pkwash | pkwash (paintkit procedure) | lib/paintkit.ps:77-89 | 203w | pkwash
+record library/paintkit#pkwash/2 | pkwash (paintkit procedure) | lib/paintkit.ps:77-89 | 22w | pkwash
+record library/paintkit#summary | paintkit | - | 5w | paintkit lib/paintkit.ps
+record library/styles/toon#about | styles/toon: flat color, fat outlines, and comic furniture for artkit | lib/styles/toon.ps:6-31 | 210w | 
+record library/styles/toon#bubble | bubble (styles/toon procedure) | lib/styles/toon.ps:71-71 | 21w | bubble
+record library/styles/toon#burst | burst (styles/toon procedure) | lib/styles/toon.ps:53-53 | 19w | burst
+record library/styles/toon#celfill | celfill (styles/toon procedure) | lib/styles/toon.ps:44-44 | 32w | celfill
+record library/styles/toon#contents | styles/toon: what it provides | - | 126w | 
+record library/styles/toon#dotfill | dotfill (styles/toon procedure) | lib/styles/toon.ps:133-133 | 18w | dotfill
+record library/styles/toon#dripbox | dripbox (styles/toon procedure) | lib/styles/toon.ps:168-168 | 26w | dripbox
+record library/styles/toon#eye | eye (styles/toon procedure) | lib/styles/toon.ps:152-152 | 15w | eye
+record library/styles/toon#latenight | latenight (styles/toon palette) | lib/styles/toon.ps:35-35 | 8w | latenight
+record library/styles/toon#pastelpop | pastelpop (styles/toon palette) | lib/styles/toon.ps:37-37 | 7w | pastelpop
+record library/styles/toon#saturday | saturday (styles/toon palette) | lib/styles/toon.ps:33-33 | 8w | saturday
+record library/styles/toon#speedlines | speedlines (styles/toon procedure) | lib/styles/toon.ps:111-111 | 17w | speedlines
+record library/styles/toon#summary | styles/toon | - | 9w | styles/toon toon lib/styles/toon.ps
+record library/styles/toon#tnink | tnink (styles/toon dial) | lib/styles/toon.ps:40-40 | 16w | tnink
+record skill/functional-postscript#bending-shapes-lib-warp-ps | functional-postscript > Functional PostScript > Bending shapes (lib/warp.ps) | SKILL.md:80-88 | 74w | 
+record skill/functional-postscript#functional-postscript | functional-postscript > Functional PostScript | SKILL.md:7-11 | 26w | 
+record skill/functional-postscript#mistakes-to-avoid | functional-postscript > Functional PostScript > Mistakes to avoid | SKILL.md:58-78 | 165w | 
+record skill/functional-postscript#summary | functional-postscript | - | 61w | functional-postscript
+record skill/functional-postscript#the-calls | functional-postscript > Functional PostScript > The calls | SKILL.md:13-34 | 243w | 
+record skill/functional-postscript#the-calls/2 | functional-postscript > Functional PostScript > The calls | SKILL.md:35-37 | 45w | 
+record skill/functional-postscript#the-pattern | functional-postscript > Functional PostScript > The pattern | SKILL.md:39-56 | 106w | 
+record skill/psviz#clean-bar-chart-paper-clean-function-plot-paper | psviz — paper-ready charts with pscat > Minimal templates > Clean bar chart (paper); Clean function plot (paper) | SKILL.md:81-99 | 65w | 
+record skill/psviz#clean-line-chart-paper | psviz — paper-ready charts with pscat > Minimal templates > Clean line chart (paper) | SKILL.md:69-79 | 46w | 
+record skill/psviz#dataviz-ps | psviz — paper-ready charts with pscat > Calling conventions > dataviz.ps | SKILL.md:45-65 | 187w | 
+record skill/psviz#graph-ps | psviz — paper-ready charts with pscat > Calling conventions > graph.ps | SKILL.md:25-43 | 143w | 
+record skill/psviz#paper-checklist | psviz — paper-ready charts with pscat > Paper checklist | SKILL.md:109-116 | 154w | 
+record skill/psviz#pitfalls | psviz — paper-ready charts with pscat > Pitfalls | SKILL.md:101-107 | 144w | 
+record skill/psviz#psviz-paper-ready-charts-with-pscat | psviz — paper-ready charts with pscat | SKILL.md:7-9 | 80w | 
+record skill/psviz#summary | psviz | - | 19w | psviz
+record skill/psviz#when-to-use-which | psviz — paper-ready charts with pscat > When to use which | SKILL.md:11-21 | 108w | 
+content example/family_tree | gallery/family_tree.ps | application/postscript text
+content example/hortus | gallery/hortus.ps | application/postscript text
+content example/paintkit_wash_demo | examples/paintkit_wash_demo.ps | application/postscript text
+content library/artkit | lib/artkit.ps | application/postscript text
+content library/aspect | lib/aspect.ps | application/postscript text
+content library/fonts/neon | lib/fonts/neon.ps | application/postscript text
+content library/functional | lib/functional.ps | application/postscript text
+content library/graph | lib/graph.ps | application/postscript text
+content library/paintkit | lib/paintkit.ps | application/postscript text
+content library/styles/toon | lib/styles/toon.ps | application/postscript text
+content skill/functional-postscript | SKILL.md | text/markdown text
+content skill/psviz | SKILL.md | text/markdown text
+edge example/family_tree | ExampleOf | library/functional | Declared | gallery/family_tree.ps:20 (lib/functional.ps) run
+edge example/paintkit_wash_demo | ExampleOf | library/artkit | Declared | examples/paintkit_wash_demo.ps:21 (lib/artkit.ps) run
+edge example/paintkit_wash_demo | ExampleOf | library/paintkit | Declared | examples/paintkit_wash_demo.ps:22 (lib/paintkit.ps) run
+edge library/aspect | DependsOn | library/functional | Declared | lib/aspect.ps:4 @requires
+edge library/paintkit | DependsOn | library/artkit | Declared | lib/paintkit.ps:17 @requires
+edge library/styles/toon | DependsOn | library/artkit | Inferred | pscat --capabilities, load of bubble
+sha256 49ad0c74bab2a28ddcdd59ff6a4991b298dcb44d435b0ba447db10ada51251a8
