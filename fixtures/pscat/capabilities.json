@@ -1,0 +1,614 @@
+{
+ "capabilities": [
+  {
+   "availability": "builtin",
+   "description": "Bundled standard-35 face; resolves identically everywhere, wasm included.",
+   "example": "/Name findfont 24 scalefont setfont",
+   "kind": "font",
+   "load": "",
+   "name": "Courier",
+   "parameters": [],
+   "source": "fonts/"
+  },
+  {
+   "availability": "builtin",
+   "description": "Bundled standard-35 face; resolves identically everywhere, wasm included.",
+   "example": "/Name findfont 24 scalefont setfont",
+   "kind": "font",
+   "load": "",
+   "name": "Courier-Bold",
+   "parameters": [],
+   "source": "fonts/"
+  },
+  {
+   "availability": "library",
+   "description": "Letters as bent glass tube: each stroke drawn five times, wide-and-dim to thin-and-overdriven, for a pure-overdraw glow. Best on a near-black ground.",
+   "example": "/Neon findfont 90 scalefont setfont",
+   "kind": "type3_face",
+   "load": "(lib/fonts/neon.ps) run",
+   "name": "Neon",
+   "parameters": [],
+   "source": "lib/fonts/neon.ps"
+  },
+  {
+   "availability": "builtin",
+   "description": "findfont alias for the bundled standard-35 face StandardSymbolsPS.",
+   "example": "/Name findfont 24 scalefont setfont",
+   "kind": "font",
+   "load": "",
+   "name": "Symbol",
+   "parameters": [],
+   "source": "fonts/"
+  },
+  {
+   "availability": "library",
+   "description": "Return a wrapper that runs advice after normal target return.",
+   "example": "{ 2 mul } { (leave\\n) print } aop-after",
+   "kind": "procedure",
+   "load": "(lib/functional.ps) run (lib/aspect.ps) run",
+   "name": "aop-after",
+   "parameters": [],
+   "source": "lib/aspect.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Capture a target quotation for advice to invoke explicitly with exec.",
+   "example": "{ 2 mul } { exec 1 add } aop-around",
+   "kind": "procedure",
+   "load": "(lib/functional.ps) run (lib/aspect.ps) run",
+   "name": "aop-around",
+   "parameters": [],
+   "source": "lib/aspect.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Return a wrapper that runs advice before the captured target.",
+   "example": "{ 2 mul } { (enter\\n) print } aop-before",
+   "kind": "procedure",
+   "load": "(lib/functional.ps) run (lib/aspect.ps) run",
+   "name": "aop-before",
+   "parameters": [],
+   "source": "lib/aspect.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Count attempted target entries in an explicit mutable /Calls dictionary.",
+   "example": "{ 2 mul } << /Calls 0 >> aop-count",
+   "kind": "procedure",
+   "load": "(lib/functional.ps) run (lib/aspect.ps) run",
+   "name": "aop-count",
+   "parameters": [],
+   "source": "lib/aspect.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Print enter and normal-return leave lines around a captured quotation.",
+   "example": "3 { 2 mul } (double) aop-trace exec",
+   "kind": "procedure",
+   "load": "(lib/functional.ps) run (lib/aspect.ps) run",
+   "name": "aop-trace",
+   "parameters": [],
+   "source": "lib/aspect.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Replace a name's current meaning with a decorated version, in currentdict.",
+   "example": "/square {dup mul} def /square {(square) aop-trace} aop-wrap-def 3 square",
+   "kind": "procedure",
+   "load": "(lib/functional.ps) run (lib/aspect.ps) run",
+   "name": "aop-wrap-def",
+   "parameters": [],
+   "source": "lib/aspect.ps"
+  },
+  {
+   "availability": "library",
+   "description": "A speech bubble with the tail apex at a given point.",
+   "example": "x y w h r tx ty bubble -",
+   "kind": "procedure",
+   "load": "(lib/artkit.ps) run (lib/styles/toon.ps) run",
+   "name": "bubble",
+   "parameters": [],
+   "source": "lib/styles/toon.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Appends a jagged POW-style star to the current path (celfill it).",
+   "example": "cx cy r1 r2 n burst -",
+   "kind": "procedure",
+   "load": "(lib/artkit.ps) run (lib/styles/toon.ps) run",
+   "name": "burst",
+   "parameters": [],
+   "source": "lib/styles/toon.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Saturated hue wheel (red/gold/blue/green/violet) — no lightness order.",
+   "example": "/carnival palpick",
+   "kind": "palette",
+   "load": "(lib/artkit.ps) run",
+   "name": "carnival",
+   "parameters": [],
+   "source": "lib/artkit.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Flat-fills the current path and adds a fat ink outline at a given width — the foundation everything else in this pack is built on.",
+   "example": "[r g b] w celfill -",
+   "kind": "procedure",
+   "load": "(lib/artkit.ps) run (lib/styles/toon.ps) run",
+   "name": "celfill",
+   "parameters": [],
+   "source": "lib/styles/toon.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Random integer, seeded by srand.",
+   "example": "n chance -> int  (0..n-1)",
+   "kind": "procedure",
+   "load": "(lib/artkit.ps) run",
+   "name": "chance",
+   "parameters": [],
+   "source": "lib/artkit.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Halftone dots (current color) clipped to the current path — the path survives.",
+   "example": "pitch r dotfill -",
+   "kind": "procedure",
+   "load": "(lib/artkit.ps) run (lib/styles/toon.ps) run",
+   "name": "dotfill",
+   "parameters": [],
+   "source": "lib/styles/toon.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Appends a rectangle whose bottom edge melts into n round-tipped drips (celfill it, put a title in it).",
+   "example": "x y w h n dripbox -",
+   "kind": "procedure",
+   "load": "(lib/artkit.ps) run (lib/styles/toon.ps) run",
+   "name": "dripbox",
+   "parameters": [],
+   "source": "lib/styles/toon.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Twilight: deep indigo through plum to a warm amber glow.",
+   "example": "/dusk palpick",
+   "kind": "palette",
+   "load": "(lib/artkit.ps) run",
+   "name": "dusk",
+   "parameters": [],
+   "source": "lib/artkit.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Fire embers: near-black through brick red to bright gold.",
+   "example": "/ember palpick",
+   "kind": "palette",
+   "load": "(lib/artkit.ps) run",
+   "name": "ember",
+   "parameters": [],
+   "source": "lib/artkit.ps"
+  },
+  {
+   "availability": "library",
+   "description": "A cartoon eyeball looking toward a given angle.",
+   "example": "cx cy r ang eye -",
+   "kind": "procedure",
+   "load": "(lib/artkit.ps) run (lib/styles/toon.ps) run",
+   "name": "eye",
+   "parameters": [],
+   "source": "lib/styles/toon.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Compose two quotations in left-to-right execution order.",
+   "example": "3 { 1 add } { 2 mul } fp-compose exec",
+   "kind": "procedure",
+   "load": "(lib/functional.ps) run",
+   "name": "fp-compose",
+   "parameters": [],
+   "source": "lib/functional.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Capture one value explicitly and push it before calling a quotation.",
+   "example": "[1 2 3] 10 { add } fp-curry fp-map",
+   "kind": "procedure",
+   "load": "(lib/functional.ps) run",
+   "name": "fp-curry",
+   "parameters": [],
+   "source": "lib/functional.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Execute a quotation below one temporarily hidden operand.",
+   "example": "2 3 /saved { add } fp-dip",
+   "kind": "procedure",
+   "load": "(lib/functional.ps) run",
+   "name": "fp-dip",
+   "parameters": [],
+   "source": "lib/functional.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Visit array values in order for effects, callback x -- with balanced stack.",
+   "example": "[1 2 3] { = } fp-each",
+   "kind": "procedure",
+   "load": "(lib/functional.ps) run",
+   "name": "fp-each",
+   "parameters": [],
+   "source": "lib/functional.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Build a getter quotation for one dictionary key or array index.",
+   "example": "[<< /r 2 >> << /r 5 >>] /r fp-field fp-map",
+   "kind": "procedure",
+   "load": "(lib/functional.ps) run",
+   "name": "fp-field",
+   "parameters": [],
+   "source": "lib/functional.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Select input values in order using a callback x -- boolean.",
+   "example": "[1 2 3 4] { 2 mod 0 eq } fp-filter",
+   "kind": "procedure",
+   "load": "(lib/functional.ps) run",
+   "name": "fp-filter",
+   "parameters": [],
+   "source": "lib/functional.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Left fold with an explicit identity, callback accumulator x -- accumulator.",
+   "example": "[1 2 3] 0 { add } fp-fold",
+   "kind": "procedure",
+   "load": "(lib/functional.ps) run",
+   "name": "fp-fold",
+   "parameters": [],
+   "source": "lib/functional.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Run a quotation on a value, then push that value again.",
+   "example": "[1 2] { length } fp-keep",
+   "kind": "procedure",
+   "load": "(lib/functional.ps) run",
+   "name": "fp-keep",
+   "parameters": [],
+   "source": "lib/functional.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Return a fresh shallow array of one result per input, callback x -- y.",
+   "example": "[1 2 3] { dup mul } fp-map",
+   "kind": "procedure",
+   "load": "(lib/functional.ps) run",
+   "name": "fp-map",
+   "parameters": [],
+   "source": "lib/functional.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Like fp-map, but the callback also receives the index, x i -- y.",
+   "example": "[10 20 30] { mul } fp-map-indexed",
+   "kind": "procedure",
+   "load": "(lib/functional.ps) run",
+   "name": "fp-map-indexed",
+   "parameters": [],
+   "source": "lib/functional.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Map a two-input callback over equal-length arrays in order.",
+   "example": "[1 2] [10 20] { add } fp-map2",
+   "kind": "procedure",
+   "load": "(lib/functional.ps) run",
+   "name": "fp-map2",
+   "parameters": [],
+   "source": "lib/functional.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Return a fresh array of the integers 0 through n-1.",
+   "example": "5 fp-range",
+   "kind": "procedure",
+   "load": "(lib/functional.ps) run",
+   "name": "fp-range",
+   "parameters": [],
+   "source": "lib/functional.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Stable ascending sort of an array of numbers or of strings.",
+   "example": "[3 1 2] fp-sort",
+   "kind": "procedure",
+   "load": "(lib/functional.ps) run",
+   "name": "fp-sort",
+   "parameters": [],
+   "source": "lib/functional.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Stable ascending sort by a computed number or string key.",
+   "example": "[(pear) (fig) (apple)] { length } fp-sort-by",
+   "kind": "procedure",
+   "load": "(lib/functional.ps) run",
+   "name": "fp-sort-by",
+   "parameters": [],
+   "source": "lib/functional.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Pair equal-length arrays element by element into two-element arrays.",
+   "example": "[1 2] [(a) (b)] fp-zip",
+   "kind": "procedure",
+   "load": "(lib/functional.ps) run",
+   "name": "fp-zip",
+   "parameters": [],
+   "source": "lib/functional.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Random real, seeded by srand.",
+   "example": "frnd -> real  (0..1)",
+   "kind": "procedure",
+   "load": "(lib/artkit.ps) run",
+   "name": "frnd",
+   "parameters": [],
+   "source": "lib/artkit.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Random jitter, seeded by srand. An integer j gives an integer; a real j gives a real.",
+   "example": "j jit -> int or real  (-j..j)",
+   "kind": "procedure",
+   "load": "(lib/artkit.ps) run",
+   "name": "jit",
+   "parameters": [],
+   "source": "lib/artkit.ps"
+  },
+  {
+   "availability": "builtin",
+   "description": "pscat extension (#742). Like colorimage, but the data is a per-pixel procedure i j -> c1..cn (components 0..1) that pscat compiles and runs on every core, byte for byte as the interpreter would: ray tracers, fractals, image filters, neural networks. Each pixel gets a fresh dict; uncompilable procedures or pixels fall back to the interpreter. docs/guides/kernels.md.",
+   "example": "width height matrix proc ncomp kernelimage -",
+   "kind": "operator",
+   "load": "",
+   "name": "kernelimage",
+   "parameters": [],
+   "source": "systemdict"
+  },
+  {
+   "availability": "library",
+   "description": "Toon muted late-night rerun tones.",
+   "example": "/latenight palpick",
+   "kind": "palette",
+   "load": "(lib/artkit.ps) run (lib/styles/toon.ps) run",
+   "name": "latenight",
+   "parameters": [],
+   "source": "lib/styles/toon.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Field and flower: olive through grass green to a rose-pink accent.",
+   "example": "/meadow palpick",
+   "kind": "palette",
+   "load": "(lib/artkit.ps) run",
+   "name": "meadow",
+   "parameters": [],
+   "source": "lib/artkit.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Linear interpolation between two [r g b] colors.",
+   "example": "[rgb] [rgb] t mix3 -> r g b",
+   "kind": "procedure",
+   "load": "(lib/artkit.ps) run",
+   "name": "mix3",
+   "parameters": [],
+   "source": "lib/artkit.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Midnight neon: near-black through electric cyan to hot magenta.",
+   "example": "/nocturne palpick",
+   "kind": "palette",
+   "load": "(lib/artkit.ps) run",
+   "name": "nocturne",
+   "parameters": [],
+   "source": "lib/artkit.ps"
+  },
+  {
+   "availability": "library",
+   "description": "A random element of an array, seeded by srand.",
+   "example": "arr oneof -> elem",
+   "kind": "procedure",
+   "load": "(lib/artkit.ps) run",
+   "name": "oneof",
+   "parameters": [],
+   "source": "lib/artkit.ps"
+  },
+  {
+   "availability": "library",
+   "description": "The five-color array for a named mood palette.",
+   "example": "/name pal -> array",
+   "kind": "procedure",
+   "load": "(lib/artkit.ps) run",
+   "name": "pal",
+   "parameters": [],
+   "source": "lib/artkit.ps"
+  },
+  {
+   "availability": "library",
+   "description": "One random color from a named mood palette.",
+   "example": "/name palpick -> r g b",
+   "kind": "procedure",
+   "load": "(lib/artkit.ps) run",
+   "name": "palpick",
+   "parameters": [],
+   "source": "lib/artkit.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Aged paper: cream through tan to a dark sepia ink — runs light to dark.",
+   "example": "/parchment palpick",
+   "kind": "palette",
+   "load": "(lib/artkit.ps) run",
+   "name": "parchment",
+   "parameters": [],
+   "source": "lib/artkit.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Toon soft pastel pink/yellow/mint.",
+   "example": "/pastelpop palpick",
+   "kind": "palette",
+   "load": "(lib/artkit.ps) run (lib/styles/toon.ps) run",
+   "name": "pastelpop",
+   "parameters": [],
+   "source": "lib/styles/toon.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Fills the current path as a translucent watercolor wash: layered passes each with their own wobbled wet boundary, an optional darker rim where pigment pools at the drying edge, and optional granulation. Color comes from whatever the caller already set, and the caller's setalpha multiplies every layer's own alpha, so gsave 0.6 setalpha ... grestore fades a whole wash. Needs pscat's setalpha; falls back to flattening against white elsewhere.",
+   "example": "newpath 200 200 90 0 360 arc closepath << /Alpha 0.3 /Wet 6 /Bloom 0.6 >> pkwash",
+   "kind": "procedure",
+   "load": "(lib/artkit.ps) run (lib/paintkit.ps) run",
+   "name": "pkwash",
+   "parameters": [
+    {
+     "default": null,
+     "description": "[0..1] Per-layer wash strength, 0..1 (default 0.32); multiplied by the caller's setalpha in effect at the call",
+     "name": "Alpha"
+    },
+    {
+     "default": "2",
+     "description": "[count] Translucent passes to build up, hard-capped 1..8",
+     "name": "Layers"
+    },
+    {
+     "default": "2.5",
+     "description": "[points] Peak boundary spread in points -- how far the wet edge wanders off the path",
+     "name": "Wet"
+    },
+    {
+     "default": "0.45",
+     "description": "[0..1] Edge-pooling strength, 0..1, the darker rim a drying wash leaves",
+     "name": "Bloom"
+    },
+    {
+     "default": "Wet*1.5, at least 2",
+     "description": "[points] Rim width in points",
+     "name": "BloomWidth"
+    },
+    {
+     "default": "0",
+     "description": "[0..1] Granulation inside the wash, 0..1 -- seeded pigment speckle",
+     "name": "Grain"
+    },
+    {
+     "default": "/Normal",
+     "description": "[name] /Normal (source-over, order-dependent) or /Multiply (commutative, never lightens)",
+     "name": "Blend"
+    },
+    {
+     "default": "the path's own perimeter/180, clamped to 0.6..4",
+     "description": "[points] Boundary sampling pitch; must be > 0",
+     "name": "Pitch"
+    },
+    {
+     "default": null,
+     "description": "[integer] Integer seed for this wash alone, leaving the caller's rand stream untouched (default: one rand draw from the caller's stream)",
+     "name": "Seed"
+    }
+   ],
+   "source": "lib/paintkit.ps"
+  },
+  {
+   "availability": "builtin (needs a filesystem: absent on wasm; writing also needs --allow-write)",
+   "description": "pscat extension. Loads reals written by writereals (/f64 default or /f32) as an array: (path) n from the start, (path) offset n or (path) offset /all from an element offset, (path) /all to the end, or file n|/all from an open input file's position (which moves past the values). rangecheck if the file is short; limitcheck over the 16M array cap. A path follows the read policy of (path) (r) file; no filesystem on wasm.",
+   "example": "(path) [offset] n|/all [/f32] readreals array | file n|/all [/f32] readreals array",
+   "kind": "operator",
+   "load": "",
+   "name": "readreals",
+   "parameters": [],
+   "source": "systemdict"
+  },
+  {
+   "availability": "library",
+   "description": "Toon Saturday-morning primaries: red/gold/sky blue.",
+   "example": "/saturday palpick",
+   "kind": "palette",
+   "load": "(lib/artkit.ps) run (lib/styles/toon.ps) run",
+   "name": "saturday",
+   "parameters": [],
+   "source": "lib/styles/toon.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Darkens (k<1) or lifts toward white (k>1) an [r g b] color.",
+   "example": "[rgb] k shade -> r g b",
+   "kind": "procedure",
+   "load": "(lib/artkit.ps) run",
+   "name": "shade",
+   "parameters": [],
+   "source": "lib/artkit.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Ink action lines in an angular sweep.",
+   "example": "cx cy r1 r2 n a0 a1 speedlines -",
+   "kind": "procedure",
+   "load": "(lib/artkit.ps) run (lib/styles/toon.ps) run",
+   "name": "speedlines",
+   "parameters": [],
+   "source": "lib/styles/toon.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Neutral greys, charcoal to near-white.",
+   "example": "/stone palpick",
+   "kind": "palette",
+   "load": "(lib/artkit.ps) run",
+   "name": "stone",
+   "parameters": [],
+   "source": "lib/artkit.ps"
+  },
+  {
+   "availability": "library",
+   "description": "Ocean shallows: deep teal through sea green to pale foam.",
+   "example": "/tide palpick",
+   "kind": "palette",
+   "load": "(lib/artkit.ps) run",
+   "name": "tide",
+   "parameters": [],
+   "source": "lib/artkit.ps"
+  },
+  {
+   "availability": "library",
+   "description": "The outline color celfill and friends ink with.",
+   "example": "/tnink [0.20 0.12 0.30] def   (default near-black)",
+   "kind": "dial",
+   "load": "(lib/artkit.ps) run (lib/styles/toon.ps) run",
+   "name": "tnink",
+   "parameters": [],
+   "source": "lib/styles/toon.ps"
+  }
+ ],
+ "catalog_signature": "e7457d5e4491b0fc",
+ "font_packs": {
+  "available": [
+   "extras",
+   "cjk-thai"
+  ],
+  "installed": [],
+  "overrides": [],
+  "pinned_index": {
+   "sha256": "dc5800e32b4e9be319137c672fdaa2c0fa3993dca9c7dbe5a53477e8b179178d",
+   "tag": "fonts-2026.10"
+  }
+ },
+ "pscat_version": "0.8.0"
+}

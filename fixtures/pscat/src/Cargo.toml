@@ -1,0 +1,13 @@
+[package]
+name = "pscat"
+version = "0.8.0"
+edition = "2024"
+description = "PostScript for precision and imagination: a PostScript and EPS interpreter that renders documents and art to PNG, SVG and PDF"
+# The code is MIT OR Apache-2.0. The OFL-1.1 term covers only the font data
+# compiled in: the Liberation faces (src/font.rs), the URW Symbol/ZapfDingbats
+# faces and lib/typewriter_outlines.ps (derived from Courier Prime). LPPL-1.3c
+# (the GUST Font License) covers the embedded TeX Gyre faces (issue #757).
+# See THIRD_PARTY_NOTICES.md (issue #563).
+license = "(MIT OR Apache-2.0) AND OFL-1.1 AND LPPL-1.3c AND CC-BY-4.0"
+authors = ["Jerome Banks"]
+repository = "https://github.com/PSCatLabs/pscat"

@@ -16,8 +16,9 @@ built on the generic tool, as a collection plus an importer.
 
 ## Status
 
-**Nothing is implemented yet.** The project is in its audit and design phase
-(M0). Work is tracked in the
+**There is no search yet.** The [collection format and its
+importers](docs/collection-format.md) work; the rest is being designed and
+built. Work is tracked in the
 [issues](https://github.com/PSCatLabs/CapabilityDB/issues).
 
 | Milestone | Scope |

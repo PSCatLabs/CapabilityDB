@@ -1,0 +1,348 @@
+%!PS-Adobe-3.0
+%%Title: paintkit.ps — pressure-sensitive ribbon strokes for artkit
+%%Creator: pscat — issue #41, the painterly-brush series' foundation
+%%EndComments
+%
+% Every procedure here is defined `} bind def` (issue #307). Ghostscript
+% looks up each executable name in a procedure body at run time, and
+% those lookups are slow once userdict holds the libraries' several
+% hundred names; `bind` resolves the operators once, when the library
+% loads. The cost: an operator redefined *after* this file loads (a
+% caller's own `/show`, `/rand`, `/fill`) no longer reaches these
+% procedures, and one redefined *before* it loads is left alone, since
+% `bind` only replaces names that are operators at that moment. Names
+% that are not operators (every library procedure, and tunables such as
+% drykit's `dkbudget`) stay late-bound, so overriding those works as
+% before. tests/libbind.rs fails for any procedure added without `bind`.
+% @requires: (lib/artkit.ps) run
+% Prerequisite check (#1455): one line per @requires entry, in order, naming the
+% library to load first. It runs before any `//name` below is scanned and
+% defines nothing. tests/lib_requires_check.rs keeps it in step with that line.
+/walkpath where { pop } { (paintkit needs (lib/artkit.ps) run first) errordict /undefined get exec } ifelse
+
+% A fifth sibling to graph.ps/dataviz.ps/etching.ps/pagekit.ps, but --
+% like pagekit -- it depends on lib/artkit.ps, specifically walkpath
+% (issue #40, the centerline sampler). Load artkit first:
+%
+%   (lib/artkit.ps) run  (lib/paintkit.ps) run
+%
+% What's inside: `pkribbon`, that treats the current path as a
+% centerline and fills a variable-width ribbon along it -- the minimum
+% useful abstraction for a PostScript path as the motion of a physical
+% tool rather than a uniform geometric stroke -- and `pknib` (issue
+% #42), an angled-nib calligraphy preset built on top of it. See
+% `pknib`'s own header, near the end of this file, for its docs.
+%
+% `pkdry` (issue #43) is a dry-bristle preset also built on `pkribbon`:
+% a bounded family of thin offset bristles scattered across the
+% centerline, each broken into ink/no-ink runs by a seeded two-state
+% Markov chain, so the mark ranges from a mostly loaded brush to
+% visibly broken coverage without any raster work. See its own header,
+% after `pknib`'s, for full docs.
+%
+% `pkoil` (issue #45) is a stylized oil-paint preset — layered pressure
+% ribbons and bristle traces suggesting loaded impasto without any 3D
+% height map or fluid simulation. See its own header, after `pkspray`'s,
+% for full docs.
+
+% - [bool0 bool1 ...]   (one flag per subpath, in path order: was it
+% closed with an explicit closepath?)
+% A subpath whose open endpoint merely happens to coincide with its
+% start (a `lineto` back to the exact starting coordinate, a full-circle
+% `arc`, no `closepath`) is not the same thing as a subpath actually
+% closed with `closepath` -- comparing walkpath's start/end stop
+% coordinates can't tell the two apart, so the ribbon has to ask the
+% path itself. `pathforall`'s close proc fires only for a real
+% `closepath` segment, never for coordinates merely matching, so this
+% is authoritative where a coordinate comparison is only a heuristic
+% (Codex review, round 4). Same two-pass shape as artkit's own
+% wkmeasure: emit the previous subpath's flag on each new moveto
+% (skipped on the very first), then once more after the loop for the
+% last subpath.
+%
+% This is also the segment-count bound for the presets that scan before
+% they walk (issue #299). pkribbon, pknib and pkfeather call it ahead of
+% their first walkpath, so walkpath's own bound (artkit's wkmaxsegs,
+% issue #110) cannot fire first. Moveto, lineto and closepath each count
+% one, as in wkmeasure, and a path over wkmaxsegs raises
+% `walkpath-segment-count-exceeds-safety-limit` the moment the count
+% passes it, so the refusal costs 50,000 visits and not the whole path.
+% The scan reads the path before it is flattened, so its count is never
+% more than wkmeasure's: no path walkpath accepts is refused here. The
+% error fires with this procedure's `[` mark and the pathforall operands
+% on the stack, so it clears back to the mark first.
+% @internal
+/pkscanclosed {
+
+% @kind: Procedure
+% @summary: Fills the current path as a translucent watercolor wash: layered passes each with their own wobbled wet boundary, an optional darker rim where pigment pools at the drying edge, and optional granulation. Color comes from whatever the caller already set, and the caller's setalpha multiplies every layer's own alpha, so gsave 0.6 setalpha ... grestore fades a whole wash. Needs pscat's setalpha; falls back to flattening against white elsewhere.
+% @example: newpath 200 200 90 0 360 arc closepath << /Alpha 0.3 /Wet 6 /Bloom 0.6 >> pkwash
+% @param: /Alpha [0..1] Per-layer wash strength, 0..1 (default 0.32); multiplied by the caller's setalpha in effect at the call
+% @param: /Layers [count] Translucent passes to build up, hard-capped 1..8 (default 2)
+% @param: /Wet [points] Peak boundary spread in points -- how far the wet edge wanders off the path (default 2.5)
+% @param: /Bloom [0..1] Edge-pooling strength, 0..1, the darker rim a drying wash leaves (default 0.45)
+% @param: /BloomWidth [points] Rim width in points (default Wet*1.5, at least 2)
+% @param: /Grain [0..1] Granulation inside the wash, 0..1 -- seeded pigment speckle (default 0)
+% @param: /Blend [name] /Normal (source-over, order-dependent) or /Multiply (commutative, never lightens) (default /Normal)
+% @param: /Pitch [points] Boundary sampling pitch; must be > 0 (default the path's own perimeter/180, clamped to 0.6..4)
+% @param: /Seed [integer] Integer seed for this wash alone, leaving the caller's rand stream untouched (default: one rand draw from the caller's stream)
+/pkwash {
+    % Needs its options dict: with an empty stack the `exch def` below would
+    % underflow and leave a name on the stack, naming no missing operand (#947).
+    count 1 lt { pkwash-needs-an-options-dict } if
+    /pwopts exch def
+
+    % Validation runs unconditionally, before the path is looked at --
+    % same doctrine as pkribbon/pkspray above, and for the same reason
+    % (an empty path must still reject a malformed dict). `/key load
+    % xcheck` rejects procedure-valued options: no key here takes one,
+    % and a name bound to a procedure auto-executes on bare reference.
+    /pwalpha pwopts /Alpha 0.32 //pkgetdef exec def
+    /pwalpha load xcheck { pkwash-alpha-must-not-be-a-procedure } if
+    pwalpha 0 lt pwalpha 1 gt or { pkwash-alpha-must-be-0-to-1 } if
+
+    /pwlayers pwopts /Layers 2 //pkgetdef exec def
+    /pwlayers load xcheck { pkwash-layers-must-not-be-a-procedure } if
+    /pwlayers pwlayers truncate cvi def
+    pwlayers 1 lt pwlayers 8 gt or { pkwash-layers-must-be-1-to-8 } if
+
+    /pwwet pwopts /Wet 2.5 //pkgetdef exec def
+    /pwwet load xcheck { pkwash-wet-must-not-be-a-procedure } if
+    pwwet 0 lt { pkwash-wet-must-be-non-negative } if
+
+    /pwbloom pwopts /Bloom 0.45 //pkgetdef exec def
+    /pwbloom load xcheck { pkwash-bloom-must-not-be-a-procedure } if
+    pwbloom 0 lt pwbloom 1 gt or { pkwash-bloom-must-be-0-to-1 } if
+
+    /pwbloomw
+        pwopts /BloomWidth
+        pwwet 1.5 mul dup 2 lt { pop 2 } if
+        //pkgetdef exec
+    def
+    /pwbloomw load xcheck { pkwash-bloomwidth-must-not-be-a-procedure } if
+    pwbloomw 0 le { pkwash-bloomwidth-must-be-positive } if
+
+    /pwgrain pwopts /Grain 0 //pkgetdef exec def
+    /pwgrain load xcheck { pkwash-grain-must-not-be-a-procedure } if
+    pwgrain 0 lt pwgrain 1 gt or { pkwash-grain-must-be-0-to-1 } if
+
+    /pwblend pwopts /Blend /Normal //pkgetdef exec def
+    % The executable-value guard has to come *before* the first bare
+    % `pwblend` reference, not after: a name bound to a procedure
+    % auto-executes on bare reference (pkgetdef's own header documents
+    % the trap), so checking the value first would already have run it.
+    /pwblend load xcheck { pkwash-blend-must-not-be-a-procedure } if
+    pwblend /Normal ne pwblend /Multiply ne and
+        { pkwash-blend-must-be-Normal-or-Multiply } if
+
+    % Seed this wash's own generator before anything draws, so /Seed
+    % and the caller's-stream default reach every later pwrand call
+    % identically.
+    pwopts /Seed known
+        { pwopts /Seed get //pwsrand exec }
+        { rand //pwsrand exec }
+    ifelse
+
+    //pwwarn exec
+
+    % An explicitly supplied /Pitch is validated *here*, before any
+    % traversal: the measurement pass below is O(length/8), and making
+    % malformed input pay for it before being rejected is backwards
+    % (Codex review, PR #109, round 5). Only the *derived* default
+    % needs the measured length, and that one can't be invalid -- it's
+    % clamped into 0.6..4 by construction.
+    /pwpitchgiven pwopts /Pitch known def
+    pwpitchgiven {
+        /pwpitch pwopts /Pitch get def
+        /pwpitch load xcheck { pkwash-pitch-must-not-be-a-procedure } if
+        pwpitch 0 le { pkwash-pitch-must-be-positive } if
+    } if
+
+    % Pass 0: arc length and subpath count. `sp` sums to each subpath's
+    % true length whatever pitch it was walked at, so a coarse walk
+    % measures the path as exactly as a fine one would, for a fraction
+    % of the calls.
+    %
+    % Even this pass is O(length/8), so it carries its own abort: a
+    % path long enough to blow that bound would take an unbounded time
+    % just to *measure*, before any of the budgets below could ever
+    % have their say. Raising from inside the callback unwinds the walk
+    % immediately -- walkpath has no early-exit of its own (Codex
+    % review, PR #109).
+    /pwlen 0 def
+    /pwsubs 0 def
+    /pwmeas 0 def
+    8 {
+        /pwae exch def /pwsp exch def pop pop pop pop
+        /pwlen pwlen pwsp add def
+        pwae 1 and 1 eq { /pwsubs pwsubs 1 add def } if
+        /pwmeas pwmeas 1 add def
+        pwmeas 40000 gt { pkwash-path-too-long-for-safety-limit } if
+    } //walkpath exec
+
+    % A default pitch derived from the path's own size: a wash is a
+    % region, not a stroke, so its scale is whatever the caller drew --
+    % a fixed pitch either polygonalizes a small blob or samples a
+    % page-sized one thousands of times.
+    pwpitchgiven not {
+        /pwpitch
+            pwlen 180 div
+            dup 0.6 lt { pop 0.6 } if
+            dup 4 gt { pop 4 } if
+        def
+    } if
+
+    % The budget is enforced *arithmetically*, from the length already
+    % measured, before any walk at `pwpitch` happens. Counting first and
+    % checking after -- the obvious shape, and what this did originally
+    % -- doesn't bound anything: at `/Pitch 0.0001` the counting walk
+    % itself is the unbounded work, and the check it eventually reaches
+    % never runs (Codex review, PR #109).
+    %
+    % walkpath emits floor(L/pitch)+1 regular stops per subpath plus at
+    % most one guaranteed endpoint, so length/pitch + 2 per subpath is a
+    % true upper bound (a sum of floors never exceeds the floor of the
+    % sum); the slack covers float rounding. Sizing the collection array
+    % from that bound rather than from an exact count is what lets this
+    % walk the path *twice* rather than three times -- parity with
+    % pkribbon and pkspray, which matters because walkpath's own
+    % per-segment traversal cost is paid once per pass.
+    /pwcap pwlen pwpitch div pwsubs 2 mul add 8 add truncate cvi def
+    pwcap 20000 gt
+        { pkwash-boundary-sample-count-exceeds-safety-limit } if
+
+    % Collect into that preallocated array -- fill-as-you-walk is the
+    % only shape that survives walkpath's cross-subpath stack discipline
+    % (same as pkribbon's pkraw and pkspray's pzraw). If the bound above
+    % were ever wrong, `put` raises rangecheck rather than corrupting
+    % anything.
+    /pwraw pwcap array def
+    /pwci 0 def
+    pwpitch {
+        6 array astore pwraw pwci 3 -1 roll put
+        /pwci pwci 1 add def
+    } //walkpath exec
+    /pwcount pwci def
+
+    pwcount 0 gt {
+        % The granulation region and its budget are both settled here,
+        % before the first fill. Deriving them from the *source* path's
+        % bbox inflated by the largest displacement a boundary can take
+        % (the wobble is normalized to at most /Wet, the per-layer
+        % offset to at most 0.3 of it) rather than from a built
+        % boundary is what makes that possible -- and it means a
+        % rejected grain count leaves the canvas untouched, instead of
+        % aborting on top of layers and bloom already painted (Codex
+        % review, PR #109). The scatter is clipped to the wash either
+        % way, so a slightly generous region costs nothing but a few
+        % rejected candidate points.
+        pathbbox
+        /pwy1 exch def /pwx1 exch def /pwy0 exch def /pwx0 exch def
+        /pwinf pwwet 1.3 mul 1 add def
+        /pwx0 pwx0 pwinf sub def
+        /pwy0 pwy0 pwinf sub def
+        /pwx1 pwx1 pwinf add def
+        /pwy1 pwy1 pwinf add def
+        % One mark per ~14 square points at /Grain 1 -- dense enough to
+        % read as tooth in the paper rather than as scattered dots.
+        /pwn
+            pwgrain pwx1 pwx0 sub mul pwy1 pwy0 sub mul 14 div
+            truncate cvi
+        def
+        pwn 0 lt { /pwn 0 def } if
+        pwn 120000 gt { pkwash-grain-count-exceeds-safety-limit } if
+
+        currentrgbcolor /pwb exch def /pwg exch def /pwr exch def
+        % The caller's alpha, read before the gsave below resets it, so a
+        % `gsave 0.6 setalpha ... pkwash grestore` fades the whole wash
+        % (#1075): every mark's own alpha is multiplied by it. At 1 the
+        % product is exact, so a wash made under the default alpha is
+        % unchanged. Only real compositing reads it: the flattened
+        % fallback paints opaque colours and has no alpha to fade.
+        /pwca pwhasalpha pkalphaok and { currentalpha } { 1 } ifelse def
+        gsave
+        % Neutralize first, then opt in. Neutralizing keys off
+        % `pwhasalpha` (do the operators exist?) rather than
+        % `pkalphaok` (should this wash use them?), so a forced-fallback
+        % preview is a faithful one: gs has no ambient alpha or blend to
+        % inherit, so neither may this. Then, when the wash really is
+        % compositing, its own /Blend is set unconditionally rather than
+        % only when it's /Multiply -- a caller who left
+        % `/Multiply setblendmode` in force would otherwise get a
+        % Multiply wash out of `/Blend /Normal`, making a documented
+        % option depend on incoming graphics state (Codex review,
+        % PR #109, rounds 2 and 4). All inside the gsave, so the
+        % caller's own state comes back either way.
+        pwhasalpha {
+            1 setalpha /Normal setblendmode
+            pkalphaok { pwblend setblendmode } if
+        } if
+
+        % The layers. pwcum tracks the coverage already laid down, which
+        % the alpha path ignores (the renderer is doing the real
+        % compositing) and the flattened fallback needs in order to
+        % reproduce the build-up.
+        /pwcum 0 def
+        1 1 pwlayers {
+            pop
+            //pwwobinit exec
+            pwalpha //pwmark exec
+            newpath //pwbuild exec fill
+            /pwcum 1 1 pwcum sub 1 pwalpha sub mul sub def
+        } for
+
+        % Edge pooling. The rim is a stroke of the boundary clipped to
+        % the wash itself, so only its inward half survives -- a band
+        % that follows the wet edge exactly and cannot leak outside it.
+        % Two passes, wide-and-faint under narrow-and-stronger, so the
+        % rim grades inward instead of reading as an outline. The
+        % boundary is whatever the last layer built: the rim belongs to
+        % the edge that is actually visible.
+        pwbloom 0 gt {
+            newpath //pwbuild exec
+            gsave
+                clip
+                % Cap, join, width *and* dash: an inherited dash pattern
+                % would turn the pooled edge into a dashed rim, and the
+                % rim is the one mark here whose whole job is to be
+                % continuous (Codex review, PR #109).
+                1 setlinejoin 1 setlinecap [] 0 setdash
+                newpath //pwbuild exec
+                pwbloomw 2 mul setlinewidth
+                pwalpha pwbloom mul 0.55 mul //pwmark exec
+                stroke
+                newpath //pwbuild exec
+                pwbloomw 0.8 mul setlinewidth
+                pwalpha pwbloom mul //pwmark exec
+                stroke
+            grestore
+        } if
+
+        % Granulation: pigment settling into the paper's tooth, as
+        % seeded dots clipped to the wash. One accumulated path and one
+        % fill, not a fill per dot.
+        pwgrain 0 gt {
+            newpath //pwbuild exec
+            pwn 0 gt {
+                gsave
+                    clip
+                    pwalpha pwgrain mul 0.8 mul //pwmark exec
+                    newpath
+                    1 1 pwn {
+                        pop
+                        /pwgx pwx0 //pwrand exec pwx1 pwx0 sub mul add def
+                        /pwgy pwy0 //pwrand exec pwy1 pwy0 sub mul add def
+                        /pwgr 0.35 //pwrand exec 0.95 mul add def
+                        pwgx pwgr add pwgy moveto
+                        pwgx pwgy pwgr 0 360 arc
+                        closepath
+                    } for
+                    fill
+                grestore
+            } if
+        } if
+
+        grestore
+    } if
+} bind def
+% Modified for CapabilityDB tests: parts of this file were cut out.
