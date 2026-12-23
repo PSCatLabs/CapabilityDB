@@ -1,0 +1,164 @@
+# Threat model
+
+What can go wrong between an agent's question and code running on a user's machine, and what stops it. Written 2026-12-23, when `main` held the collection format, contracts and ranking, but no store, importer, model, server or package layer.
+
+Every check has one state:
+
+- **in place**: code on `main` does it, and it is named here.
+- **planned (#N)**: the text of issue N asks for it.
+- **not covered**: nobody has it as a task, even if a decision record states the intention.
+
+## What we protect
+
+1. The user's machine: files, processes, credentials.
+2. The agent's behaviour: text it finds must not take over its instructions.
+3. The user's queries and private collections.
+4. The truth of results: the resource named is the one its publisher released.
+5. The search tool staying up and responsive.
+
+## Who controls each input
+
+| Input | Controlled by | Trust |
+|---|---|---|
+| Command line, model folder, catalog folder | the user | trusted |
+| MCP requests | the agent, which untrusted text may already have influenced | read-only access at most |
+| Source trees given to an importer | their authors | untrusted |
+| Collection files | whoever made them; importers are only one source | untrusted |
+| Model files | the model's publisher and host | untrusted until the pinned hash matches |
+| Rust crates, CI actions | their maintainers | trusted once pinned |
+| Packages, registry index (M2) | publishers and the registry host | untrusted |
+
+Someone who can already write to the user's own files is out of scope.
+
+## Steps
+
+Each step needs its own decision. Finding something never downloads it, downloading never installs it, installing never activates it, and activating never runs it.
+
+| Step | What happens | Who decides |
+|---|---|---|
+| Discovery | Import a collection, search it, read text from it | the user imports; the agent searches |
+| Download | Fetch the model, and later packages | the user, by an explicit command |
+| Install | Write a package's files into an environment | the user |
+| Activation | Put a skill where a host loads it, or load a library in a program | the user or the host's permission rules, not this tool |
+| Execution | Run PostScript, or a skill's scripts | the host and the interpreter; this tool runs neither |
+
+## 1. Discovery
+
+**Hostile collection files.** The reader is `Collection::read` and `Collection::validate` in [`collection.rs`](../crates/capdb-core/src/collection.rs).
+
+| Threat | Check | State |
+|---|---|---|
+| One endless line | `read` stops at 16 MiB a line | in place |
+| Very many lines, or a file whose parsed form is much larger than its bytes | A limit on file size, line count and memory | not covered |
+| Malformed or deeply nested JSON, unknown or repeated fields | `serde_json`'s depth limit and `deny_unknown_fields` | in place |
+| Duplicate ids, records of missing resources | `validate` | in place |
+| An id used as a file path (`../../x` and `/etc/passwd` are valid ids) | None. Ids must never become paths | not covered |
+| Path traversal in content paths | `valid_path` refuses `..`, absolute paths, `\` and `:` | in place |
+| Paths that differ only in case, or `a` beside `a/b`, when files are written out | None | not covered |
+| Stored text that does not match its hash | `validate` compares size and SHA-256. The file states its own hash, so this finds damage, not forgery | in place |
+| A file given only as a `url` | The hash format and URL scheme are not checked: `file:` passes. We never fetch the URL, but an agent might | not covered |
+| Control characters in titles, summaries and usage lines, which can drive a terminal | None | not covered |
+
+**Importers.**
+
+| Threat | Check | State |
+|---|---|---|
+| Symlinks out of the source folder, oversized files, bad frontmatter | Reported, not followed or fatal | planned (#8) |
+| The same in the PSCat importer | Not in its issue | not covered |
+| Importing runs code from the source | ADR 0001 forbids it; no test enforces it | not covered |
+| Secrets in an imported folder (`.env`, keys) become searchable | None | not covered |
+
+**Prompt injection and misleading results.**
+
+| Threat | Check | State |
+|---|---|---|
+| Retrieved text tells the agent to do something | The type docs and [ADR 0004](adr/0004-mcp-surface.md) call it data. A model may still obey it; nothing here prevents that | not covered |
+| Injected text uses this server to change something | Exactly three tools, all read-only | planned (#12) |
+| A huge result fills the agent's context | Size limits on every response | planned (#12) |
+| A collection claims a well-known name, which [ADR 0005](adr/0005-ranking.md) puts first | None. `names` and titles are not tied to an owner | not covered |
+| Look-alike ids, such as a Cyrillic letter in `paintkit` | None. `valid_id` allows letters of every script | not covered |
+| A top hit taken as proof of a match | A response cannot say that nothing fits | not covered |
+
+**Catalog and queries.**
+
+| Threat | Check | State |
+|---|---|---|
+| A failed or interrupted import damages the catalog | The old catalog stays usable | planned (#6) |
+| DuckDB downloads and loads an extension | None is ever downloaded | planned (#6) |
+| A catalog from another schema or embedding space | Refused | planned (#6) |
+| A catalog file changed on disk, or taken from someone else, is opened as it is | None: no hash or signature. Exchange collection files, not catalogs ([ADR 0003](adr/0003-catalog-lifecycle.md)) | not covered |
+| A zero or non-finite vector poisons scores | `normalize` in [`embed.rs`](../crates/capdb-core/src/embed.rs) refuses it; an embedder has to call it | in place |
+| Queries leave the machine | The model runs locally ([ADR 0002](adr/0002-embeddings.md)). No test shows that searching opens no connection | not covered |
+| Queries kept in logs | No rule on what is logged | not covered |
+
+The agent's own provider sees its queries and our answers. A local tool cannot change that.
+
+## 2. Download
+
+| Threat | Check | State |
+|---|---|---|
+| A changed or tampered model | Pinned revision, file hashes checked, moved into place whole | planned (#7) |
+| A download the user did not ask for | Fetching runs only when asked | planned (#7) |
+| Redirects to another host, or an endless response | Not in the issue. The hash is checked only after the bytes arrive | not covered |
+| A malicious or replaced collection update | None. An import replaces the collection, whoever made the file | not covered |
+| Rollback to an old collection or index | None. There is no signature, sequence number or publisher identity | not covered |
+| Credentials sent to a registry or mirror | No registry exists, and no rule either | not covered |
+
+A signature would prove who published something, not that it is safe.
+
+## 3. Install
+
+Nothing installs packages yet ([ADR 0006](adr/0006-package-layer.md)).
+
+| Threat | Check | State |
+|---|---|---|
+| A package file changed after it was locked | Refused, from the lockfile | planned (#15) |
+| A missing dependency or a wrong PSCat version | Refused with a clear message | planned (#15) |
+| Archive entries with `..`, absolute paths, symlinks or hard links | The [audit](audit/technology.md), section 5, tried checks for these in a spike. No issue asks for them | not covered |
+| Archive bombs | As above; entry counts were not tried | not covered |
+| Dependency confusion: the same name in two registries | None | not covered |
+| Name squatting, and names close to a known one | None | not covered |
+| A package replaces a library built into PSCat | None here. `pscat lib install` refuses such names, but a tree we write would not go through it | not covered |
+| A malicious package that is exactly what its author published | None: no review, trust list or quarantine | not covered |
+
+## 4. Activation
+
+| Threat | Check | State |
+|---|---|---|
+| The tool activates what it finds | It has no tool for that | planned (#12) |
+| An agent is talked into copying a skill into its skills folder | The host's permission rules, not ours | not covered |
+| A skill asks for wide permissions (`allowed-tools`) or carries scripts | Not shown to the user | not covered |
+| A library redefines names another one uses | PSCat packages share one name table. One version of each package per environment (ADR 0006) reduces this and does not isolate them | not covered |
+
+## 5. Execution
+
+This tool runs no PostScript and no scripts. What follows is what the user's `pscat` does, from the [PSCat audit](audit/pscat-paintkit.md), section 5: 0.8.0, macOS on arm64. Linux and Windows were not tested.
+
+- The CLI reads any file the user can read, unless given `--read-root` or `--confine-reads`.
+- With `--read-root`, a `..` and a symlink leading out were refused. An absolute path outside was refused with `--confine-reads`, and over MCP; that case was not tried with `--read-root` alone.
+- Every one of these tests loaded a program with `run`. Reading through `file`, fonts and images was not tested.
+- Without `--confine-reads`, a `lib/artkit.ps` in the current directory replaces the built-in one, silently.
+- PSCat's own docs say it is not a sandbox, that writing is off by default, and that time, step and memory limits are options. We did not test those.
+
+| Threat | Check | State |
+|---|---|---|
+| A found program reads private files | Run it with `--read-root` on the environment only, with the limits above. Nothing here enforces that | not covered |
+| A found program never ends or uses all memory | PSCat's limits, if the caller sets them | not covered |
+| One package reads or changes another's data in the same interpreter | None: PSCat dictionaries give no protection | not covered |
+| A skill's shell scripts | The host's permissions | not covered |
+
+**We claim no isolation.** Run found code as you would run a stranger's script.
+
+## Building this project
+
+| Threat | Check | State |
+|---|---|---|
+| A dependency changes under us | `Cargo.lock` has checksums, and [`gate.sh`](../scripts/gate.sh) uses `--locked` | in place |
+| A known-vulnerable crate, or one from outside crates.io | `AGENTS.md` has the rule; no advisory or source check runs | not covered |
+| A CI action is replaced | [`ci.yml`](../.github/workflows/ci.yml) pins actions by commit | in place |
+| CI leaks a token | `ci.yml` has read-only permissions and does not keep checkout credentials | in place |
+| Memory-unsafe code of ours | `unsafe_code = "deny"` in [`Cargo.toml`](../Cargo.toml). An `allow` can override it, and DuckDB is C++ | in place |
+
+## Keeping this true
+
+A pull request that adds a check, or an input, updates its row here.
