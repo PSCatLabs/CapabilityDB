@@ -2,13 +2,17 @@
 
 *Working name; it will change.*
 
-A local-first registry that lets an agent search for a capability by intent (a
-skill, an MCP tool, a PostScript library) and fetch only what its task needs,
-instead of carrying every name and schema in its context.
+A generic, local-first semantic search tool for agents, served over MCP
+(retrieval-augmented generation as an MCP server). Point it at a collection,
+and an agent can search it by intent and fetch only what its task needs,
+instead of carrying everything in its context.
 
-The first corpus is Paintkit and the other PostScript libraries and skills of
-[PSCat](https://github.com/PSCatLabs/pscat). The discovery core is meant to be
-generic and not depend on PSCat.
+A collection can hold documents, skills, MCP tool descriptions or code
+libraries. The search core knows nothing about any of them in particular.
+
+The first application is Paintkit skill lookup: finding the right painting
+skill, library or example in [PSCat](https://github.com/PSCatLabs/pscat). It is
+built on the generic tool, as a collection plus an importer.
 
 ## Status
 
@@ -19,7 +23,7 @@ generic and not depend on PSCat.
 | Milestone | Scope |
 |---|---|
 | M0 | Audit, architecture decisions, schemas, threat model |
-| M1 | Discovery: CLI and MCP server over a local catalog |
+| M1 | Generic semantic search: CLI and MCP server, with Paintkit lookup as the first collection |
 | M2 | PostScript packages: manifest, resolver, cache, lockfile, verified install |
 | M3 | Retrieval evaluation, security tests, CI, documentation site |
 | M4 | Portable catalog snapshots, offline search, atomic updates |
