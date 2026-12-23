@@ -19,11 +19,14 @@ A collection is a UTF-8 file with one JSON object per line. The first line is th
 ## Rules
 
 - Unknown fields are errors. Put your own data in `ext`.
-- Collection ids use `a-z 0-9 . _ -`, up to 64 characters. Resource and record ids also allow letters of any case and `/ # + @`, up to 200 bytes, but no `:` or spaces. The full name of a resource is `collection:id`.
+- Collection ids use `a-z 0-9 . _ -`, up to 64 characters. Resource and record ids are ASCII, up to 200 bytes, and also allow capitals and `/ # + @`, with no empty, `.` or `..` part between slashes. The full name of a resource is `collection:id`.
 - An id has no version in it. Put that in `version`.
 - `license` is an SPDX expression. Leave it out if the source states none; do not guess.
 - `requires` lists runtimes and semver requirements, for example `{"runtime":"node","version":">=22"}`.
-- Content paths are relative, use `/`, and have no `..`. `sha256` and `bytes` must match `text`.
+- Content paths are relative, use `/`, and have no `..`. `sha256` and `bytes` must match `text`. Two paths of a resource may not differ only in case. A file over 2 MiB needs a `url` in place of `text`.
+- URLs are `http` or `https`.
+- Titles, names and other labels are one line. No text field except a file's own `text` may have control characters other than line breaks and tabs.
+- Limits on lines, lists, `ext` and the whole file are the `MAX_` constants in `collection.rs`.
 - `origin` is `declared` if the source says it and `inferred` if an importer worked it out. `evidence` says where or how.
 - Relations: `depends_on`, `extends`, `implements`, `complements`, `alternative_to`, `derived_from`, `compatible_with`, `example_of`.
 

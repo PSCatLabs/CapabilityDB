@@ -1,6 +1,6 @@
 # Threat model
 
-What can go wrong between an agent's question and code running on a user's machine, and what stops it. Written 2026-12-23, when `main` held the collection format, contracts and ranking, but no store, importer, model, server or package layer.
+What can go wrong between an agent's question and code running on a user's machine, and what stops it. Written 2026-12-23, when `main` held the collection format, contracts and ranking, but no store, importer, model, server or package layer. The collection checks were tightened the same day.
 
 Every check has one state:
 
@@ -48,16 +48,16 @@ Each step needs its own decision. Finding something never downloads it, download
 
 | Threat | Check | State |
 |---|---|---|
-| One endless line | `read` stops at 16 MiB a line | in place |
-| Very many lines, or a file whose parsed form is much larger than its bytes | A limit on file size, line count and memory | not covered |
+| One endless line | `read` stops at 16 MiB for a content line. Any other line over 1 MiB is refused | in place |
+| Very many lines, or a file whose parsed form is much larger than its bytes | Limits on file size, line count and `ext`. Measured on an Apple M4: a hostile line peaked at 20 to 39 MB, and a file full of the largest `ext` was refused at 551 MB. A valid collection is held in memory whole | in place |
 | Malformed or deeply nested JSON, unknown or repeated fields | `serde_json`'s depth limit and `deny_unknown_fields` | in place |
 | Duplicate ids, records of missing resources | `validate` | in place |
-| An id used as a file path (`../../x` and `/etc/passwd` are valid ids) | None. Ids must never become paths | not covered |
+| An id used as a file path | `valid_id` refuses `..`, empty and absolute parts. Ids still must not become paths | in place |
 | Path traversal in content paths | `valid_path` refuses `..`, absolute paths, `\` and `:` | in place |
-| Paths that differ only in case, or `a` beside `a/b`, when files are written out | None | not covered |
+| Paths that differ only in case, or `a` beside `a/b`, when files are written out | `validate` refuses both | in place |
 | Stored text that does not match its hash | `validate` compares size and SHA-256. The file states its own hash, so this finds damage, not forgery | in place |
-| A file given only as a `url` | The hash format and URL scheme are not checked: `file:` passes. We never fetch the URL, but an agent might | not covered |
-| Control characters in titles, summaries and usage lines, which can drive a terminal | None | not covered |
+| A file given only as a `url` | The hash must be 64 hex digits and the URL http or https. We never fetch it, and nothing checks the file an agent downloads | in place |
+| Control characters in titles, summaries and usage lines, which can drive a terminal | `validate` refuses them. A file's own text keeps them, so the CLI must filter what it prints (#19) | in place |
 
 **Importers.**
 
@@ -75,8 +75,8 @@ Each step needs its own decision. Finding something never downloads it, download
 | Retrieved text tells the agent to do something | The type docs and [ADR 0004](adr/0004-mcp-surface.md) call it data. A model may still obey it; nothing here prevents that | not covered |
 | Injected text uses this server to change something | Exactly three tools, all read-only | planned (#12) |
 | A huge result fills the agent's context | Size limits on every response | planned (#12) |
-| A collection claims a well-known name, which [ADR 0005](adr/0005-ranking.md) puts first | None. `names` and titles are not tied to an owner | not covered |
-| Look-alike ids, such as a Cyrillic letter in `paintkit` | None. `valid_id` allows letters of every script | not covered |
+| A collection claims a well-known name, which [ADR 0005](adr/0005-ranking.md) puts first | None yet. `names` and titles are not tied to an owner | planned (#21) |
+| Look-alike ids, such as a Cyrillic letter in `paintkit` | Ids are ASCII only. Titles are not, and `paintklt` still looks like `paintkit` | in place |
 | A top hit taken as proof of a match | A response cannot say that nothing fits | not covered |
 
 **Catalog and queries.**
