@@ -66,9 +66,10 @@ The first two also take `--title`, `--kind`, `--license`, `--source-url`, `--sou
 - A library that is not in the catalog gets its names from its own comments. Those records have `derived_from` in `ext`.
 - Licences come from `licenses/assets.json`, where the first match decides.
 
-PSCat states no version range for a library, so `requires` is worked out, and `requires_basis` in `ext` gives the lines it rests on:
+A requirement hides a resource from anyone who does not meet it, so `requires` holds only a minimum that the source states:
 
-- **Lowest version.** The release that a skill states (`compiled into pscat 0.7.0 and later`), else the oldest release whose changelog names the library, else the imported release. It is never lower than for the libraries it loads. A changelog entry shows that the library was there, not that all of today's procedures were. Examples, built-ins and other skills get the imported release.
-- **Highest version.** `docs/STABILITY.md` says a patch release breaks nothing stable, and that a deprecated feature stays for at least one more minor release. So 0.8.0 gives `<0.10.0`. If those lines are missing, only the imported release is claimed.
+- a skill says it (`compiled into pscat 0.7.0 and later`);
+- a changelog entry introduces the library, such as `Add lib/lettering.ps` or `GIMP-style fill algorithms: lib/fillkit.ps`. An entry that only names a library is about a change to it and does not count;
+- or either holds for a library that the resource loads.
 
-Nobody tested the libraries on the other versions.
+There is no upper bound, because the source states none. Without a minimum, `requires` is empty, search reports the compatibility as unstated, and a usage line names the release the files came from. `requires_basis` in `ext` gives the evidence, with file and line. A minimum is about the library as a whole: single procedures may be newer.

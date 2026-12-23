@@ -20,7 +20,7 @@ use serde_json::{Value, json};
 use catalog::{Catalog, MANIFEST, Manifest, Piece, Row};
 use licenses::Licenses;
 use postscript::{Header, Paragraph, code, definition, described, header, names, run_calls};
-use versions::{CHANGELOG, POLICY, Versions};
+use versions::{CHANGELOG, Versions};
 
 pub struct Options<'a> {
     pub id: &'a str,
@@ -55,16 +55,12 @@ pub fn import(
     let licenses = Licenses::parse(&required(&mut tree, licenses::FILE, warnings)?)?;
     let manifest = required(&mut tree, MANIFEST, warnings)?;
     let manifest: Manifest = serde_json::from_str(&manifest).context(MANIFEST)?;
-    let policy = optional(&mut tree, POLICY, warnings);
-    let mut versions = Versions::new(catalog.pscat_version.clone(), policy.as_deref());
-    if let Some(changelog) = optional(&mut tree, CHANGELOG, warnings) {
-        versions.read_changelog(&changelog);
-    }
-    if !versions.has_policy() {
-        warnings.add(format!(
-            "{POLICY}: no promise found, so only pscat {} is claimed",
-            catalog.pscat_version
-        ));
+    let mut versions = Versions::new(catalog.pscat_version.clone());
+    match optional(&mut tree, CHANGELOG, warnings) {
+        Some(changelog) => versions.read_changelog(&changelog),
+        None => warnings.add(format!(
+            "{CHANGELOG}: not read, so fewer minimum versions are known"
+        )),
     }
 
     let from = Provenance {
@@ -149,7 +145,13 @@ impl Import<'_> {
     fn state(&mut self, resource: &mut Resource, file: Option<&str>) {
         let (requirement, basis) = self.versions.of(&resource.id);
         resource.version = Some(self.release.clone());
-        resource.requires = vec![requirement];
+        if requirement.is_none() {
+            resource.usage.push(format!(
+                "Taken from pscat {}. The source states no minimum version.",
+                self.release
+            ));
+        }
+        resource.requires = requirement.into_iter().collect();
         let ext = &mut resource.ext;
         ext.insert("requires_basis".into(), json!(basis));
         let Some(file) = file else { return };
@@ -403,7 +405,7 @@ impl Import<'_> {
             ext.insert("names_basis".into(), json!(how));
         }
         let needs: Vec<_> = load.iter().filter_map(|f| library_id(f)).collect();
-        self.versions.raise(&id, &needs);
+        self.versions.inherit(&id, &needs);
         self.state(&mut resource, Some(file));
         self.out.resources.push(resource);
         self.content(&id, file, Bytes::Text(source));
@@ -647,6 +649,8 @@ impl Import<'_> {
             let files = chain(loads.iter().map(|(l, _)| l));
             resource.usage.push(format!("Loads: {files}"));
         }
+        let needs: Vec<_> = loads.iter().filter_map(|(l, _)| library_id(l)).collect();
+        self.versions.inherit(&id, &needs);
         let page = piece.page.clone();
         if let Some(page) = page.or(top.page.as_deref().and_then(page_size)) {
             resource.usage.push(format!("Page size: {page} points"));

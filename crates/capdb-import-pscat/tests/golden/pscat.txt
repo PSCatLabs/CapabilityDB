@@ -1,17 +1,17 @@
-resource builtin/font | postscript-library | Built-in fonts | no licence | >=0.8.0, <0.10.0
-resource builtin/operator | postscript-library | Built-in operators | no licence | >=0.8.0, <0.10.0
-resource example/family_tree | example | Family Tree | CC0-1.0 | >=0.8.0, <0.10.0
-resource example/hortus | example | Hortus Machinalis | CC0-1.0 AND (MIT OR Apache-2.0) | >=0.8.0, <0.10.0
-resource example/paintkit_wash_demo | example | Paintkit — watercolor washes, edge pooling and paper grain | CC0-1.0 | >=0.8.0, <0.10.0
-resource library/artkit | postscript-library | artkit | MIT OR Apache-2.0 | >=0.8.0, <0.10.0
-resource library/aspect | postscript-library | aspect | MIT OR Apache-2.0 | >=0.7.0, <0.10.0
-resource library/fonts/neon | postscript-library | fonts/neon | MIT OR Apache-2.0 | >=0.8.0, <0.10.0
-resource library/functional | postscript-library | functional | MIT OR Apache-2.0 | >=0.7.0, <0.10.0
-resource library/graph | postscript-library | graph | MIT OR Apache-2.0 | >=0.6.0, <0.10.0
-resource library/paintkit | postscript-library | paintkit | MIT OR Apache-2.0 | >=0.8.0, <0.10.0
-resource library/styles/toon | postscript-library | styles/toon | MIT OR Apache-2.0 | >=0.8.0, <0.10.0
-resource skill/functional-postscript | skill | functional-postscript | MIT OR Apache-2.0 | >=0.7.0, <0.10.0
-resource skill/psviz | skill | psviz | MIT OR Apache-2.0 | >=0.8.0, <0.10.0
+resource builtin/font | postscript-library | Built-in fonts | no licence | 
+resource builtin/operator | postscript-library | Built-in operators | no licence | 
+resource example/family_tree | example | Family Tree | CC0-1.0 | >=0.7.0
+resource example/hortus | example | Hortus Machinalis | CC0-1.0 AND (MIT OR Apache-2.0) | 
+resource example/paintkit_wash_demo | example | Paintkit — watercolor washes, edge pooling and paper grain | CC0-1.0 | >=0.6.0
+resource library/artkit | postscript-library | artkit | MIT OR Apache-2.0 | 
+resource library/aspect | postscript-library | aspect | MIT OR Apache-2.0 | >=0.7.0
+resource library/fonts/neon | postscript-library | fonts/neon | MIT OR Apache-2.0 | 
+resource library/functional | postscript-library | functional | MIT OR Apache-2.0 | >=0.7.0
+resource library/graph | postscript-library | graph | MIT OR Apache-2.0 | 
+resource library/paintkit | postscript-library | paintkit | MIT OR Apache-2.0 | >=0.6.0
+resource library/styles/toon | postscript-library | styles/toon | MIT OR Apache-2.0 | 
+resource skill/functional-postscript | skill | functional-postscript | MIT OR Apache-2.0 | >=0.7.0
+resource skill/psviz | skill | psviz | MIT OR Apache-2.0 | 
 record builtin/font#Courier | Courier and 1 more (built-in fonts) | - | 17w | Courier Courier-Bold
 record builtin/font#Symbol | Symbol (built-in font) | - | 14w | Symbol
 record builtin/operator#kernelimage | kernelimage (built-in operator) | - | 64w | kernelimage
@@ -145,4 +145,4 @@ edge example/paintkit_wash_demo | ExampleOf | library/paintkit | Declared | exam
 edge library/aspect | DependsOn | library/functional | Declared | lib/aspect.ps:4 @requires
 edge library/paintkit | DependsOn | library/artkit | Declared | lib/paintkit.ps:17 @requires
 edge library/styles/toon | DependsOn | library/artkit | Inferred | pscat --capabilities, load of bubble
-sha256 49ad0c74bab2a28ddcdd59ff6a4991b298dcb44d435b0ba447db10ada51251a8
+sha256 3b27ffada3859321d5cfd7e386e03d5d816410fc008fcdecf99308699314c0cf

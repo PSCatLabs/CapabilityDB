@@ -120,22 +120,26 @@ fn edges_say_whether_the_source_declares_them() {
 fn licences_and_minimum_versions_come_from_the_source() {
     let (c, _) = fixture();
     let code = "MIT OR Apache-2.0";
-    for (id, license, version) in [
-        ("library/aspect", code, ">=0.7.0, <0.10.0"),
-        ("library/graph", code, ">=0.6.0, <0.10.0"),
-        ("library/paintkit", code, ">=0.8.0, <0.10.0"),
-        ("skill/functional-postscript", code, ">=0.7.0, <0.10.0"),
-        ("example/family_tree", "CC0-1.0", ">=0.8.0, <0.10.0"),
-        (
-            "example/hortus",
-            "CC0-1.0 AND (MIT OR Apache-2.0)",
-            ">=0.8.0, <0.10.0",
-        ),
+    let mixed = "CC0-1.0 AND (MIT OR Apache-2.0)";
+    for (id, license, minimum) in [
+        ("skill/functional-postscript", code, Some(">=0.7.0")),
+        ("library/aspect", code, Some(">=0.7.0")),
+        ("library/paintkit", code, Some(">=0.6.0")),
+        // Both have an entry in the changelog, but none that says it was added.
+        ("library/artkit", code, None),
+        ("library/graph", code, None),
+        // Examples need what the libraries they load need.
+        ("example/family_tree", "CC0-1.0", Some(">=0.7.0")),
+        ("example/hortus", mixed, None),
     ] {
         let r = c.resources.iter().find(|r| r.id == id).unwrap();
         assert_eq!(r.license.as_deref(), Some(license), "{id}");
-        assert_eq!(r.requires[0].version, version, "{id}");
+        let requires: Vec<_> = r.requires.iter().map(|q| q.version.as_str()).collect();
+        assert_eq!(requires, Vec::from_iter(minimum), "{id}");
         assert!(r.ext["requires_basis"].is_string(), "{id}");
+        let unstated = "Taken from pscat 0.8.0. The source states no minimum version.";
+        let says_so = r.usage.iter().any(|u| u == unstated);
+        assert_eq!(says_so, minimum.is_none(), "{id}");
     }
 }
 
@@ -171,11 +175,11 @@ fn gaps_in_the_source_stay_gaps() {
     let ids: Vec<_> = c.resources.iter().map(|r| r.id.as_str()).collect();
     assert_eq!(ids, ["library/bad", "library/glyphs"]);
     assert_eq!(c.resources[1].license.as_deref(), Some("OFL-1.1"));
-    assert_eq!(c.resources[1].requires[0].version, "=0.8.0");
+    assert!(c.resources[1].requires.is_empty());
     assert!(c.edges.is_empty());
     let all = warnings.join("\n");
     for part in [
-        "no promise found",
+        "CHANGELOG.md: not read",
         "lib/latin.ps: skipped, not UTF-8",
         "lib/absent.ps: in the catalog but not in the source",
         "no library/gone in the source, edge dropped (lib/glyphs.ps:2 @requires)",

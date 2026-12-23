@@ -22,5 +22,6 @@ Font packs have their own `fonts-YYYY.MM` releases and are not listed here.
 
 ## [0.6.0] - 2026-10-19
 
+- artkit: jit accepts real arguments (#177) (#188)
 - Document, demo, and give agents a skill for graph.ps/dataviz.ps (#103) (#105)
-- docs: document paintkit in psart; describe capabilities parameters generically (#99) (#545)
+- Add pressure-sensitive ribbon strokes to a new paintkit library (#76)

@@ -1,51 +1,34 @@
-//! Which pscat versions a resource works with, as far as the source says.
+//! The lowest pscat version a resource needs, where the source states one.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 
 use capdb_core::collection::Requirement;
 use semver::Version;
 
 use crate::postscript::run_calls;
 
-pub const POLICY: &str = "docs/STABILITY.md";
 pub const CHANGELOG: &str = "CHANGELOG.md";
 
-/// Libraries have no version or minimum of their own: they ship inside a
-/// release. So the lower bound is that release, unless a skill states an
-/// earlier one or the changelog names the library under one. Before 1.0 the stability policy keeps a stable surface through
-/// patch releases, and through the next minor release if it is not deprecated
-/// yet; that gives the upper bound. Without that policy, only the release is
-/// claimed.
+/// Libraries have no version of their own: they ship inside a release. A search
+/// hides what a requirement excludes, so only a stated minimum becomes one: by
+/// a skill, by a changelog entry that introduces the library, or by either for
+/// a library that this one loads. No upper bound is stated anywhere.
 #[derive(Debug)]
 pub struct Versions {
     release: Version,
-    /// Lines of the policy: patch releases, and minor releases.
-    promises: Option<(usize, usize)>,
     /// Entries of the changelog: release, line and text.
     changes: Vec<(Version, usize, String)>,
-    /// Resource id to an earlier release, and what says so.
+    /// Resource id to its minimum, and what says so.
     stated: HashMap<String, (Version, String)>,
 }
 
 impl Versions {
-    pub fn new(release: Version, policy: Option<&str>) -> Self {
-        let line = |text: &str| {
-            let mut lines = policy?.lines();
-            Some(lines.position(|l| l.contains(text))? + 1)
-        };
-        let promises = line("never breaks a stable")
-            .zip(line("at least one minor release after"))
-            .filter(|_| release.major == 0);
+    pub fn new(release: Version) -> Self {
         Versions {
             release,
-            promises,
             changes: Vec::new(),
             stated: HashMap::new(),
         }
-    }
-
-    pub fn has_policy(&self) -> bool {
-        self.promises.is_some()
     }
 
     /// Looks for "compiled into `pscat` 0.7.0 and later" in a skill. It holds
@@ -56,7 +39,7 @@ impl Versions {
             if let Some((_, rest)) = paragraph.split_once("compiled into `pscat` ")
                 && let Some((version, _)) = rest.split_once(" and later")
                 && let Ok(version) = Version::parse(version)
-                && version < self.release
+                && version <= self.release
             {
                 let libraries = run_calls(paragraph)
                     .into_iter()
@@ -78,174 +61,174 @@ impl Versions {
                 let version = heading.trim_start_matches('[').split([']', ' ']).next();
                 release = version.and_then(|v| Version::parse(v).ok());
             } else if let (Some(entry), Some(release)) = (line.strip_prefix("- "), &release)
-                && *release < self.release
+                && *release <= self.release
             {
                 self.changes.push((release.clone(), n, entry.to_owned()));
             }
         }
     }
 
-    /// Looks for the oldest release whose notes name a library: by its file, as
-    /// `name:` at the start of an entry, or by two of its public names. One
-    /// name could be an ordinary word.
+    /// Looks for the changelog entry that introduces a library.
     pub fn read_library(&mut self, id: &str, file: &str, names: &[&str]) {
-        let own = file.rsplit('/').next().unwrap_or(file);
-        let topic = format!("{}:", own.trim_end_matches(".ps"));
-        let mentions = |entry: &str| {
-            let words: HashSet<&str> = entry
-                .split(|c: char| !(c.is_alphanumeric() || "-_./".contains(c)))
-                .flat_map(|w| [w, w.trim_matches('.')])
-                .collect();
-            let parts: HashSet<&str> = words.iter().flat_map(|w| w.split('/')).collect();
-            words.contains(file)
-                || parts.contains(own)
-                || entry.starts_with(&topic)
-                || names.iter().filter(|n| parts.contains(*n)).count() > 1
-        };
-        let oldest = self
-            .changes
-            .iter()
-            .filter(|(_, _, entry)| mentions(entry))
+        let entries = self.changes.iter();
+        let first = entries
+            .filter(|(_, _, entry)| introduces(entry, file, names))
             .min_by(|a, b| a.0.cmp(&b.0));
-        if let Some((version, line, _)) = oldest
+        if let Some((version, line, _)) = first
             && !self.stated.contains_key(id)
         {
             let basis = format!(
-                "{CHANGELOG}:{line}: named in the notes of pscat {version}. Parts of it may be \
-                 newer."
+                "{CHANGELOG}:{line}: introduced in pscat {version}. Parts of it may be newer."
             );
             self.stated.insert(id.to_owned(), (version.clone(), basis));
         }
     }
 
-    /// A library also needs what the libraries it loads need.
-    pub fn raise(&mut self, id: &str, needs: &[String]) {
-        for other in needs {
-            let theirs = self.stated.get(other).cloned();
-            match (self.stated.get(id), theirs) {
-                (Some((own, _)), Some((version, basis))) if version > *own => {
-                    let basis = format!("It loads {other}. {basis}");
-                    self.stated.insert(id.to_owned(), (version, basis));
-                }
-                (Some((own, _)), None) if *own < self.release => {
-                    let release = &self.release;
-                    let basis = format!(
-                        "Shipped in pscat {release}. It loads {other}, for which no lower \
-                         minimum is stated."
-                    );
-                    self.stated.insert(id.to_owned(), (release.clone(), basis));
-                }
-                _ => {}
+    /// A resource also needs what the libraries it loads need.
+    pub fn inherit(&mut self, id: &str, loads: &[String]) {
+        for other in loads {
+            let Some((version, basis)) = self.stated.get(other) else {
+                continue;
+            };
+            if self.stated.get(id).is_none_or(|(own, _)| version > own) {
+                let basis = format!("It loads {other}. {basis}");
+                self.stated.insert(id.to_owned(), (version.clone(), basis));
             }
         }
     }
 
-    /// The requirement of a resource, and what it rests on.
-    pub fn of(&self, id: &str) -> (Requirement, String) {
+    /// The minimum of a resource if one is stated, and what that rests on.
+    pub fn of(&self, id: &str) -> (Option<Requirement>, String) {
         let release = &self.release;
-        let (lowest, mut basis) = match self.stated.get(id) {
-            Some((version, basis)) => (version, basis.clone()),
-            None => (
-                release,
-                format!("Shipped in pscat {release}; no lower minimum is stated."),
-            ),
-        };
-        let range = match self.promises {
-            Some((patch, minor)) => {
-                let next = release.minor + 1;
-                basis.push_str(&format!(
-                    " {POLICY}:{patch}: a patch release never breaks a stable surface. \
-                     {POLICY}:{minor}: one is removed at least one minor release after it is \
-                     deprecated, so 0.{next} keeps what {release} does not deprecate. Read from \
-                     the source, not tested. Rendered pixels may differ."
-                ));
-                format!(">={lowest}, <0.{}.0", next + 1)
+        match self.stated.get(id) {
+            Some((version, basis)) => {
+                let requirement = Requirement {
+                    runtime: "pscat".into(),
+                    version: format!(">={version}"),
+                };
+                (Some(requirement), basis.clone())
             }
-            None if lowest == release => format!("={release}"),
-            None => format!(">={lowest}, <={release}"),
-        };
-        let requirement = Requirement {
-            runtime: "pscat".into(),
-            version: range,
-        };
-        (requirement, basis)
+            None => {
+                let basis = format!(
+                    "Taken from pscat {release}. No minimum is stated by a skill, by a changelog \
+                     entry that introduces it, or for a library it loads."
+                );
+                (None, basis)
+            }
+        }
     }
+}
+
+/// Whether a changelog entry says that a library was added. Naming it is not
+/// enough, since most entries are about a change to it. These count:
+///
+/// - `Add lib/x.ps: ...`, `Add ... (x)`, but not `Add ... to x`
+/// - `... a new x library`
+/// - `What it does: lib/x.ps ...`, or a `library` with two of its public names
+///   there. One name could be an ordinary word, and one word before the colon
+///   is the area of a change.
+fn introduces(entry: &str, file: &str, names: &[&str]) -> bool {
+    let own = file.rsplit('/').next().unwrap_or(file);
+    let stem = own.trim_end_matches(".ps");
+    if entry.contains(&format!(" new {stem} library")) {
+        return true;
+    }
+    if let Some(added) = entry.strip_prefix("Add ") {
+        let what = added.split(" to ").next().unwrap_or(added);
+        return what.contains(file) || what.contains(&format!("({stem})"));
+    }
+    let Some((topic, item)) = entry.split_once(": ") else {
+        return false;
+    };
+    let item = item.split(", ").next().unwrap_or(item);
+    let word = |c: char| c.is_alphanumeric() || c == '-' || c == '_';
+    let words: Vec<&str> = item.split(|c| !word(c)).collect();
+    let named = names.iter().filter(|n| words.contains(n)).count();
+    topic.contains(' ')
+        && (item.starts_with("lib/") && item.split(' ').any(|w| w == file)
+            || words.contains(&"library") && named > 1)
 }
 
 #[cfg(test)]
 mod tests {
-    use std::collections::BTreeMap;
-
-    use capdb_core::search::{Compatibility, compatibility};
-
     use super::*;
 
-    const TEXT: &str = "A **patch** release never breaks a stable\n surface.\n\n\
-                        that comes **at least one minor release after** it\n";
-
-    fn works(versions: &Versions, id: &str, have: &str) -> bool {
-        let runtimes = BTreeMap::from([("pscat".to_owned(), have.to_owned())]);
-        compatibility(&[versions.of(id).0], &runtimes) == Compatibility::Compatible
+    fn minimum(versions: &Versions, id: &str) -> Option<String> {
+        versions.of(id).0.map(|r| r.version)
     }
 
     #[test]
-    fn the_range_is_what_the_policy_promises() {
-        let mut v = Versions::new(Version::new(0, 8, 0), Some(TEXT));
+    fn a_skill_states_a_minimum_for_the_libraries_it_loads() {
+        let mut v = Versions::new(Version::new(0, 8, 0));
         v.read_skill(
             "skill/f",
             "f.md",
             "# F\n\nBoth are compiled into `pscat` 0.7.0 and later; load them with\n\
              `(lib/a.ps) run`.\n\nAlso `(lib/b.ps) run`.\n",
         );
-        for (id, have, expected) in [
-            ("library/b", "0.7.1", false),
-            ("library/b", "0.8.0", true),
-            ("library/b", "0.8.1", true),
-            ("library/b", "0.9.0", true),
-            ("library/b", "0.9.0-rc.1", true),
-            ("library/b", "0.10.0", false),
-            ("library/a", "0.6.3", false),
-            ("library/a", "0.7.0", true),
-            ("skill/f", "0.7.1", true),
-        ] {
-            assert_eq!(works(&v, id, have), expected, "{id} {have}");
+        for id in ["skill/f", "library/a"] {
+            assert_eq!(minimum(&v, id).as_deref(), Some(">=0.7.0"), "{id}");
         }
         assert!(v.of("library/a").1.starts_with("f.md:3: "));
-        assert!(v.of("library/b").1.contains("docs/STABILITY.md:4"));
+        assert_eq!(minimum(&v, "library/b"), None);
+        assert!(v.of("library/b").1.starts_with("Taken from pscat 0.8.0."));
     }
 
     #[test]
-    fn the_changelog_gives_older_releases() {
-        let mut v = Versions::new(Version::new(0, 8, 0), Some(TEXT));
-        v.read_changelog(
-            "# Changelog\n\n## [0.8.0] - x\n- lib/new.ps: added\n## [0.7.0] - x\n\
-             - Codes: native mkcode/drawcode library\n- warp: a fix\n- a tree and a burst\n\
-             ## [0.6.0] - x\n- Old lib/old.ps.\n- draw a warp and a tree\n",
-        );
-        for (name, names, expected) in [
-            ("new", &["x"][..], ">=0.8.0"),
-            ("codes", &["mkcode", "drawcode"], ">=0.7.0"),
-            ("warp", &[], ">=0.7.0"),
-            ("old", &[], ">=0.6.0"),
-            ("shapes", &["tree", "star"], ">=0.8.0"),
+    fn only_an_entry_that_introduces_a_library_counts() {
+        let names = &["mkcode", "drawcode"][..];
+        for (entry, expected) in [
+            ("Add lib/x.ps: lettering (#1)", true),
+            ("Add paper textures (x) (#1)", true),
+            ("Add ribbon strokes to a new x library (#1)", true),
+            ("Fill algorithms: lib/x.ps and more (#1)", true),
+            ("Codes: native mkcode/drawcode library, guide", false),
+            ("Bar codes: native mkcode/drawcode library, guide", true),
+            ("Bar codes: a mkcode library", false),
+            ("Add layout procedures to x (#1)", false),
+            ("Add an option to lib/x.ps (#1)", false),
+            ("Add lib/xx.ps: other (#1)", false),
+            ("lib/x.ps: honor orientation (#1)", false),
+            ("x: a screen fades smoothly (#1)", false),
+            ("docs: lib/x.ps header (#1)", false),
+            ("Document x.ps/y.ps (#1)", false),
+            ("Skills and docs: mkcode/drawcode spacing", false),
         ] {
-            let id = format!("library/{name}");
-            v.read_library(&id, &format!("lib/{name}.ps"), names);
-            let (requirement, basis) = v.of(&id);
-            assert!(requirement.version.starts_with(expected), "{name}: {basis}");
+            assert_eq!(introduces(entry, "lib/x.ps", names), expected, "{entry}");
         }
-        v.raise("library/old", &["library/warp".into()]);
-        assert!(v.of("library/old").0.version.starts_with(">=0.7.0"));
-        assert!(v.of("library/old").1.contains("CHANGELOG.md:7"));
-        v.raise("library/warp", &["library/new".into()]);
-        assert!(v.of("library/warp").0.version.starts_with(">=0.8.0"));
     }
 
     #[test]
-    fn without_a_policy_only_the_release_is_claimed() {
-        let v = Versions::new(Version::new(0, 8, 0), None);
-        assert!(!v.has_policy());
-        assert_eq!(v.of("x").0.version, "=0.8.0");
-        assert!(!Versions::new(Version::new(1, 2, 0), Some(TEXT)).has_policy());
+    fn the_changelog_gives_the_release_and_loaders_inherit_it() {
+        let mut v = Versions::new(Version::new(0, 8, 0));
+        v.read_changelog(
+            "# Changelog\n\n## [0.9.0] - x\n- Add lib/late.ps\n## [0.7.0] - x\n- Add lib/new.ps\n\
+             - old: a fix\n## [0.6.0] - x\n- Add lib/old.ps\n- plain: a fix\n",
+        );
+        for name in ["new", "old", "plain", "late"] {
+            v.read_library(&format!("library/{name}"), &format!("lib/{name}.ps"), &[]);
+        }
+        v.inherit(
+            "library/old",
+            &["library/new".into(), "library/plain".into()],
+        );
+        v.inherit("library/new", &["library/old".into()]);
+        v.inherit("example/e", &["library/plain".into(), "library/new".into()]);
+        v.inherit("example/f", &["library/plain".into()]);
+        for (id, expected) in [
+            ("library/new", Some(">=0.7.0")),
+            ("library/old", Some(">=0.7.0")),
+            ("library/plain", None),
+            ("library/late", None),
+            ("example/e", Some(">=0.7.0")),
+            ("example/f", None),
+        ] {
+            assert_eq!(minimum(&v, id).as_deref(), expected, "{id}");
+        }
+        let basis = v.of("example/e").1;
+        assert!(
+            basis.starts_with("It loads library/new. CHANGELOG.md:6: "),
+            "{basis}"
+        );
     }
 }

@@ -12,7 +12,7 @@
     },
     {
       "path": "src/CHANGELOG.md",
-      "change": "only the introduction, the release headings and five entries"
+      "change": "only the introduction, the release headings and six entries"
     },
     {
       "path": "src/Cargo.toml",
