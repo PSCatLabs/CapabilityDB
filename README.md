@@ -18,9 +18,9 @@ built on the generic tool, as a collection plus an importer.
 
 **Search works if you build it from source**: import collections, search them
 from the command line, or give an agent the three read-only MCP tools. See
-[using it](docs/usage.md). There are no packages or releases yet, search
-quality has not been measured, and formats and names can still change. Work is
-tracked in the [issues](https://github.com/PSCatLabs/CapabilityDB/issues).
+[using it](docs/usage.md), and [how good the results are](eval/RESULTS.md).
+There are no packages or releases yet, and formats and names can still change.
+Work is tracked in the [issues](https://github.com/PSCatLabs/CapabilityDB/issues).
 
 | Milestone | Scope |
 |---|---|
