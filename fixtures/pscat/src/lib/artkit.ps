@@ -1,0 +1,126 @@
+%!PS-Adobe-3.0
+%%Title: artkit.ps — a toolkit for generative art in PostScript
+%%Creator: pscat — Stage 19, the art toolkit
+%%EndComments
+%
+% Every procedure here is defined `} bind def` (issue #307). Ghostscript
+% looks up each executable name in a procedure body at run time, and
+% those lookups are slow once userdict holds the libraries' several
+% hundred names; `bind` resolves the operators once, when the library
+% loads. The cost: an operator redefined *after* this file loads (a
+% caller's own `/show`, `/rand`, `/fill`) no longer reaches these
+% procedures, and one redefined *before* it loads is left alone, since
+% `bind` only replaces names that are operators at that moment. Names
+% that are not operators (every library procedure, and tunables such as
+% drykit's `dkbudget`) stay late-bound, so overriding those works as
+% before. tests/libbind.rs fails for any procedure added without `bind`.
+
+% The pscat art toolkit: the procedures a generative piece reaches for
+% before it reaches for anything else. Defines into the current dict
+% (userdict, normally), draws nothing on load, runs unchanged in
+% Ghostscript. Everything is deterministic under `N srand` — the
+% reproducible-art doctrine: same seed, same picture.
+%
+%   (lib/artkit.ps) run          % from the repo root
+%
+% What's inside (details at each section):
+%   random    n chance | j jit | frnd | arr oneof
+%   color     [rgb] [rgb] t mix3 | [rgb] k shade | /name pal | /name palpick
+%   turtle    x y h thome | d fd | d hop | a tl | a tr | tpush | tpop
+%   L-systems (axiom) <<rules>> depth lsys | (str) step angle ldraw
+%   brushes   pitch {x y ang ...} alongpath | (str) pathtext
+%             cx cy r ang (str) ctext | cx cy r (str) ctextctr
+%             pitch {x y ang t sp atend ...} walkpath (centerline sampler)
+%   shapes    cx cy r n ngon | cx cy r1 r2 n star | x y w h r rrect
+%             cx cy rx ry ellipse | ellipsen | a1 a2 ellipsearc | ...rot forms
+%   text      (s) cx y showctr | (s) w fitfont
+%   layout    x y w h cols rows {x y w h ...} grid
+%   scatter   x y w h screct | scpath -> region | x y region scin
+%             region scarea | region <</Mark {x y s a ...}>> scatter
+%   tiling    x0 y0 v1 v2 n1 n2 {x y ...} lattice | cx cy r hex
+%             cx cy s up tri | x y w h cols rows {...} hexgrid | trigrid
+%             | truchet
+%   fractals  len angle turns scale depth edgefractal | [verts] turns
+%             scale depth edgepoly | /koch or /quadkoch fgen
+%             | x1 y1 x2 y2 x3 y3 depth {...} gasket
+%             | x y w h depth {...} carpet
+%   hyperbolic (Poincare disk)  cx cy r x y hpoint | hr ang hpolar
+%             x1 y1 x2 y2 horthocircle | cx cy r x1 y1 x2 y2 hgeo
+%             cx cy r [verts] hpoly | a b r isline x y hreflect
+%             cx cy r p q depth {proc} httile
+%   noise/flow  noiseinit | x y noise2 | x y eps {proc} curl2 -> dx dy
+%             | x y n stepsize {proc} advect
+%   gradients [[rgb]...] gradfn -> fndict | x0 y0 x1 y1 [[rgb]...] axialsh
+%             | x0 y0 r0 x1 y1 r1 [[rgb]...] radialsh | shdict gradfill
+%
+% Convention: helper names are lowercase and short; internal scratch
+% names carry two-letter prefixes (ad-, ap-, c2-, cp-, ct-, ef-, el-, ep-,
+% g2-, gd-, gh-, gk-, ha-, hg-, ho-, hp-, hr-, ht-, hy-, ld-, ls-, n2-,
+% nf-, ni-, nl-, pt-, sc-, si-, sq-, tg-, tk-, wk-) — avoid redefining
+% those inside brush/draw procs.
+
+% --- random ----------------------------------------------------------
+% Deterministic (rand), reproducible under srand. Drawn from rand's
+% high bits — successive low bits correlate (the marquee.ps finding).
+
+/chance { rand 8192 idiv exch mod } bind def          % n -> 0..n-1
+/frnd { rand 8192 idiv 262143 and 262143 div } bind def  % -> 0.0..1.0
+% An integer j draws through `chance` (mod), exactly as it always has, so
+% every seeded integer piece is byte-identical. A real j can't go through
+% `mod`, so it scales one `frnd` draw instead: same -j..j range, real result.
+/jit {
+    dup type /integertype eq
+    { dup 2 mul 1 add //chance exec exch sub }
+    { dup 2 mul //frnd exec mul exch sub }
+    ifelse
+} bind def                                            % j -> -j..j
+/oneof { dup length //chance exec get } bind def             % array -> element
+
+% --- color -----------------------------------------------------------
+
+% [r g b] [r g b] t mix3 -> r g b   (t=0 first color, t=1 second)
+/mix3 {
+    /tkt exch def /tkb exch def /tka exch def
+    tka 0 get tkb 0 get tka 0 get sub tkt mul add
+    tka 1 get tkb 1 get tka 1 get sub tkt mul add
+    tka 2 get tkb 2 get tka 2 get sub tkt mul add
+} bind def
+
+% [r g b] k shade -> r g b   (k<1 toward black, k>1 toward white)
+/shade {
+    /tkk exch def aload pop
+    tkk 1 le {
+        tkk mul exch tkk mul exch 3 -1 roll tkk mul 3 1 roll
+    } {
+        /tkm tkk 1 sub dup 1 gt { pop 1 } if def
+        /tkb exch def /tkg exch def /tkr exch def
+        tkr 1 tkr sub tkm mul add
+        tkg 1 tkg sub tkm mul add
+        tkb 1 tkb sub tkm mul add
+    } ifelse
+} bind def
+
+% Eight moods, five colors each. `/dusk pal` -> the array;
+% `/dusk palpick` -> one of its colors as r g b.
+/Palettes <<
+    /dusk      [[0.10 0.09 0.22] [0.23 0.16 0.36] [0.48 0.25 0.42]
+                [0.85 0.48 0.34] [0.98 0.80 0.53]]
+    /ember     [[0.09 0.05 0.05] [0.42 0.09 0.06] [0.78 0.26 0.06]
+                [0.98 0.55 0.12] [1.00 0.85 0.40]]
+    /tide      [[0.03 0.14 0.20] [0.05 0.31 0.37] [0.13 0.52 0.53]
+                [0.47 0.76 0.68] [0.89 0.94 0.87]]
+    /meadow    [[0.18 0.29 0.12] [0.36 0.51 0.19] [0.60 0.71 0.30]
+                [0.91 0.80 0.38] [0.83 0.40 0.44]]
+    /carnival  [[0.94 0.26 0.33] [1.00 0.72 0.16] [0.24 0.62 0.94]
+                [0.36 0.78 0.42] [0.72 0.42 0.90]]
+    /parchment [[0.96 0.93 0.85] [0.88 0.82 0.68] [0.62 0.51 0.36]
+                [0.38 0.29 0.20] [0.20 0.15 0.12]]
+    /nocturne  [[0.02 0.03 0.08] [0.07 0.10 0.22] [0.13 0.55 0.72]
+                [0.25 0.90 0.85] [0.95 0.35 0.65]]
+    /stone     [[0.24 0.22 0.21] [0.45 0.42 0.39] [0.65 0.61 0.56]
+                [0.82 0.78 0.72] [0.93 0.91 0.87]]
+>> def
+
+/pal { Palettes exch get } bind def                   % /name -> array
+/palpick { //pal exec //oneof exec aload pop } bind def             % /name -> r g b
+% Modified for CapabilityDB tests: parts of this file were cut out.

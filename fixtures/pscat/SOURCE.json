@@ -1,0 +1,38 @@
+{
+  "repository": "https://github.com/PSCatLabs/pscat",
+  "tag": "v0.8.0",
+  "commit": "a684c21a4d44d6e4f0463cb53ebbe90b2bc40989",
+  "license": "MIT OR Apache-2.0, except examples/ and gallery/: CC0-1.0 as src/licenses/assets.json says",
+  "license_evidence": "src/licenses/assets.json",
+  "copyright": "Jerome Banks and the pscat contributors",
+  "modified": [
+    {
+      "path": "capabilities.json",
+      "change": "output of `pscat --capabilities`, 55 of 410 entries"
+    },
+    {
+      "path": "src/CHANGELOG.md",
+      "change": "only the introduction, the release headings and six entries"
+    },
+    {
+      "path": "src/Cargo.toml",
+      "change": "only lines 1-13"
+    },
+    {
+      "path": "src/gallery/manifest.json",
+      "change": "only the pieces and libraries in this folder"
+    },
+    {
+      "path": "src/lib/artkit.ps",
+      "change": "only lines 1-125, and a closing note"
+    },
+    {
+      "path": "src/lib/paintkit.ps",
+      "change": "only lines 1-46, 163-191, 7029-7300, and a closing note"
+    },
+    {
+      "path": "src/licenses/assets.json",
+      "change": "only the entries that decide for files in this folder, and typewriter-outlines"
+    }
+  ]
+}

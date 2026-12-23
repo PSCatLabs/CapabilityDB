@@ -9,6 +9,8 @@ Queries with the resources that should answer them, used to choose ranking weigh
 - Some right answers are surely unlabelled. They count as wrong, so scores are too low rather than too high.
 - Each split has under 40 queries that count towards the means, so one query can move a mean by almost 0.03. Report the number of queries won and lost, not only the means.
 
+`rust-api-guidelines` has 25 queries, labelled the same way: by one language model (Claude) from the files in `fixtures/rust-api-guidelines`, before any search over them. It also wrote the importer and had read the records it makes, so it knew how the text is split. The checklist names every guideline in a line, so it has grade 1 wherever a guideline is the answer.
+
 ## Files
 
 | Path | What |

@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/rust-lang/api-guidelines",
+  "commit": "97a0969cb07fe4cabb0eed8a56234053f47d83dc",
+  "paths": ["src/", "LICENSE-APACHE", "LICENSE-MIT"],
+  "license": "MIT OR Apache-2.0",
+  "license_evidence": "README.md, section License",
+  "copyright": "The Rust Project Developers",
+  "modified": []
+}

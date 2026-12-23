@@ -63,10 +63,10 @@ Each step needs its own decision. Finding something never downloads it, download
 
 | Threat | Check | State |
 |---|---|---|
-| Symlinks out of the source folder, oversized files, bad frontmatter | Reported, not followed or fatal | planned (#8) |
-| The same in the PSCat importer | Not in its issue | not covered |
+| Symlinks out of the source folder, oversized files, too many files, bad frontmatter | Reported, not followed or fatal. Tests in `crates/capdb-import` | in place |
+| The same in the PSCat importer | It reads files through the same code | in place |
 | Importing runs code from the source | ADR 0001 forbids it; no test enforces it | not covered |
-| Secrets in an imported folder (`.env`, keys) become searchable | None | not covered |
+| Secrets in an imported folder (`.env`, keys) become searchable | Files with the usual names, and private keys in PEM form, are skipped with a warning. Passwords and tokens inside other files are not found | in place |
 
 **Prompt injection and misleading results.**
 
