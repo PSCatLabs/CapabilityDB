@@ -1,0 +1,41 @@
+resource skill/internal-comms | skill | internal-comms | no licence | 
+resource skill/webapp-testing | skill | webapp-testing | no licence | 
+record skill/internal-comms#how-to-use-this-skill | internal-comms > How to use this skill | SKILL.md:17-29 | 91w | 
+record skill/internal-comms#keywords | internal-comms > Keywords | SKILL.md:31-32 | 14w | 
+record skill/internal-comms#summary | internal-comms | - | 50w | internal-comms
+record skill/internal-comms#when-to-use-this-skill | internal-comms > When to use this skill | SKILL.md:7-15 | 32w | 
+record skill/internal-comms/examples/3p-updates.md#formatting | internal-comms > 3p-updates > Formatting | examples/3p-updates.md:38-47 | 88w | 
+record skill/internal-comms/examples/3p-updates.md#instructions | internal-comms > 3p-updates > Instructions | examples/3p-updates.md:1-11 | 245w | 
+record skill/internal-comms/examples/3p-updates.md#tools-available | internal-comms > 3p-updates > Tools Available | examples/3p-updates.md:14-28 | 160w | 
+record skill/internal-comms/examples/3p-updates.md#workflow | internal-comms > 3p-updates > Workflow | examples/3p-updates.md:30-36 | 50w | 
+record skill/internal-comms/examples/company-newsletter.md#example-formats | internal-comms > company-newsletter > Example Formats | examples/company-newsletter.md:36-65 | 76w | 
+record skill/internal-comms/examples/company-newsletter.md#instructions | internal-comms > company-newsletter > Instructions | examples/company-newsletter.md:1-7 | 139w | 
+record skill/internal-comms/examples/company-newsletter.md#prioritization | internal-comms > company-newsletter > Prioritization | examples/company-newsletter.md:23-34 | 50w | 
+record skill/internal-comms/examples/company-newsletter.md#sections | internal-comms > company-newsletter > Sections | examples/company-newsletter.md:20-21 | 71w | 
+record skill/internal-comms/examples/company-newsletter.md#tools-to-use | internal-comms > company-newsletter > Tools to use | examples/company-newsletter.md:9-18 | 205w | 
+record skill/internal-comms/examples/faq-answers.md#answer-guidelines | internal-comms > faq-answers > Answer Guidelines | examples/faq-answers.md:25-30 | 42w | 
+record skill/internal-comms/examples/faq-answers.md#formatting | internal-comms > faq-answers > Formatting | examples/faq-answers.md:16-20 | 20w | 
+record skill/internal-comms/examples/faq-answers.md#guidance | internal-comms > faq-answers > Guidance | examples/faq-answers.md:22-23 | 57w | 
+record skill/internal-comms/examples/faq-answers.md#instructions | internal-comms > faq-answers > Instructions | examples/faq-answers.md:1-7 | 152w | 
+record skill/internal-comms/examples/faq-answers.md#tools-available | internal-comms > faq-answers > Tools Available | examples/faq-answers.md:10-14 | 120w | 
+record skill/internal-comms/examples/general-comms.md#instructions | internal-comms > general-comms > Instructions | examples/general-comms.md:1-16 | 83w | 
+record skill/webapp-testing#best-practices | webapp-testing > Web Application Testing > Best Practices | SKILL.md:83-89 | 73w | 
+record skill/webapp-testing#decision-tree-choosing-your-approach | webapp-testing > Web Application Testing > Decision Tree: Choosing Your Approach | SKILL.md:16-33 | 93w | 
+record skill/webapp-testing#example-using-with_server-py | webapp-testing > Web Application Testing > Example: Using with_server.py | SKILL.md:35-63 | 116w | 
+record skill/webapp-testing#reconnaissance-then-action-pattern-common-pitfall | webapp-testing > Web Application Testing > Reconnaissance-Then-Action Pattern; Common Pitfall | SKILL.md:65-81 | 46w | 
+record skill/webapp-testing#reference-files | webapp-testing > Web Application Testing > Reference Files | SKILL.md:91-96 | 35w | 
+record skill/webapp-testing#summary | webapp-testing | - | 25w | webapp-testing
+record skill/webapp-testing#web-application-testing | webapp-testing > Web Application Testing | SKILL.md:7-14 | 80w | 
+content skill/internal-comms | LICENSE.txt | text/plain text
+content skill/internal-comms | SKILL.md | text/markdown text
+content skill/internal-comms | examples/3p-updates.md | text/markdown text
+content skill/internal-comms | examples/company-newsletter.md | text/markdown text
+content skill/internal-comms | examples/faq-answers.md | text/markdown text
+content skill/internal-comms | examples/general-comms.md | text/markdown text
+content skill/webapp-testing | LICENSE.txt | text/plain text
+content skill/webapp-testing | SKILL.md | text/markdown text
+content skill/webapp-testing | examples/console_logging.py | text/plain text
+content skill/webapp-testing | examples/element_discovery.py | text/plain text
+content skill/webapp-testing | examples/static_html_automation.py | text/plain text
+content skill/webapp-testing | scripts/with_server.py | text/plain text
+sha256 d6f89aab48d90f9379cd7cfac46ebcfe89037d452e9f7962d00af4321adb5098
