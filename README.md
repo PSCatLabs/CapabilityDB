@@ -16,10 +16,11 @@ built on the generic tool, as a collection plus an importer.
 
 ## Status
 
-**There is no search yet.** The [collection format and its
-importers](docs/collection-format.md) work; the rest is being designed and
-built. Work is tracked in the
-[issues](https://github.com/PSCatLabs/CapabilityDB/issues).
+**Search works if you build it from source**: import collections, search them
+from the command line, or give an agent the three read-only MCP tools. See
+[using it](docs/usage.md). There are no packages or releases yet, search
+quality has not been measured, and formats and names can still change. Work is
+tracked in the [issues](https://github.com/PSCatLabs/CapabilityDB/issues).
 
 | Milestone | Scope |
 |---|---|
