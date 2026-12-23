@@ -5,6 +5,7 @@
 **Why.** Measured in the [technology audit](../audit/technology.md), section 4: no binary download at build, about 6 ms per query with Accelerate on an M4, and the same scores as ONNX. The bge query prefix is on for now; the evaluation set decides.
 
 **Consequences.**
-- Everything that affects a vector is in `Space`, and its hash is stored with each vector. Vectors from different spaces are never compared: a query against a catalog built in another space is an error.
+- Everything that affects a vector is in `Space`. The catalog stores its `document_id()`, which leaves out the query prefix because document vectors do not depend on it. A query against a catalog with another `document_id()` is an error.
+- The model's files are hashed in full at every load: 52 ms of 75 ms on an M4, once per process.
 - Changing the model means embedding everything again. Unchanged text in the same space is reused by hash.
 - bge scores of unrelated text are 0.6 to 0.7, so scores are never shown or cut at a fixed value.

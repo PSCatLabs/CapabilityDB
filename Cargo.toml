@@ -6,7 +6,7 @@ members = ["crates/*"]
 version = "0.0.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
-rust-version = "1.92"
+rust-version = "1.94"
 repository = "https://github.com/PSCatLabs/CapabilityDB"
 publish = false
 
@@ -16,6 +16,9 @@ capdb-store = { path = "crates/capdb-store" }
 capdb-embed = { path = "crates/capdb-embed" }
 capdb-import = { path = "crates/capdb-import" }
 anyhow = "1"
+candle-core = "0.11.1"
+candle-nn = "0.11.1"
+candle-transformers = "0.11.1"
 clap = { version = "4", features = ["derive"] }
 pulldown-cmark = { version = "0.13.6", default-features = false }
 saphyr-parser = "0.4.1"
@@ -27,6 +30,9 @@ sha2 = "0.11.3"
 spdx = { version = "0.13.8", default-features = false }
 tempfile = "3.27"
 thiserror = "2"
+# 0.23, not 1.0, so that candle and this workspace share one copy.
+tokenizers = { version = "0.23.2", default-features = false, features = ["fancy-regex"] }
+ureq = { version = "3.6", default-features = false, features = ["rustls"] }
 
 [workspace.lints.rust]
 unsafe_code = "deny"

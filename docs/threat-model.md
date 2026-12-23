@@ -97,9 +97,9 @@ The agent's own provider sees its queries and our answers. A local tool cannot c
 
 | Threat | Check | State |
 |---|---|---|
-| A changed or tampered model | Pinned revision, file hashes checked, moved into place whole | planned (#7) |
-| A download the user did not ask for | Fetching runs only when asked | planned (#7) |
-| Redirects to another host, or an endless response | Not in the issue. The hash is checked only after the bytes arrive | not covered |
+| A changed or tampered model | [`fetch`](../crates/capdb-embed/src/fetch.rs) pins the revision, checks size and hash, and moves the folder into place whole. `BgeSmall::load` hashes every file again | in place |
+| A download the user did not ask for | Only `fetch` uses the network, and nothing in the library calls it | in place |
+| Redirects to another host, or an endless response | HTTPS only, also after a redirect; at most 5 redirects; reading stops at the pinned size; timeouts are set but not tested | in place |
 | A malicious or replaced collection update | None. An import replaces the collection, whoever made the file | not covered |
 | Rollback to an old collection or index | None. There is no signature, sequence number or publisher identity | not covered |
 | Credentials sent to a registry or mirror | No registry exists, and no rule either | not covered |
