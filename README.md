@@ -16,9 +16,10 @@ built on the generic tool, as a collection plus an importer.
 
 ## Status
 
-**There is no search yet.** The [collection format and its
-importers](docs/collection-format.md) work; the rest is being designed and
-built. Work is tracked in the
+**Search works as a library; the CLI and MCP server are being built.** The
+[collection format and its importers](docs/collection-format.md), the local
+model and the catalog are in place, and search quality is
+[measured](eval/RESULTS.md). Work is tracked in the
 [issues](https://github.com/PSCatLabs/CapabilityDB/issues).
 
 | Milestone | Scope |
