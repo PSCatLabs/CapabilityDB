@@ -20,10 +20,21 @@ pub struct Space {
 }
 
 impl Space {
-    /// Short stable id, stored beside every vector.
+    /// Short stable id of the whole space.
     pub fn id(&self) -> String {
         let json = serde_json::to_vec(self).expect("a Space always serializes");
         sha256_hex(&json)[..16].to_owned()
+    }
+
+    /// Like [`id`](Self::id), without the query prefix, which does not affect
+    /// document vectors. Compare stored vectors by this one, so that a changed
+    /// query prefix does not mean embedding every document again.
+    pub fn document_id(&self) -> String {
+        Space {
+            query_prefix: String::new(),
+            ..self.clone()
+        }
+        .id()
     }
 }
 
@@ -110,6 +121,16 @@ mod tests {
         b.query_prefix = "query: ".into();
         assert_ne!(a.id(), b.id());
         assert_eq!(a.id(), a.clone().id());
+    }
+
+    #[test]
+    fn document_id_ignores_only_the_query_prefix() {
+        let a = StubEmbedder::default().space;
+        let mut b = a.clone();
+        b.query_prefix = "query: ".into();
+        assert_eq!(a.document_id(), b.document_id());
+        b.document_prefix = "passage: ".into();
+        assert_ne!(a.document_id(), b.document_id());
     }
 
     #[test]
