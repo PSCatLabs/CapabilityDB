@@ -118,17 +118,21 @@ pub fn compatibility(
             unchecked.push(r.clone());
             continue;
         };
-        match (
+        let satisfied = match (
             semver::VersionReq::parse(&r.version),
             semver::Version::parse(have),
         ) {
-            (Ok(req), Ok(version)) if req.matches(&version) => {}
-            (Ok(_), Ok(_)) => {
+            (Ok(req), Ok(version)) => satisfies(&req, version),
+            _ => None,
+        };
+        match satisfied {
+            Some(true) => {}
+            Some(false) => {
                 return Compatibility::Incompatible {
                     reason: format!("needs {} {}, have {have}", r.runtime, r.version),
                 };
             }
-            _ => unchecked.push(r.clone()),
+            None => unchecked.push(r.clone()),
         }
     }
     if unchecked.is_empty() {
@@ -138,6 +142,28 @@ pub fn compatibility(
             requires: unchecked,
         }
     }
+}
+
+/// `VersionReq::matches`, except for pre-releases, which it refuses unless the
+/// requirement names one. A pre-release counts as its final version. If the
+/// requirement names that same version, the answer is `None`: `0.8.0-rc.1`
+/// may or may not have what `>=0.8.0` asks for.
+fn satisfies(req: &semver::VersionReq, mut version: semver::Version) -> Option<bool> {
+    if req.matches(&version) {
+        return Some(true);
+    }
+    if version.pre.is_empty() {
+        return Some(false);
+    }
+    version.pre = semver::Prerelease::EMPTY;
+    if !req.matches(&version) {
+        return Some(false);
+    }
+    let named = req.comparators.iter().any(|c| {
+        (c.major, c.minor.unwrap_or(0), c.patch.unwrap_or(0))
+            == (version.major, version.minor, version.patch)
+    });
+    if named { None } else { Some(true) }
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, JsonSchema)]
@@ -246,5 +272,29 @@ mod tests {
             Compatibility::Unknown { .. }
         ));
         assert_eq!(compatibility(&[], &have("0.8.0")), Compatibility::Unstated);
+    }
+
+    #[test]
+    fn a_pre_release_is_judged_by_its_final_version() {
+        let status = |req: &str, have: &str| {
+            let requires = [Requirement {
+                runtime: "node".into(),
+                version: req.into(),
+            }];
+            compatibility(&requires, &BTreeMap::from([("node".into(), have.into())]))
+        };
+        for have in ["0.9.0-rc.1", "0.8.0-rc.1"] {
+            assert_eq!(status(">=0.7.1", have), Compatibility::Compatible, "{have}");
+        }
+        assert!(matches!(
+            status(">=0.8.0", "0.8.0-rc.1"),
+            Compatibility::Unknown { .. }
+        ));
+        for (req, have) in [(">=0.8.0", "0.7.0-rc.1"), ("<0.9.0", "0.9.0-rc.1")] {
+            assert!(
+                matches!(status(req, have), Compatibility::Incompatible { .. }),
+                "{req} {have}"
+            );
+        }
     }
 }
