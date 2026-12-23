@@ -33,3 +33,43 @@ A collection is a UTF-8 file with one JSON object per line. The first line is th
 ## Writing good records
 
 Only records are searched. The title and text are embedded together, and the model reads about 512 tokens, so split long files by heading. Put exact identifiers in `names`. Say only what the source says.
+
+## Importers
+
+An importer writes this file, and nothing else reads its source. Importers never run anything from a source folder.
+
+```sh
+capdb-import markdown DIR --id ID -o FILE      # a document per Markdown file
+capdb-import skills DIR --id ID -o FILE        # a skill per folder with a SKILL.md
+capdb-import-pscat --source TREE --capabilities JSON --revision COMMIT -o FILE
+```
+
+The first two also take `--title`, `--kind`, `--license`, `--source-url`, `--source-path` and `--revision`. State the source: without a URL, binary files are left out, since only their hash and address are stored. Warnings go to stderr and do not stop the import.
+
+- Records stay under 350 words and an estimated 440 tokens. Sections split between paragraphs, and small ones next to each other are joined.
+- Skipped with a warning: symlinks, files over 16 MiB, anything after 20,000 entries, 16 levels or 256 MiB, and files that look like secrets (`.env`, `*.pem`, private keys). Hidden files are skipped without one.
+- Text over 2 MiB and binary files are kept as a hash and a URL.
+- An id is the ASCII form of a path or name. It ends in a short hash if letters were lost or it was too long; the title keeps the real name.
+
+### PSCat
+
+`capdb-import-pscat` needs the source tree of a release and the output of its `pscat --capabilities`.
+
+| Id | From |
+|---|---|
+| `library/<path under lib>` | `lib/**/*.ps`. Each public name is an `api` record, `library/paintkit#pkwash` |
+| `builtin/<kind>` | Catalog entries with no library: fonts and operators |
+| `example/<file stem>` | Gallery pieces, `examples/paintkit*_demo.ps` and `examples/dry*_specimen.ps` |
+| `skill/<name>` | `plugin/skills/` |
+
+- `depends_on` is `declared` if the file has an `@requires` tag, and `inferred` if only the catalog says what to load first.
+- A library that is not in the catalog gets its names from its own comments. Those records have `derived_from` in `ext`.
+- Licences come from `licenses/assets.json`, where the first match decides.
+
+A requirement hides a resource from anyone who does not meet it, so `requires` holds only a minimum that the source states:
+
+- a skill says it (`compiled into pscat 0.7.0 and later`);
+- a changelog entry introduces the library, such as `Add lib/lettering.ps` or `GIMP-style fill algorithms: lib/fillkit.ps`. An entry that only names a library is about a change to it and does not count;
+- or either holds for a library that the resource loads.
+
+There is no upper bound, because the source states none. Without a minimum, `requires` is empty, search reports the compatibility as unstated, and a usage line names the release the files came from. `requires_basis` in `ext` gives the evidence, with file and line. A minimum is about the library as a whole: single procedures may be newer.

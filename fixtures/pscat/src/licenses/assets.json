@@ -1,0 +1,80 @@
+{
+ "schema": "pscat-asset-licenses/1",
+ "about": "Licence of every tracked file in this repository (issue #563). Entries are checked in order and the first whose paths glob matches a file applies to it ('**' matches any number of directories, '*' stays within one). THIRD_PARTY_NOTICES.md is the readable form. ships_in: crate, npm, binaries (the core packages); font-pack (the separately distributed font catalog); site (the project website); repo-only.",
+ "package_license": "(MIT OR Apache-2.0) AND OFL-1.1 AND LPPL-1.3c AND CC-BY-4.0",
+ "entries": [
+  {
+   "id": "typewriter-outlines",
+   "paths": [
+    "lib/typewriter_outlines.ps"
+   ],
+   "license": "OFL-1.1",
+   "copyright": "Copyright 2015 The Courier Prime Project Authors",
+   "ships_in": [
+    "crate",
+    "npm",
+    "binaries"
+   ],
+   "license_files": [
+    "LICENSE-OFL"
+   ],
+   "notes": "Generated from fonts/catalog/CourierPrime/CourierPrime-Regular.ttf by scripts/gen_typewriter_outlines.py. Courier Prime has no Reserved Font Name."
+  },
+  {
+   "id": "cc0-with-library-code",
+   "paths": [
+    "gallery/hortus.ps",
+    "gallery/infinite_descent.ps",
+    "gallery/ripple_range.ps",
+    "gallery/woven_labyrinth.ps",
+    "examples/dataviz.ps",
+    "examples/graphing.ps"
+   ],
+   "license": "CC0-1.0 AND (MIT OR Apache-2.0)",
+   "copyright": "Jerome Banks and the pscat contributors",
+   "ships_in": [
+    "site"
+   ],
+   "notes": "Original programs (CC0-1.0) that carry inlined copies of lib/ procedures (the 'toolkit subset' sections, or the inlined showctr helper); those copied portions stay MIT OR Apache-2.0."
+  },
+  {
+   "id": "cc0-creative",
+   "paths": [
+    "gallery/*.ps",
+    "gallery/renders/**",
+    "examples/**",
+    "site/learn/*.ps",
+    "site/learn/*.out",
+    "fonts/catalog/specimen-*.png"
+   ],
+   "license": "CC0-1.0",
+   "copyright": "Jerome Banks and the pscat contributors (dedicated to the public domain)",
+   "ships_in": [
+    "site"
+   ],
+   "license_files": [
+    "LICENSE-CC0"
+   ],
+   "notes": "Owner-owned original creative expression. CC0 does not relicense the lib/ code these programs call, does not cover the fonts they render, and grants no trademark rights in the pscat name or logo."
+  },
+  {
+   "id": "code",
+   "paths": [
+    "**"
+   ],
+   "license": "MIT OR Apache-2.0",
+   "copyright": "Jerome Banks and the pscat contributors",
+   "ships_in": [
+    "crate",
+    "npm",
+    "binaries",
+    "site"
+   ],
+   "license_files": [
+    "LICENSE-MIT",
+    "LICENSE-APACHE"
+   ],
+   "notes": "Everything not matched above: Rust sources, lib/*.ps libraries, build and test scripts, tests and fixtures, docs, the website's HTML/CSS/JS, gallery/manifest.json and show.sh."
+  }
+ ]
+}

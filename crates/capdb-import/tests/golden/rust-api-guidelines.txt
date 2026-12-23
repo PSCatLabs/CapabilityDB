@@ -1,0 +1,124 @@
+resource SUMMARY | document | Summary | MIT OR Apache-2.0 | 
+resource about | document | Rust API Guidelines | MIT OR Apache-2.0 | 
+resource checklist | document | Rust API Guidelines Checklist | MIT OR Apache-2.0 | 
+resource debuggability | document | Debuggability | MIT OR Apache-2.0 | 
+resource dependability | document | Dependability | MIT OR Apache-2.0 | 
+resource documentation | document | Documentation | MIT OR Apache-2.0 | 
+resource external-links | document | External links | MIT OR Apache-2.0 | 
+resource flexibility | document | Flexibility | MIT OR Apache-2.0 | 
+resource future-proofing | document | Future proofing | MIT OR Apache-2.0 | 
+resource interoperability | document | Interoperability | MIT OR Apache-2.0 | 
+resource macros | document | Macros | MIT OR Apache-2.0 | 
+resource naming | document | Naming | MIT OR Apache-2.0 | 
+resource necessities | document | Necessities | MIT OR Apache-2.0 | 
+resource predictability | document | Predictability | MIT OR Apache-2.0 | 
+resource type-safety | document | Type safety | MIT OR Apache-2.0 | 
+record SUMMARY#summary | Summary | SUMMARY.md:1-18 | 28w | 
+record about#rust-api-guidelines | Rust API Guidelines | about.md:1-21 | 177w | 
+record checklist#rust-api-guidelines-checklist | Rust API Guidelines Checklist | checklist.md:1-12 | 85w | 
+record checklist#rust-api-guidelines-checklist/2 | Rust API Guidelines Checklist | checklist.md:13-29 | 163w | 
+record checklist#rust-api-guidelines-checklist/3 | Rust API Guidelines Checklist | checklist.md:30-48 | 182w | 
+record checklist#rust-api-guidelines-checklist/4 | Rust API Guidelines Checklist | checklist.md:49-65 | 175w | 
+record checklist#rust-api-guidelines-checklist/5 | Rust API Guidelines Checklist | checklist.md:66-73 | 83w | 
+record debuggability#all-public-types-implement-debug-c-debug-debug | Debuggability > All public types implement Debug (C-DEBUG); Debug representation is never empty (C-DEBUG-NONEMPTY) | debuggability.md:5-22 | 42w | Debug C-DEBUG C-DEBUG-NONEMPTY
+record dependability#destructors-never-fail-c-dtor-fail | Dependability > Destructors never fail (C-DTOR-FAIL) | dependability.md:77-88 | 65w | C-DTOR-FAIL
+record dependability#destructors-that-may-block-have-alternatives-c-dtor-block | Dependability > Destructors that may block have alternatives (C-DTOR-BLOCK) | dependability.md:89-93 | 27w | C-DTOR-BLOCK
+record dependability#dynamic-enforcement | Dependability > Functions validate their arguments (C-VALIDATE) > Dynamic enforcement | dependability.md:46-61 | 87w | debug_assert
+record dependability#dynamic-enforcement-with-opt-out | Dependability > Functions validate their arguments (C-VALIDATE) > Dynamic enforcement > Dynamic enforcement with opt-out | dependability.md:63-76 | 62w | 
+record dependability#functions-validate-their-arguments-c-validate | Dependability > Functions validate their arguments (C-VALIDATE) | dependability.md:5-15 | 45w | C-VALIDATE
+record dependability#static-enforcement | Dependability > Functions validate their arguments (C-VALIDATE) > Static enforcement | dependability.md:17-42 | 109w | 
+record documentation#all-items-have-a-rustdoc-example-c-example | Documentation > All items have a rustdoc example (C-EXAMPLE) | documentation.md:13-40 | 159w | C-EXAMPLE
+record documentation#cargo-toml-includes-all-common-metadata-c-metadata | Documentation > Cargo.toml includes all common metadata (C-METADATA) | documentation.md:181-210 | 128w | C-METADATA
+record documentation#crate-level-docs-are-thorough-and-include-examples-c-crate | Documentation > Crate level docs are thorough and include examples (C-CRATE-DOC) | documentation.md:5-12 | 3w | C-CRATE-DOC
+record documentation#examples-use-not-try-not-unwrap-c-question-mark | Documentation > Examples use ?, not try!, not unwrap (C-QUESTION-MARK) | documentation.md:41-65 | 93w | try unwrap C-QUESTION-MARK
+record documentation#function-docs-include-error-panic-and-safety-considerations | Documentation > Function docs include error, panic, and safety considerations (C-FAILURE) | documentation.md:66-105 | 201w | C-FAILURE
+record documentation#function-docs-include-error-panic-and-safety-considerations/2 | Documentation > Function docs include error, panic, and safety considerations (C-FAILURE) | documentation.md:107-125 | 105w | C-FAILURE
+record documentation#function-docs-include-error-panic-and-safety-considerations/3 | Documentation > Function docs include error, panic, and safety considerations (C-FAILURE) | documentation.md:129-146 | 120w | C-FAILURE
+record documentation#prose-contains-hyperlinks-to-relevant-things-c-link | Documentation > Prose contains hyperlinks to relevant things (C-LINK) | documentation.md:147-180 | 109w | C-LINK
+record documentation#release-notes-document-all-significant-changes-c-relnotes | Documentation > Release notes document all significant changes (C-RELNOTES) | documentation.md:211-244 | 157w | C-RELNOTES
+record documentation#rustdoc-does-not-show-unhelpful-implementation-details-c | Documentation > Rustdoc does not show unhelpful implementation details (C-HIDDEN) | documentation.md:245-275 | 194w | C-HIDDEN
+record external-links#external-links | External links | external-links.md:1-17 | 47w | 
+record flexibility#advantages-of-generics | Flexibility > Functions minimize assumptions about parameters by using generics (C-GENERIC) > Advantages of generics | flexibility.md:97-127 | 209w | 
+record flexibility#caller-decides-where-to-copy-and-place-data-c-caller-control | Flexibility > Caller decides where to copy and place data (C-CALLER-CONTROL) | flexibility.md:34-72 | 151w | C-CALLER-CONTROL
+record flexibility#disadvantages-of-generics | Flexibility > Functions minimize assumptions about parameters by using generics (C-GENERIC) > Disadvantages of generics | flexibility.md:129-142 | 106w | 
+record flexibility#disadvantages-of-trait-objects | Flexibility > Traits are object-safe if they may be useful as a trait object (C-OBJECT) > Disadvantages of trait objects | flexibility.md:198-204 | 49w | 
+record flexibility#examples-from-the-standard-library | Flexibility > Functions expose intermediate results to avoid duplicate work (C-INTERMEDIATE) > Examples from the standard library | flexibility.md:11-33 | 138w | 
+record flexibility#examples-from-the-standard-library-2 | Flexibility > Functions minimize assumptions about parameters by using generics (C-GENERIC) > Examples from the standard library | flexibility.md:146-157 | 30w | 
+record flexibility#examples-from-the-standard-library-3 | Flexibility > Traits are object-safe if they may be useful as a trait object (C-OBJECT) > Examples from the standard library | flexibility.md:206-213 | 34w | 
+record flexibility#functions-expose-intermediate-results-to-avoid-duplicate | Flexibility > Functions expose intermediate results to avoid duplicate work (C-INTERMEDIATE) | flexibility.md:5-9 | 27w | C-INTERMEDIATE
+record flexibility#functions-minimize-assumptions-about-parameters-by-using | Flexibility > Functions minimize assumptions about parameters by using generics (C-GENERIC) | flexibility.md:73-95 | 85w | C-GENERIC
+record flexibility#traits-are-object-safe-if-they-may-be-useful-as-a-trait | Flexibility > Traits are object-safe if they may be useful as a trait object (C-OBJECT) | flexibility.md:158-196 | 184w | C-OBJECT
+record future-proofing#data-structures-do-not-duplicate-derived-trait-bounds-c | Future proofing > Data structures do not duplicate derived trait bounds (C-STRUCT-BOUNDS) | future-proofing.md:131-167 | 196w | C-STRUCT-BOUNDS
+record future-proofing#data-structures-do-not-duplicate-derived-trait-bounds-c/2 | Future proofing > Data structures do not duplicate derived trait bounds (C-STRUCT-BOUNDS) | future-proofing.md:169-184 | 79w | C-STRUCT-BOUNDS
+record future-proofing#examples-from-the-standard-library | Future proofing > Data structures do not duplicate derived trait bounds (C-STRUCT-BOUNDS) > Examples from the standard library | future-proofing.md:196-203 | 30w | 
+record future-proofing#exceptions | Future proofing > Data structures do not duplicate derived trait bounds (C-STRUCT-BOUNDS) > Exceptions | future-proofing.md:186-194 | 57w | 
+record future-proofing#newtypes-encapsulate-implementation-details-c-newtype-hide | Future proofing > Newtypes encapsulate implementation details (C-NEWTYPE-HIDE) | future-proofing.md:68-109 | 156w | C-NEWTYPE-HIDE
+record future-proofing#newtypes-encapsulate-implementation-details-c-newtype-hide/2 | Future proofing > Newtypes encapsulate implementation details (C-NEWTYPE-HIDE) | future-proofing.md:111-130 | 118w | C-NEWTYPE-HIDE
+record future-proofing#sealed-traits-protect-against-downstream-implementations-c | Future proofing > Sealed traits protect against downstream implementations (C-SEALED) | future-proofing.md:5-55 | 254w | C-SEALED
+record future-proofing#structs-have-private-fields-c-struct-private | Future proofing > Structs have private fields (C-STRUCT-PRIVATE) | future-proofing.md:56-67 | 63w | C-STRUCT-PRIVATE
+record interoperability#binary-number-types-provide-hex-octal-binary-formatting-c | Interoperability > Binary number types provide Hex, Octal, Binary formatting (C-NUM-FMT) | interoperability.md:287-302 | 62w | Hex Octal Binary C-NUM-FMT
+record interoperability#collections-implement-fromiterator-and-extend-c-collect | Interoperability > Collections implement FromIterator and Extend (C-COLLECT) | interoperability.md:76-99 | 58w | FromIterator Extend C-COLLECT
+record interoperability#conversions-use-the-standard-traits-from-asref-asmut-c-conv | Interoperability > Conversions use the standard traits From, AsRef, AsMut (C-CONV-TRAITS) | interoperability.md:43-58 | 45w | From AsRef AsMut C-CONV-TRAITS
+record interoperability#data-structures-implement-serde-s-serialize-deserialize-c | Interoperability > Data structures implement Serde's Serialize, Deserialize (C-SERDE) | interoperability.md:100-135 | 227w | Serialize Deserialize C-SERDE
+record interoperability#data-structures-implement-serde-s-serialize-deserialize-c/2 | Interoperability > Data structures implement Serde's Serialize, Deserialize (C-SERDE) | interoperability.md:137-160 | 69w | Serialize Deserialize C-SERDE
+record interoperability#error-types-are-meaningful-and-well-behaved-c-good-err | Interoperability > Error types are meaningful and well-behaved (C-GOOD-ERR) | interoperability.md:190-228 | 212w | C-GOOD-ERR
+record interoperability#error-types-are-meaningful-and-well-behaved-c-good-err/2 | Interoperability > Error types are meaningful and well-behaved (C-GOOD-ERR) | interoperability.md:230-263 | 196w | C-GOOD-ERR
+record interoperability#error-types-are-meaningful-and-well-behaved-c-good-err/3 | Interoperability > Error types are meaningful and well-behaved (C-GOOD-ERR) | interoperability.md:265-272 | 41w | C-GOOD-ERR
+record interoperability#examples-from-the-standard-library | Interoperability > Conversions use the standard traits From, AsRef, AsMut (C-CONV-TRAITS) > Examples from the standard library | interoperability.md:60-75 | 77w | 
+record interoperability#examples-of-error-messages | Interoperability > Error types are meaningful and well-behaved (C-GOOD-ERR) > Examples of error messages | interoperability.md:276-286 | 44w | 
+record interoperability#generic-reader-writer-functions-take-r-read-and-w-write-by | Interoperability > Generic reader/writer functions take R: Read and W: Write by value (C-RW-VALUE) | interoperability.md:303-332 | 151w | C-RW-VALUE
+record interoperability#types-are-send-and-sync-where-possible-c-send-sync | Interoperability > Types are Send and Sync where possible (C-SEND-SYNC) | interoperability.md:161-189 | 75w | Send Sync C-SEND-SYNC
+record interoperability#types-eagerly-implement-common-traits-c-common-traits | Interoperability > Types eagerly implement common traits (C-COMMON-TRAITS) | interoperability.md:5-42 | 179w | C-COMMON-TRAITS
+record macros#input-syntax-is-evocative-of-the-output-c-evocative | Macros > Input syntax is evocative of the output (C-EVOCATIVE) | macros.md:5-39 | 192w | C-EVOCATIVE
+record macros#input-syntax-is-evocative-of-the-output-c-evocative/2 | Macros > Input syntax is evocative of the output (C-EVOCATIVE) | macros.md:41-67 | 79w | C-EVOCATIVE
+record macros#item-macros-compose-well-with-attributes-c-macro-attr | Macros > Item macros compose well with attributes (C-MACRO-ATTR) | macros.md:68-99 | 91w | C-MACRO-ATTR
+record macros#item-macros-support-visibility-specifiers-c-macro-vis | Macros > Item macros support visibility specifiers (C-MACRO-VIS) | macros.md:141-163 | 54w | C-MACRO-VIS
+record macros#item-macros-work-anywhere-that-items-are-allowed-c-anywhere | Macros > Item macros work anywhere that items are allowed (C-ANYWHERE) | macros.md:100-140 | 136w | C-ANYWHERE
+record macros#type-fragments-are-flexible-c-macro-ty | Macros > Type fragments are flexible (C-MACRO-TY) | macros.md:164-193 | 104w | C-MACRO-TY
+record naming#ad-hoc-conversions-follow-as_-to_-into_-conventions-c-conv | Naming > Ad-hoc conversions follow as_, to_, into_ conventions (C-CONV) | naming.md:49-74 | 211w | as_ to_ into_ C-CONV
+record naming#ad-hoc-conversions-follow-as_-to_-into_-conventions-c-conv/2 | Naming > Ad-hoc conversions follow as_, to_, into_ conventions (C-CONV) | naming.md:75-102 | 168w | as_ to_ into_ C-CONV
+record naming#ad-hoc-conversions-follow-as_-to_-into_-conventions-c-conv/3 | Naming > Ad-hoc conversions follow as_, to_, into_ conventions (C-CONV) | naming.md:108-128 | 75w | as_ to_ into_ C-CONV
+record naming#casing-conforms-to-rfc-430-c-case | Naming > Casing conforms to RFC 430 (C-CASE) | naming.md:5-31 | 177w | C-CASE
+record naming#casing-conforms-to-rfc-430-c-case/2 | Naming > Casing conforms to RFC 430 (C-CASE) | naming.md:33-48 | 73w | C-CASE
+record naming#feature-names-are-free-of-placeholder-words-c-feature | Naming > Feature names are free of placeholder words (C-FEATURE) | naming.md:267-320 | 221w | C-FEATURE
+record naming#getter-names-follow-rust-convention-c-getter | Naming > Getter names follow Rust convention (C-GETTER) | naming.md:129-167 | 143w | C-GETTER
+record naming#getter-names-follow-rust-convention-c-getter/2 | Naming > Getter names follow Rust convention (C-GETTER) | naming.md:169-189 | 82w | C-GETTER
+record naming#iterator-type-names-match-the-methods-that-produce-them-c | Naming > Iterator type names match the methods that produce them (C-ITER-TY) | naming.md:230-266 | 90w | C-ITER-TY
+record naming#methods-on-collections-that-produce-iterators-follow-iter | Naming > Methods on collections that produce iterators follow iter, iter_mut, into_iter (C-ITER) | naming.md:190-229 | 161w | iter iter_mut into_iter C-ITER
+record naming#names-use-a-consistent-word-order-c-word-order | Naming > Names use a consistent word order (C-WORD-ORDER) | naming.md:321-339 | 85w | C-WORD-ORDER
+record necessities#crate-and-its-dependencies-have-a-permissive-license-c | Necessities > Crate and its dependencies have a permissive license (C-PERMISSIVE) | necessities.md:45-77 | 153w | C-PERMISSIVE
+record necessities#crate-and-its-dependencies-have-a-permissive-license-c/2 | Necessities > Crate and its dependencies have a permissive license (C-PERMISSIVE) | necessities.md:79-111 | 194w | C-PERMISSIVE
+record necessities#public-dependencies-of-a-stable-crate-are-stable-c-stable | Necessities > Public dependencies of a stable crate are stable (C-STABLE) | necessities.md:5-44 | 128w | C-STABLE
+record predictability#constructors-are-static-inherent-methods-c-ctor | Predictability > Constructors are static, inherent methods (C-CTOR) | predictability.md:154-192 | 210w | C-CTOR
+record predictability#constructors-are-static-inherent-methods-c-ctor/2 | Predictability > Constructors are static, inherent methods (C-CTOR) | predictability.md:194-217 | 174w | C-CTOR
+record predictability#conversions-live-on-the-most-specific-type-involved-c-conv | Predictability > Conversions live on the most specific type involved (C-CONV-SPECIFIC) | predictability.md:42-64 | 111w | C-CONV-SPECIFIC
+record predictability#examples-from-the-standard-library | Predictability > Constructors are static, inherent methods (C-CTOR) > Examples from the standard library | predictability.md:222-237 | 53w | 
+record predictability#functions-do-not-take-out-parameters-c-no-out | Predictability > Functions do not take out-parameters (C-NO-OUT) | predictability.md:95-123 | 87w | C-NO-OUT
+record predictability#functions-with-a-clear-receiver-are-methods-c-method | Predictability > Functions with a clear receiver are methods (C-METHOD) | predictability.md:65-94 | 118w | C-METHOD
+record predictability#only-smart-pointers-implement-deref-and-derefmut-c-deref | Predictability > Only smart pointers implement Deref and DerefMut (C-DEREF) | predictability.md:136-153 | 61w | Deref DerefMut C-DEREF
+record predictability#operator-overloads-are-unsurprising-c-overload | Predictability > Operator overloads are unsurprising (C-OVERLOAD) | predictability.md:124-135 | 54w | C-OVERLOAD
+record predictability#smart-pointers-do-not-add-inherent-methods-c-smart-ptr | Predictability > Smart pointers do not add inherent methods (C-SMART-PTR) | predictability.md:5-41 | 131w | C-SMART-PTR
+record type-safety#arguments-convey-meaning-through-types-not-bool-or-option-c | Type safety > Arguments convey meaning through types, not bool or Option (C-CUSTOM-TYPE) | type-safety.md:39-69 | 105w | bool Option C-CUSTOM-TYPE
+record type-safety#builders-enable-construction-of-complex-values-c-builder | Type safety > Builders enable construction of complex values (C-BUILDER) | type-safety.md:126-161 | 194w | C-BUILDER
+record type-safety#consuming-builders | Type safety > Builders enable construction of complex values (C-BUILDER) > Consuming builders | type-safety.md:240-281 | 199w | 
+record type-safety#consuming-builders/2 | Type safety > Builders enable construction of complex values (C-BUILDER) > Consuming builders | type-safety.md:283-298 | 73w | 
+record type-safety#newtypes-provide-static-distinctions-c-newtype | Type safety > Newtypes provide static distinctions (C-NEWTYPE) | type-safety.md:5-38 | 127w | C-NEWTYPE
+record type-safety#non-consuming-builders-preferred | Type safety > Builders enable construction of complex values (C-BUILDER) > Non-consuming builders (preferred) | type-safety.md:163-217 | 202w | 
+record type-safety#non-consuming-builders-preferred/2 | Type safety > Builders enable construction of complex values (C-BUILDER) > Non-consuming builders (preferred) | type-safety.md:219-238 | 59w | 
+record type-safety#types-for-a-set-of-flags-are-bitflags-not-enums-c-bitflag | Type safety > Types for a set of flags are bitflags, not enums (C-BITFLAG) | type-safety.md:70-125 | 195w | bitflags C-BITFLAG
+content SUMMARY | SUMMARY.md | text/markdown text
+content about | about.md | text/markdown text
+content checklist | checklist.md | text/markdown text
+content debuggability | debuggability.md | text/markdown text
+content dependability | dependability.md | text/markdown text
+content documentation | documentation.md | text/markdown text
+content external-links | external-links.md | text/markdown text
+content flexibility | flexibility.md | text/markdown text
+content future-proofing | future-proofing.md | text/markdown text
+content interoperability | interoperability.md | text/markdown text
+content macros | macros.md | text/markdown text
+content naming | naming.md | text/markdown text
+content necessities | necessities.md | text/markdown text
+content predictability | predictability.md | text/markdown text
+content type-safety | type-safety.md | text/markdown text
+sha256 95ed0b0edebf89ab13aff8df8b3222ec9caa57bd1232fbcba830672c3824ba47
