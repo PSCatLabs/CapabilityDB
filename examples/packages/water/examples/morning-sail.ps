@@ -1,0 +1,154 @@
+%!PS-Adobe-3.0
+%%Title: morning-sail.ps -- all four demo/water effects in one drawing
+%%BoundingBox: 0 0 720 480
+%%EndComments
+% SPDX-License-Identifier: MIT OR Apache-2.0
+%
+%   pscat --page 720x480 --dpi 120 --png morning-sail.png morning-sail.ps
+
+(lib/artkit.ps) run
+(lib/paintkit.ps) run
+(lib/demo-water/water.ps) run
+
+/ms-wl 206 def                                           % the waterline
+/ms-sun 566 def                                          % the sun's x
+/ms-rgb { aload pop setrgbcolor } bind def
+
+% --- the scene above the water. It is painted once upright and then again
+% by wtr-mirror, so it sets every colour itself and reaches above the page.
+
+/ms-sky {
+  newpath 0 ms-wl moveto 720 0 rlineto 0 330 rlineto -720 0 rlineto closepath
+  0 ms-wl 0 ms-wl 300 add
+  [ [1.0 0.84 0.66] [0.99 0.88 0.76] [0.80 0.88 0.86] [0.50 0.74 0.82] [0.27 0.55 0.71] ]
+  axialsh gradfill
+  % The sun and its haze.
+  0 1 11 {
+    /ms-i exch def
+    gsave 1 0.93 0.74 setrgbcolor 0.055 setalpha
+    newpath ms-sun ms-wl 62 add 112 ms-i 8 mul sub 0 360 arc fill grestore
+  } for
+  1 0.985 0.90 setrgbcolor newpath ms-sun ms-wl 62 add 17 0 360 arc fill
+  % Long soft clouds: a few overlapping slips of light each.
+  [ [ 40 186 250 9 ] [ 150 200 190 6 ] [ 392 222 290 11 ] [ 500 206 230 6 ]
+    [ -30 244 190 8 ] [ 300 146 150 4 ] [ 590 134 170 5 ] ] {
+    aload pop /ms-t exch def /ms-l exch def /ms-y exch ms-wl add def /ms-x exch def
+    7 {
+      gsave 1 0.965 0.90 setrgbcolor 0.24 setalpha
+      /ms-q ms-l 0.35 0.5 frnd mul add mul def           % this slip's length
+      newpath ms-x ms-l ms-q sub frnd mul add ms-y ms-t frnd 0.5 sub mul 1.3 mul add moveto
+      ms-q 0.3 mul 3 ms-q 0.6 mul -2 ms-q 2 rcurveto
+      << /Width ms-t 0.5 frnd add mul /Pressure { pkbell } /StartCap /pointed /EndCap /pointed >> pkribbon
+      grestore
+    } repeat
+  } forall
+} bind def
+
+% x0 step [heights] rgb ms-land -   a headland with a soft top
+/ms-land {
+  ms-rgb /ms-h exch def /ms-s exch def /ms-x exch def
+  newpath ms-x ms-wl moveto
+  ms-h { /ms-y exch ms-wl add def
+    currentpoint exch ms-s 0.5 mul add exch
+    ms-x ms-s 0.5 mul add ms-y ms-x ms-s add ms-y curveto
+    /ms-x ms-x ms-s add def
+  } forall
+  ms-x ms-wl lineto closepath fill
+} bind def
+
+% x y scale ms-gull -
+/ms-gull {
+  gsave 3 1 roll translate dup scale 0.20 0.26 0.32 setrgbcolor
+  newpath -13 5 moveto -8 9 -3 6 0 0 curveto 4 7 9 9 14 4 curveto
+  << /Width 2 /Pressure { pkbell } /StartTaper 0.3 /EndTaper 0.3 >> pkribbon
+  grestore
+} bind def
+
+% rgb-light rgb-dark { path } ms-sail -   a sail with a shaded belly and seams
+/ms-sail {
+  /ms-p exch def /ms-b exch def /ms-a exch def
+  gsave newpath ms-p clip
+    newpath ms-p -34 0 44 0 [ ms-b ms-a ms-a ms-b ] axialsh gradfill
+    ms-b ms-rgb 0.45 setalpha
+    34 27 160 { /ms-y exch def
+      newpath -70 ms-y moveto -20 ms-y 9 sub 30 ms-y 9 sub 80 ms-y 4 add curveto
+      << /Width 1.1 >> pkribbon } for
+  grestore
+} bind def
+
+% The boat stands on y 0 and sails to the left.
+/ms-boat {
+  % mast and boom
+  0.36 0.22 0.14 setrgbcolor
+  newpath 0 12 moveto 0 178 lineto << /Width 3 /EndTaper 0.6 >> pkribbon
+  newpath 0 27 moveto 76 24 lineto << /Width 2.4 >> pkribbon
+  [0.86 0.33 0.20] [0.62 0.17 0.13] {                    % mainsail
+    3 29 moveto 3 173 lineto 30 128 66 76 76 27 curveto 50 22 26 24 3 29 curveto closepath } ms-sail
+  [1.0 0.95 0.84] [0.86 0.76 0.63] {                     % jib
+    -4 164 moveto -34 112 -62 62 -70 21 curveto -46 25 -22 24 -7 30 curveto
+    -15 74 -13 122 -4 164 curveto closepath } ms-sail
+  % pennant
+  0.95 0.72 0.25 setrgbcolor
+  newpath 0 178 moveto 10 184 18 174 28 178 curveto 18 172 10 178 0 171 curveto closepath fill
+  % hull
+  newpath -78 18 moveto -40 13 40 12 84 17 curveto 82 8 76 1 70 -3 curveto
+  -48 -3 lineto -62 2 -72 9 -78 18 curveto closepath
+  0 -3 0 17 [ [0.10 0.24 0.34] [0.13 0.33 0.44] [0.20 0.44 0.54] ] axialsh gradfill
+  0.98 0.95 0.88 setrgbcolor
+  newpath -78 18 moveto -40 13 40 12 84 17 curveto << /Width 3.2 >> pkribbon
+  % someone at the tiller
+  0.14 0.18 0.24 setrgbcolor
+  newpath 48 14 moveto 47 30 60 30 61 14 curveto closepath fill
+  newpath 54 32 5 0 360 arc fill
+  0.95 0.72 0.25 setrgbcolor newpath 47 34 moveto 61 34 lineto 58 40 50 40 47 34 curveto closepath fill
+} bind def
+
+/ms-scene {
+  ms-sky
+  -40 95 [ 34 52 40 58 34 22 12 4 0 ] [0.71 0.78 0.79] ms-land
+  -60 70 [ 30 24 38 26 12 4 0 ] [0.47 0.62 0.65] ms-land
+  520 60 [ 6 16 13 22 30 20 ] [0.60 0.70 0.71] ms-land
+  % a far white sail
+  0.99 0.97 0.92 setrgbcolor
+  newpath 452 ms-wl 3 add moveto 452 ms-wl 38 add lineto 462 ms-wl 22 add 466 ms-wl 12 add 467 ms-wl 4 add curveto closepath fill
+  newpath 450 ms-wl 34 add moveto 446 ms-wl 20 add 442 ms-wl 10 add 438 ms-wl 4 add curveto 449 ms-wl 4 add lineto closepath fill
+  0.22 0.30 0.36 setrgbcolor newpath 438 ms-wl 3 add moveto 470 ms-wl 3 add lineto 465 ms-wl lineto 443 ms-wl lineto closepath fill
+  gsave 236 ms-wl translate 1.14 dup scale ms-boat grestore
+} bind def
+
+3 srand ms-scene
+
+% --- the water, all of it from demo/water -------------------------------
+
+3 srand
+0 0 720 ms-wl { ms-scene } <<
+  /Ripple 0.7 /Tint [0.03 0.33 0.47] /Shallow 0.06 /Deep 0.60 /Seed 5
+>> wtr-mirror
+
+0 0 720 ms-wl <<
+  /Light [0.86 0.95 0.93] /Dark [0.04 0.23 0.31] /Patches 13 /Strength 0.5 /Seed 8
+>> wtr-ripples
+
+610 62 84 << /Rings 4 /Light [1 0.96 0.86] /Dark [0.03 0.20 0.28] /Width 2.6 /Strength 0.95 /Seed 2 >> wtr-rings
+
+0 0 720 ms-wl ms-sun <<
+  /Color [1 0.82 0.55] /Core [1 0.98 0.86] /Count 380 /Strength 1 /Spread 0.12 /Seed 4
+>> wtr-glints
+
+% --- in front: a buoy in the rings, and gulls ----------------------------
+
+/ms-buoy {
+  gsave 610 62 translate
+  newpath -15 -1 moveto -10 -6 10 -6 15 -1 curveto 6 34 lineto -6 34 lineto closepath
+  -15 0 15 0 [ [0.95 0.42 0.24] [0.86 0.25 0.17] [0.55 0.11 0.12] ] axialsh gradfill
+  1 0.95 0.86 setrgbcolor newpath -11.5 11 moveto 11.5 11 lineto 9 21 lineto -9 21 lineto closepath fill
+  0.20 0.24 0.28 setrgbcolor newpath 0 34 moveto 0 46 lineto << /Width 2.4 >> pkribbon
+  1 0.80 0.40 setrgbcolor newpath 0 48 4 0 360 arc fill
+  grestore
+} bind def
+% The mirror also takes a small box of its own: here only the buoy's foot.
+560 0 100 60 { 0.5 setalpha ms-buoy } << /Ripple 1 /Shallow 0 /Deep 0 /Seed 9 >> wtr-mirror
+ms-buoy
+392 424 1.1 ms-gull  430 402 0.8 ms-gull  352 392 0.6 ms-gull
+
+showpage

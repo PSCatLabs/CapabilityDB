@@ -1,0 +1,275 @@
+%!PS-Adobe-3.0
+%%Title: water.ps -- reflections, ripples, rings and glints on open water
+%%Creator: demo/water
+%%EndComments
+% SPDX-License-Identifier: MIT OR Apache-2.0
+% @requires: (lib/artkit.ps) run (lib/paintkit.ps) run
+/walkpath where { pop } { (demo/water needs (lib/artkit.ps) run first) errordict /undefined get exec } ifelse
+/pkribbon where { pop } { (demo/water needs (lib/paintkit.ps) run first) errordict /undefined get exec } ifelse
+
+% Four effects for a sheet of water seen at a low angle. Installed as
+% lib/demo-water/, so a drawing loads it with
+%
+%   (lib/artkit.ps) run (lib/paintkit.ps) run (lib/demo-water/water.ps) run
+%
+% The water is a box, `x y w h`. Its TOP edge is the waterline, the far
+% shore; its bottom edge is the water nearest the viewer. Every effect is
+% small and tight at the top and grows toward the bottom.
+%
+% Paint in this order: the scene, wtr-mirror, wtr-ripples, wtr-rings,
+% wtr-glints, and last whatever stands in front of the water.
+%
+% Every procedure takes a dict of options, all optional; an unknown key is
+% an error. Each has a /Seed, repeats exactly under it, and leaves the
+% caller's rand stream, colour, path and dictionaries as they were. The
+% only names this file defines start with `wtr-`.
+
+% message wtr-fail -   stops with a readable message
+% @internal
+/wtr-fail { errordict /rangecheck get exec } bind def
+
+% opts defaults wtr-options -   opens a private dict holding the defaults
+% overlaid with opts. The caller closes it with `end`.
+% @internal
+/wtr-options {
+  1 index type /dicttype ne { (wtr: the last operand must be a dict of options) wtr-fail } if
+  40 dict begin
+  { def } forall
+  {
+    1 index currentdict exch known not {
+      pop 64 string cvs (wtr: unknown option /) exch
+      dup length 2 index length add string
+      dup 0 4 index putinterval
+      dup 3 index length 3 index putinterval
+      wtr-fail
+    } if
+    def
+  } forall
+} bind def
+
+% - wtr-rnd -> real   -1..1, thinning out toward both ends
+% @internal
+/wtr-rnd { frnd frnd add frnd add 1.5 sub 1.5 div } bind def
+
+% cx cy a b wtr-lens -   appends a flat pointed lens, 2a long and 2b high
+% @internal
+/wtr-lens {
+  10 dict begin
+  /b exch def /a exch def /cy exch def /cx exch def
+  /k a 0.35 mul def
+  cx a sub cy moveto
+  cx k sub cy b 1.33 mul add  cx k add cy b 1.33 mul add  cx a add cy curveto
+  cx k add cy b 1.33 mul sub  cx k sub cy b 1.33 mul sub  cx a sub cy curveto
+  closepath
+  end
+} bind def
+
+% k wtr-facets -   appends the wavelets of one of the /Levels, reading the
+% dict wtr-mirror opened. Every level replays the same stream and keeps its
+% own share, so the levels fit together.
+% @internal
+/wtr-facets {
+  /want exch def
+  Seed srand
+  /d 0.004 def
+  {
+    d 1 ge { exit } if
+    /rh h 0.007 0.05 d mul add mul def                 % row height here
+    /half rh 9 mul def                                 % mean half length
+    /n w half div 0.62 mul Cover mul ceiling cvi def
+    n {
+      /fx x w frnd mul add def
+      /fy wl d h mul sub rh wtr-rnd mul 0.5 mul sub def
+      /fa half 0.45 1.1 frnd mul add mul def
+      /fb rh 0.26 0.3 frnd mul add mul def
+      Levels chance want eq { fx fy fa fb wtr-lens } if
+    } repeat
+    /d d rh 0.62 mul h div add def
+  } loop
+} bind def
+
+% sy shear wtr-reflect -   runs the scene upside down about the waterline,
+% stretched and sheared in proportion to the distance from it. The private
+% dict is off the stack while the caller's procedure runs.
+% @internal
+/wtr-reflect {
+  gsave
+  /sh exch def /sy exch def
+  [ 1 0 sh sy neg  sh wl mul neg  wl sy wl mul add ] concat
+  Start srand
+  currentdict dup /Scene get end
+  exec
+  begin
+  grestore
+} bind def
+
+% @kind: Procedure
+% @summary: Reflects a whole painted scene in rippled water, in one call and in all its own colours. The procedure may set any colours and use any brush, which a directional pkwet pull does not allow. Wavelets each show the scene from a slightly different angle, so edges break up more and more toward the viewer. The scene runs Levels + 1 times. It must reach as far above the waterline as the water does below it, plus about half again, and must not paint the water. If it uses rand, put the same N srand before the scene and before this call.
+% @example: 7 srand scene 7 srand 0 0 640 200 { scene } << /Ripple 0.6 /Tint [0.05 0.2 0.3] >> wtr-mirror
+% @param: /Ripple [0..1] how far wavelets throw the picture about; 0 is a plain mirror (default 0.5)
+% @param: /Cover [ratio] how much of the surface carries wavelets, 0..3 (default 1)
+% @param: /Levels [count] different wavelet slopes, 1..6; each runs the scene once more (default 5)
+% @param: /Tint [rgb array] the colour of the water itself (default [0.06 0.16 0.22])
+% @param: /Shallow [0..1] strength of the tint at the waterline (default 0.08)
+% @param: /Deep [0..1] strength of the tint nearest the viewer (default 0.45)
+% @param: /Seed [integer] picks the pattern of wavelets (default 1)
+/wtr-mirror {
+  << /Ripple 0.5 /Cover 1 /Levels 5 /Tint [0.06 0.16 0.22]
+     /Shallow 0.08 /Deep 0.45 /Seed 1 >> wtr-options
+  dup xcheck not { (wtr-mirror: x y w h { scene } opts; the scene must be a procedure) wtr-fail } if
+  /Scene exch def
+  /h exch def /w exch def /y exch def /x exch def
+  Levels 1 lt Levels 6 gt or { (wtr-mirror: /Levels must be 1 to 6) wtr-fail } if
+  /wl y h add def
+  /Start rrand def
+  gsave
+  x y w h rectclip
+  1 0 wtr-reflect
+  Ripple 0 gt {
+    0 1 Levels 1 sub {
+      /lv exch def
+      gsave
+      newpath lv wtr-facets clip
+      [ 0.16 -0.12 0.34 -0.22 0.55 -0.30 ] lv get Ripple mul 1 add
+      [ 0.05 -0.07 -0.03 0.10 0.07 -0.12 ] lv get Ripple mul
+      wtr-reflect
+      grestore
+    } for
+  } if
+  % The water's own colour: thin veils, each reaching a little less far up.
+  Tint aload pop setrgbcolor
+  Shallow setalpha x y w h rectfill
+  /steps 48 def
+  1 1 Deep sub 1 Shallow sub div 0.001 max 1 steps div exp sub setalpha
+  1 1 steps { /i exch def x y w h 1 i steps div 0.8 exp sub mul rectfill } for
+  grestore
+  Start srand
+  end
+} bind def
+
+% @kind: Procedure
+% @summary: Wind on the water: loose patches of long thin crests, light above and dark beneath, drawn fine at the waterline and broad near the viewer.
+% @example: 0 0 640 200 << /Light [0.9 0.95 0.9] /Dark [0.05 0.2 0.3] /Patches 14 >> wtr-ripples
+% @param: /Patches [count] patches of wind (default 12)
+% @param: /Crests [count] mean crests in a patch (default 9)
+% @param: /Light [rgb array] the lit side of a crest (default [0.92 0.95 0.95])
+% @param: /Dark [rgb array] the far side of a crest (default [0.05 0.14 0.20])
+% @param: /Strength [0..1] opacity of the crests nearest the viewer (default 0.5)
+% @param: /Seed [integer] picks the pattern (default 1)
+/wtr-ripples {
+  << /Patches 12 /Crests 9 /Light [0.92 0.95 0.95] /Dark [0.05 0.14 0.20]
+     /Strength 0.5 /Seed 1 >> wtr-options
+  /h exch def /w exch def /y exch def /x exch def
+  /wl y h add def /Start rrand def
+  Seed srand
+  gsave
+  x y w h rectclip
+  Patches {
+    /pd frnd 1.3 exp def
+    /px x w frnd mul add def
+    Crests 0.5 frnd add mul cvi {
+      /d pd 0.10 0.25 pd mul add wtr-rnd mul add 0.01 max 0.99 min def
+      /s 0.12 0.88 d mul add def                       % size at this depth
+      /cx px w 0.16 mul s 0.4 add mul wtr-rnd mul add def
+      /cy wl d h mul sub def
+      /len w s mul 0.03 0.09 frnd mul add mul def
+      /bow s 2.2 mul wtr-rnd mul def
+      /wd s 2.4 mul 0.5 frnd add mul def
+      Strength 0.35 0.65 d mul add mul setalpha
+      [ [ Dark wd -0.8 mul ] [ Light 0 ] ] {
+        aload pop /dy exch def aload pop setrgbcolor
+        newpath cx len sub cy dy add moveto
+        cx len 0.3 mul sub cy dy add bow add
+        cx len 0.3 mul add cy dy add bow sub
+        cx len add cy dy add curveto
+        << /Width wd /Pressure { pkbell } /Pitch len 9 div 0.8 max
+           /StartCap /pointed /EndCap /pointed >> pkribbon
+      } forall
+    } repeat
+  } repeat
+  grestore
+  Start srand
+  end
+} bind def
+
+% @kind: Procedure
+% @summary: Rings spreading over the water from one point, as from a raindrop, a fish or a mooring post. Flattened by the low viewpoint, lit on one flank and dark on the other, fading as they widen.
+% @example: 320 90 70 << /Rings 5 /Light [1 0.97 0.85] >> wtr-rings
+% @param: /Rings [count] number of rings (default 4)
+% @param: /Flat [ratio] height of a ring over its width; must be > 0 (default 0.26)
+% @param: /Light [rgb array] the lit flank (default [0.95 0.97 0.96])
+% @param: /Dark [rgb array] the shaded flank (default [0.05 0.14 0.20])
+% @param: /Width [points] width of the innermost ring's line (default 1.8)
+% @param: /Strength [0..1] opacity of the innermost ring (default 0.8)
+% @param: /Seed [integer] picks where the rings are broken (default 1)
+/wtr-rings {
+  << /Rings 4 /Flat 0.26 /Light [0.95 0.97 0.96] /Dark [0.05 0.14 0.20]
+     /Width 1.8 /Strength 0.8 /Seed 1 >> wtr-options
+  /r exch def /cy exch def /cx exch def
+  Flat 0 le { (wtr-rings: /Flat must be > 0) wtr-fail } if
+  /Start rrand def
+  Seed srand
+  /m matrix def
+  gsave
+  1 1 Rings {
+    /i exch def
+    /t i Rings div def
+    /rr r t 0.85 exp mul def
+    Strength 1 0.75 t mul sub mul setalpha
+    % Three arcs a flank, a fainter echo beside each, with gaps that differ from ring to ring.
+    [ [ Dark 6 0 ] [ Light 186 0 ] [ Light 20 1.2 ] [ Dark 200 -1.2 ] ] {
+      aload pop /dy exch def /a0 exch def aload pop setrgbcolor
+      0 1 2 {
+        /j exch def
+        /b0 a0 j 56 mul add 12 frnd mul add def
+        /b1 b0 42 16 frnd mul add add def
+        newpath
+        m currentmatrix pop
+        cx cy dy Width mul 0.7 mul add translate 1 Flat scale
+        0 0 rr b0 b1 arc
+        m setmatrix
+        << /Width Width 1 0.45 t mul sub mul /Pressure { pkbell } /Pitch rr 0.09 mul 0.8 max
+           /StartCap /pointed /EndCap /pointed >> pkribbon
+      } for
+    } forall
+  } for
+  grestore
+  Start srand
+  end
+} bind def
+
+% @kind: Procedure
+% @summary: The glitter path under a low sun or moon: flakes of light down the water below sx, packed at the waterline and loosening toward the viewer, bright along the middle and the light's own colour at the sides.
+% @example: 0 0 640 200 420 << /Color [1 0.7 0.35] /Core [1 0.96 0.82] >> wtr-glints
+% @param: /Count [count] flakes of light (default 260)
+% @param: /Spread [fraction of w] half width of the path nearest the viewer; must be > 0 (default 0.13)
+% @param: /Reach [0..1] how far toward the viewer the path runs (default 1)
+% @param: /Color [rgb array] flakes at the sides (default [1 0.78 0.45])
+% @param: /Core [rgb array] flakes along the middle (default [1 0.97 0.86])
+% @param: /Strength [0..1] opacity along the middle (default 0.9)
+% @param: /Size [ratio] scales every flake (default 1)
+% @param: /Seed [integer] picks the pattern (default 1)
+/wtr-glints {
+  << /Count 260 /Spread 0.13 /Reach 1 /Color [1 0.78 0.45] /Core [1 0.97 0.86]
+     /Strength 0.9 /Size 1 /Seed 1 >> wtr-options
+  /sx exch def
+  /h exch def /w exch def /y exch def /x exch def
+  /wl y h add def /Start rrand def
+  Seed srand
+  gsave
+  x y w h rectclip
+  Count {
+    /d frnd 1.5 exp Reach mul def
+    /u wtr-rnd def
+    /off u abs def
+    /s 0.10 0.90 d mul add h mul 0.01 mul Size mul def
+    /fx sx w Spread mul 0.35 0.65 d mul add mul u mul 1.6 mul add def
+    /fy wl d h mul sub def
+    Core Color off 1.7 mul 1 min mix3 setrgbcolor
+    Strength 1 off 0.7 mul sub mul 1 d Reach div 3 exp 0.6 mul sub mul 0 max setalpha
+    newpath fx fy s 3.2 7 frnd mul add mul s 0.38 0.4 frnd mul add mul wtr-lens fill
+  } repeat
+  grestore
+  Start srand
+  end
+} bind def
