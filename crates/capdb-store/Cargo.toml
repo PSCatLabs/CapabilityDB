@@ -13,4 +13,10 @@ workspace = true
 
 [dependencies]
 capdb-core.workspace = true
+duckdb.workspace = true
+schemars.workspace = true
+semver.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
 thiserror.workspace = true
