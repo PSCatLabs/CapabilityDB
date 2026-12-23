@@ -1,0 +1,16 @@
+[package]
+name = "capdb-embed"
+description = "Local embedding models"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+capdb-core.workspace = true
+thiserror.workspace = true

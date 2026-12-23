@@ -1,0 +1,17 @@
+[package]
+name = "capdb-import-pscat"
+description = "Importer for PSCat libraries, skills and gallery"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+capdb-core.workspace = true
+clap.workspace = true
