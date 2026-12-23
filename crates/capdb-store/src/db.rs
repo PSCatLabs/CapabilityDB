@@ -15,7 +15,7 @@ pub const SCHEMA_VERSION: i64 = 1;
 /// A vector belongs to a text, so records with equal text share one.
 pub fn schema(dimension: usize) -> String {
     format!(
-        "CREATE TABLE meta (schema_version BIGINT, space_id VARCHAR, space VARCHAR);
+        "CREATE TABLE meta (schema_version BIGINT, document_space_id VARCHAR, space VARCHAR);
          CREATE TABLE collections (id VARCHAR, header VARCHAR);
          CREATE TABLE resources (collection VARCHAR, id VARCHAR, json VARCHAR);
          CREATE TABLE records (ix BIGINT, collection VARCHAR, resource VARCHAR,
@@ -40,9 +40,17 @@ pub fn create(path: &Path) -> duckdb::Result<Connection> {
     Connection::open_with_flags(path, offline(Config::default())?)
 }
 
+/// The space of the vectors in a catalog.
+pub struct StoredSpace {
+    /// `Space::document_id` when it was written. Two catalogs or embedders
+    /// with the same one have vectors that can be compared.
+    pub document_id: String,
+    pub space: Space,
+}
+
 pub struct Opened {
     pub conn: Connection,
-    pub space: Space,
+    pub stored: StoredSpace,
 }
 
 /// Opens an existing catalog read-only and checks that we can read it.
@@ -66,11 +74,14 @@ pub fn open(path: &Path) -> Result<Opened, StoreError> {
             found,
         });
     }
-    let space: String = conn
-        .query_row("SELECT space FROM meta", [], |r| r.get(0))
+    let (document_id, space): (String, String) = conn
+        .query_row("SELECT document_space_id, space FROM meta", [], |r| {
+            Ok((r.get(0)?, r.get(1)?))
+        })
         .map_err(|e| damaged(e.to_string()))?;
     let space = serde_json::from_str(&space).map_err(|e| damaged(e.to_string()))?;
-    Ok(Opened { conn, space })
+    let stored = StoredSpace { document_id, space };
+    Ok(Opened { conn, stored })
 }
 
 #[cfg(test)]

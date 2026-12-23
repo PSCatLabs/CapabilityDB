@@ -8,7 +8,7 @@ use std::sync::{Mutex, MutexGuard, PoisonError};
 use std::time::SystemTime;
 
 use capdb_core::collection::{Content, Edge, Header, Record, Resource};
-use capdb_core::embed::{Embedder, Space};
+use capdb_core::embed::Embedder;
 use capdb_core::rank::{Bm25, fuse, tokens};
 use capdb_core::search::{
     Compatibility, ContentRequest, ContentResponse, DEFAULT_CONTENT_CHARS, DEFAULT_LIMIT,
@@ -18,6 +18,7 @@ use capdb_core::search::{
 use duckdb::types::Value;
 use duckdb::{Connection, OptionalExt, params};
 
+use crate::db::StoredSpace;
 use crate::snippet::{clip, snippet};
 use crate::{CollectionInfo, StoreError, build, catalog_path, db, page};
 
@@ -66,7 +67,7 @@ struct State {
     identity: Identity,
     /// Keeps the file's number from being used again for a newer catalog.
     _file: File,
-    space: Space,
+    stored: StoredSpace,
     collections: Vec<CollectionInfo>,
     resources: Vec<Entry>,
     /// By `collection:id`.
@@ -219,12 +220,12 @@ impl State {
     }
 
     fn read(opened: db::Opened, identity: Identity, file: File) -> Result<Self, QueryError> {
-        let db::Opened { conn, space } = opened;
+        let db::Opened { conn, stored } = opened;
         let mut state = State {
             conn: Mutex::new(conn),
             identity,
             _file: file,
-            space,
+            stored,
             collections: Vec::new(),
             resources: Vec::new(),
             references: HashMap::new(),
@@ -498,25 +499,25 @@ impl State {
         if self.records.is_empty() {
             return Ok(Vec::new());
         }
-        if e.space().id() != self.space.id() {
+        if e.space().document_id() != self.stored.document_id {
             return Err(QueryError::SpaceMismatch(format!(
                 "the catalog was embedded with {} (space {}), and this query would use {} (space {}); \
                  use the same model and settings, or import the collections again with this one",
-                self.space.model,
-                self.space.id(),
+                self.stored.space.model,
+                self.stored.document_id,
                 e.space().model,
-                e.space().id()
+                e.space().document_id()
             )));
         }
         let vector = e.embed_query(query).map_err(internal)?;
-        let vector = build::checked(vector, &self.space).map_err(internal)?;
+        let vector = build::checked(vector, &self.stored.space).map_err(internal)?;
         let mut scores = vec![f32::NAN; self.vectors];
         {
             let conn = self.conn();
             let mut statement = conn
                 .prepare_cached(&format!(
                     "SELECT ix, array_cosine_similarity(embedding, ?::FLOAT[{}]) FROM vectors",
-                    self.space.dimension
+                    self.stored.space.dimension
                 ))
                 .map_err(internal)?;
             let mut rows = statement.query([Value::List(vector)]).map_err(internal)?;

@@ -9,6 +9,7 @@ use capdb_core::embed::{EmbedError, Embedder, Space, normalize};
 use duckdb::types::Value;
 use duckdb::{Connection, params};
 
+use crate::db::StoredSpace;
 use crate::{ImportReport, StoreError, catalog_path, db};
 
 const LOCK_FILE: &str = "catalog.lock";
@@ -20,8 +21,9 @@ const MAX_DIMENSION: usize = 100_000;
 /// Replaces the collection `c.header.id` whole and keeps the others.
 ///
 /// Vectors are copied from the old catalog when the embedding space and the
-/// text are the same. If `e` uses another space, the texts of every
-/// collection are embedded again, because one catalog has one space.
+/// text are the same; the query prefix does not matter. If `e` uses another
+/// space, the texts of every collection are embedded again, because one
+/// catalog has one space.
 /// `progress` gets texts embedded so far and in total. On an error the old
 /// catalog stays as it was.
 pub fn import(
@@ -38,7 +40,7 @@ pub fn import(
     fs::create_dir_all(dir).map_err(|err| StoreError::io("create", dir, err))?;
     let writer = Writer::lock(dir)?;
     let old = match catalog_path(dir).try_exists() {
-        Ok(true) => Some(db::open(&catalog_path(dir))?.space),
+        Ok(true) => Some(db::open(&catalog_path(dir))?.stored),
         Ok(false) => None,
         Err(err) => return Err(StoreError::io("read", dir, err)),
     };
@@ -65,9 +67,9 @@ pub fn remove(dir: &Path, collection: &str) -> Result<(), StoreError> {
         });
     }
     drop(statement);
-    let space = old.space;
+    let stored = old.stored;
     drop(old.conn);
-    writer.rebuild(Some(&space), collection, None, &mut |_, _| {})?;
+    writer.rebuild(Some(&stored), collection, None, &mut |_, _| {})?;
     Ok(())
 }
 
@@ -99,7 +101,7 @@ impl<'a> Writer<'a> {
 
     fn rebuild(
         &self,
-        old: Option<&Space>,
+        old: Option<&StoredSpace>,
         id: &str,
         put: Option<(&Collection, &dyn Embedder)>,
         progress: &mut dyn FnMut(usize, usize),
@@ -141,7 +143,7 @@ impl<'a> Writer<'a> {
     fn fill(
         &self,
         conn: &Connection,
-        old: Option<&Space>,
+        old: Option<&StoredSpace>,
         id: &str,
         put: Option<(&Collection, &dyn Embedder)>,
         progress: &mut dyn FnMut(usize, usize),
@@ -152,13 +154,13 @@ impl<'a> Writer<'a> {
         };
         let space = put
             .map(|(_, e)| e.space())
-            .or(old)
+            .or(old.map(|o| &o.space))
             .expect("remove needs a catalog");
-        report.space_changed = old.is_some_and(|o| o.id() != space.id());
+        report.space_changed = old.is_some_and(|o| o.document_id != space.document_id());
         conn.execute_batch(&db::schema(space.dimension))?;
         conn.execute(
             "INSERT INTO meta VALUES (?, ?, ?)",
-            params![db::SCHEMA_VERSION, space.id(), json(space)],
+            params![db::SCHEMA_VERSION, space.document_id(), json(space)],
         )?;
         if old.is_some() {
             let path = catalog_path(self.dir);

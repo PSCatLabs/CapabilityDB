@@ -208,6 +208,28 @@ fn another_model_embeds_every_collection_again() {
 }
 
 #[test]
+fn another_query_prefix_embeds_nothing_again() {
+    let dir = tempfile::tempdir().unwrap();
+    let c = documents("a", &[("x", "apple"), ("y", "pear")]);
+    import(dir.path(), &c).unwrap();
+    let mut e = TestEmbedder::default();
+    e.space.query_prefix = "query: ".into();
+    // Searching needs no new import, and importing copies the vectors.
+    let s = Searcher::open(dir.path()).unwrap();
+    assert_eq!(refs(&s.search(&ask("apple"), &e).unwrap())[0], "a:x");
+    let r = capdb_store::import(dir.path(), &c, &e, &mut |_, _| {}).unwrap();
+    assert_eq!((r.embedded, r.reused, r.space_changed), (0, 2, false));
+    // A document prefix does change the vectors.
+    e.space.document_prefix = "passage: ".into();
+    assert!(matches!(
+        s.search(&ask("apple"), &e),
+        Err(QueryError::SpaceMismatch(_))
+    ));
+    let r = capdb_store::import(dir.path(), &c, &e, &mut |_, _| {}).unwrap();
+    assert_eq!((r.embedded, r.reused, r.space_changed), (2, 0, true));
+}
+
+#[test]
 fn unknown_schema_and_damaged_files_are_refused_and_kept() {
     let dir = tempfile::tempdir().unwrap();
     let c = documents("k", &[("bread", "flour")]);
