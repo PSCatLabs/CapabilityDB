@@ -513,6 +513,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "capdb-eval"
+version = "0.0.0"
+dependencies = [
+ "anyhow",
+ "capdb-core",
+ "capdb-embed",
+ "capdb-store",
+ "clap",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "capdb-import"
 version = "0.0.0"
 dependencies = [

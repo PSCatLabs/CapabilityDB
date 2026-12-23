@@ -49,7 +49,7 @@ impl Default for RankOptions {
     fn default() -> Self {
         RankOptions {
             meaning: 1.0,
-            words: 1.0,
+            words: 0.5,
             names: true,
         }
     }
@@ -581,7 +581,9 @@ impl State {
         })
         .collect();
         let mut at: HashMap<u32, usize> = (0..).zip(&order).map(|(i, r)| (r.resource, i)).collect();
-        for (ix, _) in fuse(&[(options.meaning, &meaning[..]), (options.words, &words[..])]) {
+        // The weights order resources. Evidence counts both lists alike, or the
+        // lighter one would hardly ever be shown. A list that is off is empty.
+        for (ix, _) in fuse(&[(1.0, &meaning[..]), (1.0, &words[..])]) {
             let via = [(Via::Meaning, &meaning), (Via::Words, &words)]
                 .into_iter()
                 .filter(|(_, list)| list.contains(&ix))
