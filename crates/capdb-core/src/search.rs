@@ -229,6 +229,10 @@ pub struct ContentResponse {
     /// Line to continue from, if the text was cut.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub next_line: Option<u32>,
+    /// True if the last returned line was itself longer than `max_chars`.
+    /// Its rest is not in `next_line`; ask again with a larger `max_chars`.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub line_cut: bool,
 }
 
 /// Stable error codes, the same in the CLI and MCP.
