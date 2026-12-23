@@ -1,0 +1,15 @@
+rust-api-guidelines:SUMMARY
+rust-api-guidelines:about
+rust-api-guidelines:checklist
+rust-api-guidelines:debuggability
+rust-api-guidelines:dependability
+rust-api-guidelines:documentation
+rust-api-guidelines:external-links
+rust-api-guidelines:flexibility
+rust-api-guidelines:future-proofing
+rust-api-guidelines:interoperability
+rust-api-guidelines:macros
+rust-api-guidelines:naming
+rust-api-guidelines:necessities
+rust-api-guidelines:predictability
+rust-api-guidelines:type-safety
