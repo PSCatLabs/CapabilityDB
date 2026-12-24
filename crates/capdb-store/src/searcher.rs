@@ -483,6 +483,24 @@ impl State {
                 )));
             }
         }
+        // Authors choose tags freely, so a caller can only guess.
+        let mut known: BTreeMap<&str, usize> = BTreeMap::new();
+        if !r.tags.is_empty() {
+            for entry in self.resources.iter().filter(|e| self.searched(e, r)) {
+                for tag in &entry.resource.tags {
+                    *known.entry(tag).or_default() += 1;
+                }
+            }
+        }
+        if let Some(tag) = r.tags.iter().find(|t| !known.contains_key(t.as_str())) {
+            let mut most: Vec<_> = known.into_iter().collect();
+            most.sort_by_key(|&(_, n)| std::cmp::Reverse(n));
+            let most: Vec<String> = most.iter().take(20).map(|(t, _)| clip(t, 60)).collect();
+            return Err(QueryError::NotFound(match most.is_empty() {
+                true => format!("no tag {tag:?}; nothing searched here has tags"),
+                false => format!("no tag {tag:?}; use some of: {}", most.join(", ")),
+            }));
+        }
         for (runtime, version) in &r.runtimes {
             if semver::Version::parse(version).is_err() {
                 return bad(format!(
@@ -500,9 +518,13 @@ impl State {
         Ok(limit)
     }
 
-    fn passes(&self, entry: &Entry, r: &SearchRequest) -> bool {
+    fn searched(&self, entry: &Entry, r: &SearchRequest) -> bool {
         let collection = &self.collections[entry.collection].id;
-        (r.collections.is_empty() || r.collections.contains(collection))
+        r.collections.is_empty() || r.collections.contains(collection)
+    }
+
+    fn passes(&self, entry: &Entry, r: &SearchRequest) -> bool {
+        self.searched(entry, r)
             && (r.kinds.is_empty() || r.kinds.contains(&entry.resource.kind))
             && r.tags.iter().all(|t| entry.resource.tags.contains(t))
     }
