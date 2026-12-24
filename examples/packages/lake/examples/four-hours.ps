@@ -1,0 +1,33 @@
+%!PS-Adobe-3.0
+%%Title: four-hours.ps -- one lake from demo/lake at four hours
+%%BoundingBox: 0 0 840 660
+%%EndComments
+% SPDX-License-Identifier: MIT OR Apache-2.0
+%
+%   pscat --page 840x660 --dpi 68 --png four-hours.png four-hours.ps
+
+(lib/artkit.ps) run
+(lib/paintkit.ps) run
+(lib/demo-water/water.ps) run
+(lib/demo-lake/lake.ps) run
+
+0.965 0.95 0.915 setrgbcolor 0 0 840 660 rectfill
+
+/fh-seed 1 def
+30 228 780 402 << /Hour 18.6 /Seed fh-seed >> lake-scene
+30  54 250 140 << /Hour 6.3 /Seed fh-seed /Haze 1 >> lake-scene
+295 54 250 140 << /Hour 13 /Seed fh-seed >> lake-scene
+560 54 250 140 << /Hour 22.5 /Seed fh-seed /Ripple 0.25 >> lake-scene
+
+% x y (words) fh-label -   centred, in the ink of the evening picture
+/fh-label {
+  /Palatino-Italic findfont 13 scalefont setfont
+  18.6 lake-light /Ink get aload pop setrgbcolor
+  3 1 roll moveto dup stringwidth pop -2 div 0 rmoveto show
+} bind def
+420 208 (sunset) fh-label
+155  34 (sunrise) fh-label
+420  34 (midday) fh-label
+685  34 (night) fh-label
+
+showpage

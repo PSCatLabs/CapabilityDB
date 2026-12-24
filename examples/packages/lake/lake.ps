@@ -1,0 +1,353 @@
+%!PS-Adobe-3.0
+%%Title: lake.ps -- a mountain lake at any hour of the day
+%%Creator: demo/lake
+%%EndComments
+% SPDX-License-Identifier: MIT OR Apache-2.0
+% @requires: (lib/artkit.ps) run (lib/paintkit.ps) run (lib/demo-water/water.ps) run
+/walkpath where { pop } { (demo/lake needs (lib/artkit.ps) run first) errordict /undefined get exec } ifelse
+/pkribbon where { pop } { (demo/lake needs (lib/paintkit.ps) run first) errordict /undefined get exec } ifelse
+/wtr-mirror where { pop } { (demo/lake needs the package demo/water: \(lib/demo-water/water.ps\) run first) errordict /undefined get exec } ifelse
+
+% One composition, any hour. Installed as lib/demo-lake/, so a drawing loads
+% it with
+%
+%   (lib/artkit.ps) run (lib/paintkit.ps) run
+%   (lib/demo-water/water.ps) run (lib/demo-lake/lake.ps) run
+%   0 0 720 400 << /Hour 18.6 >> lake-scene
+%
+% The hour sets the light: `lake-light` blends the colours of the nearest
+% hours in lake-hours, and places the sun or the moon. The land comes from
+% /Seed alone, so the same seed at two hours is the same place.
+%
+% Every picture is laid out on a canvas 500 units high and scaled into the
+% caller's box. The only names this file defines start with `lake-`, and the
+% caller's rand stream, colour, path and dictionaries are left as they were.
+
+% message lake-fail -   stops with a readable message
+% @internal
+/lake-fail { errordict /rangecheck get exec } bind def
+
+% opts defaults lake-options -   opens a private dict: defaults, then opts.
+% The caller closes it with `end`.
+% @internal
+/lake-options {
+  1 index type /dicttype ne { (lake: the last operand must be a dict of options) lake-fail } if
+  100 dict begin
+  { def } forall
+  {
+    1 index currentdict exch known not {
+      pop 64 string cvs (lake: unknown option /) exch
+      dup length 2 index length add string
+      dup 0 4 index putinterval
+      dup 3 index length 3 index putinterval
+      lake-fail
+    } if
+    def
+  } forall
+} bind def
+
+% The light, hour by hour. Sky from the top down, hills from far to near,
+% then mist, foreground, the light's own colour and the water's.
+% @internal
+/lake-keys [ /Top /Mid /Low /Far /Near /Mist /Ink /Glow /Water ] def
+% @internal
+/lake-hours [
+  %        Top            Mid            Low            Far            Near           Mist           Ink            Glow           Water
+  [ 0.0  [.03 .05 .14]  [.07 .12 .26]  [.17 .25 .40]  [.15 .22 .36]  [.05 .09 .17]  [.24 .33 .48]  [.015 .03 .07] [.90 .94 1.0]  [.02 .06 .15] ]
+  [ 4.4  [.05 .08 .20]  [.14 .20 .37]  [.36 .38 .52]  [.23 .28 .44]  [.07 .12 .21]  [.38 .43 .57]  [.02 .04 .09]  [.95 .92 .95]  [.04 .09 .20] ]
+  [ 6.3  [.36 .52 .70]  [.84 .74 .78]  [1.0 .82 .66]  [.72 .66 .75]  [.26 .34 .44]  [.99 .87 .81]  [.09 .15 .22]  [1.0 .86 .66]  [.18 .32 .46] ]
+  [ 9.0  [.24 .52 .74]  [.56 .77 .85]  [.93 .94 .87]  [.60 .73 .78]  [.13 .35 .37]  [.90 .95 .92]  [.05 .17 .18]  [1.0 .98 .88]  [.04 .29 .39] ]
+  [ 13.  [.13 .42 .70]  [.40 .69 .85]  [.84 .93 .93]  [.52 .69 .77]  [.10 .34 .30]  [.86 .94 .94]  [.04 .16 .14]  [1.0 1.0 .94]  [.02 .28 .41] ]
+  [ 16.4 [.24 .47 .68]  [.68 .77 .77]  [1.0 .89 .68]  [.64 .67 .68]  [.18 .32 .29]  [1.0 .90 .74]  [.06 .14 .14]  [1.0 .92 .68]  [.07 .27 .36] ]
+  [ 18.6 [.17 .18 .42]  [.75 .37 .45]  [1.0 .69 .36]  [.63 .36 .47]  [.17 .13 .27]  [1.0 .64 .46]  [.05 .04 .11]  [1.0 .76 .42]  [.15 .10 .28] ]
+  [ 20.2 [.05 .09 .25]  [.24 .24 .47]  [.80 .50 .48]  [.31 .28 .47]  [.08 .10 .21]  [.52 .42 .54]  [.02 .04 .10]  [1.0 .82 .64]  [.05 .08 .21] ]
+  [ 22.  [.03 .05 .14]  [.07 .12 .26]  [.17 .25 .40]  [.15 .22 .36]  [.05 .09 .17]  [.24 .33 .48]  [.015 .03 .07] [.90 .94 1.0]  [.02 .06 .15] ]
+  [ 24.  [.03 .05 .14]  [.07 .12 .26]  [.17 .25 .40]  [.15 .22 .36]  [.05 .09 .17]  [.24 .33 .48]  [.015 .03 .07] [.90 .94 1.0]  [.02 .06 .15] ]
+] def
+
+% @kind: Procedure
+% @summary: The light over the lake at an hour of the day, as a dict of colours, for matching a title, a frame or your own shapes to a lake-scene. Holds the [r g b] colours Top Mid Low (sky), Far Near (hills), Mist Ink Glow Water; Night, 0 by day to 1 in full dark; and LampX and LampY, 0..1, where the sun or moon stands across the picture and above the horizon.
+% @example: 18.6 lake-light /Low get aload pop setrgbcolor
+/lake-light {
+  30 dict begin
+  dup type /integertype eq 1 index type /realtype eq or not { (lake-light: the hour must be a number) lake-fail } if
+  dup 0 lt 1 index 24 gt or { (lake-light: the hour must be 0 to 24) lake-fail } if
+  /H exch def
+  /out 16 dict def
+  /i 0 def
+  { lake-hours i 1 add get 0 get H ge { exit } if /i i 1 add def } loop
+  /A lake-hours i get def /B lake-hours i 1 add get def
+  /t H A 0 get sub B 0 get A 0 get sub div def
+  1 1 9 { /k exch def
+    out lake-keys k 1 sub get [ A k get B k get t mix3 ] put
+  } for
+  out /Night
+    H 12 gt { H 19 sub 2.2 div } { 6 H sub 1.8 div } ifelse
+    0 max 1 min put
+  % The sun crosses from right to left between 6 and 19, the moon after it.
+  /s H 6 ge H 19 le and { H 6 sub 13 div } { H 19 gt { H 19 sub } { H 5 add } ifelse 11 div } ifelse def
+  out /LampX 0.76 0.46 s mul sub put
+  out /LampY 0.10 0.80 s 180 mul sin mul add put
+  out
+  end
+} bind def
+
+% rgb lake-ink -
+% @internal
+/lake-ink { aload pop setrgbcolor } bind def
+
+% Everything below reads the private dict that lake-sky or lake-scene opened:
+% VW the canvas width, WL the waterline, the colours of lake-light.
+
+% - lake-setup -   turns x y w h and the options into that dict
+% @internal
+/lake-setup {
+  /bh exch def /bw exch def /by exch def /bx exch def
+  bw 0 le bh 0 le or { (lake: the box must have a width and a height) lake-fail } if
+  Hour lake-light { def } forall
+  /VW bw bh div 500 mul def
+  /Start rrand def
+} bind def
+
+% @internal
+/lake-canvas { newpath bx by bw bh rectclip bx by translate bh 500 div dup scale } bind def
+
+% x y length thickness lake-slips -   a soft cloud or a bank of mist in the
+% current colour: overlapping slips of light
+% @internal
+/lake-slips {
+  12 dict begin
+  /t exch def /l exch def /y exch def /x exch def
+  8 {
+    /q l 0.3 0.55 frnd mul add mul def
+    newpath x l q sub frnd mul add y t frnd 0.5 sub mul 1.2 mul add moveto
+    q 0.3 mul t 0.3 mul q 0.6 mul t -0.2 mul q t 0.1 mul rcurveto
+    << /Width t 0.4 frnd add mul /Pressure { pkbell } /StartCap /pointed /EndCap /pointed >> pkribbon
+  } repeat
+  end
+} bind def
+
+% @internal
+/lake-paint-sky {
+  Seed 100 add srand
+  newpath 0 WL moveto VW 0 rlineto 0 700 rlineto VW neg 0 rlineto closepath
+  0 WL 0 500 [ Low [ Low Mid 0.55 mix3 ] Mid [ Mid Top 0.6 mix3 ] Top ] axialsh gradfill
+  Night 0 gt {
+    170 {
+      /sx VW frnd mul def /sy WL 60 add 560 frnd mul add def /sb frnd def
+      1 0.98 0.92 setrgbcolor
+      Night sy WL sub 260 div 1 min mul 0.25 0.7 sb mul add mul setalpha
+      newpath sx sy 0.45 sb 5 exp 1.1 mul add 0 360 arc fill
+    } repeat
+  } if
+  /lx VW LampX mul def /ly WL 500 WL sub LampY mul add def
+  Glow lake-ink
+  1 1 44 { 0.016 setalpha newpath lx ly 3 -1 roll dup 2.4 mul exch dup mul 0.055 mul add 16 add 0 360 arc fill } for
+  1 setalpha
+  [ Glow [1 1 0.97] 0.7 mix3 ] lake-ink
+  newpath lx ly 18 0 360 arc fill
+  % Clouds, lit from below toward the horizon.
+  [ [ .02 .30 .34 9 ] [ .50 .40 .36 11 ] [ .10 .58 .30 12 ] [ .62 .70 .42 13 ] [ .30 .21 .26 6 ]
+    [ .72 .24 .24 6 ] [ -.06 .84 .36 12 ] ] {
+    aload pop /ct exch def /cl exch def /cy exch def /cx exch def
+    [ [ Glow Mist 0.4 mix3 ] Mid cy 0.75 mul mix3 ] lake-ink
+    0.20 1 Night 0.72 mul sub mul setalpha
+    VW cx mul 60 frnd mul add WL 500 WL sub cy mul add VW cl mul ct lake-slips
+  } forall
+  1 setalpha
+} bind def
+
+% u lake-crest -> 0..1   the outline of one range, from the waves in Pn
+% @internal
+/lake-crest {
+  /cu exch def
+  0 Pn { aload pop 3 1 roll exch cu mul 360 mul add sin mul add } forall
+  0.5 add
+  % a valley where the evening sun goes down
+  1 cu 0.31 sub 0.15 div dup mul neg 2.718 exch exp 0.62 mul sub mul
+  0.04 max
+} bind def
+
+% Four ranges, each nearer one darker, all standing in mist.
+% @internal
+/lake-hills {
+  Seed 200 add srand
+  [ [ 0.02 185 1 ] [ 0.28 135 1.5 ] [ 0.56 92 2.1 ] [ 0.86 48 3.2 ] ] {
+    aload pop /hf exch def /hh exch def /ht exch def
+    /Pn [ 1 1 5 { /k exch def
+      [ hf k mul 0.55 mul 0.5 frnd add mul 360 frnd mul 0.36 k 1.25 exp div ] } for ] def
+    /HC [ Far Near ht mix3 ] def
+    newpath 0 WL moveto
+    0 1 160 { 160 div dup VW mul exch lake-crest hh mul WL add lineto } for
+    VW WL lineto closepath
+    0 WL 0 WL hh add [ [ HC Mist 0.72 ht 0.45 mul sub mix3 ] HC HC ] axialsh gradfill
+  } forall
+  % A fringe of firs along the near shore.
+  /HC [ Near Ink 0.35 mix3 ] def
+  /fx -4 def
+  { fx VW gt { exit } if
+    /fh 7 13 frnd mul add fx VW div lake-crest 0.55 add mul def
+    /fw fh 0.24 mul def
+    HC lake-ink
+    newpath fx fw sub WL moveto fx fw 0.35 mul sub WL fh 0.45 mul add lineto
+    fx fw 0.6 mul sub WL fh 0.42 mul add lineto fx WL fh add lineto
+    fx fw 0.6 mul add WL fh 0.42 mul add lineto fx fw 0.35 mul add WL fh 0.45 mul add lineto
+    fx fw add WL lineto closepath fill
+    /fx fx fw 0.8 1.6 frnd mul add mul add def
+  } loop
+  newpath 0 WL moveto VW 0 rlineto 0 3 rlineto VW neg 0 rlineto closepath fill
+} bind def
+
+% x y rx lake-pad -   one flat cushion of pine needles, lit from the lamp
+% @internal
+/lake-pad {
+  /pr exch def /py exch def /px exch def
+  gsave px py translate 1 0.42 scale
+  [ Ink Near 0.25 mix3 ] lake-ink
+  newpath pr -0.55 mul 0 moveto pr 0.55 mul 0 lineto
+  << /Size pr 0.24 mul /Scatter pr 0.42 mul /Density 6 /Irregular 0.8 /Shadow 0.3 /Highlight 0.3
+     /HighlightColor Glow /Light lx px sub 0 lt { 135 } { 45 } ifelse >> pkdab
+  grestore
+} bind def
+
+% The island: a low rock, three leaning pines and a tea house with a lamp.
+% Its foot is on the waterline at x 0.
+% @internal
+/lake-island {
+  gsave VW 0.655 mul WL translate
+  Seed 300 add srand
+  newpath -112 0 moveto -96 12 -78 9 -62 17 curveto -36 28 -8 23 18 25 curveto
+  52 27 70 14 88 12 curveto 104 10 112 5 118 0 curveto closepath
+  0 0 0 27 [ Ink [ Ink Near 0.55 mix3 ] [ Near Glow 0.22 mix3 ] ] axialsh gradfill
+  % tea house
+  Ink lake-ink
+  28 20 3 24 rectfill 74 14 3 30 rectfill 24 20 56 3 rectfill
+  /LC [ [ Mist Ink 0.35 mix3 ] [1.0 0.80 0.42] 0.25 0.75 Night mul add mix3 ] def
+  LC lake-ink 33 23 39 17 rectfill
+  Ink lake-ink 45 23 1.6 17 rectfill 58 23 1.6 17 rectfill 33 31 39 1.2 rectfill
+  newpath 14 41 moveto 30 43 40 50 46 60 curveto 58 60 lineto 64 50 76 43 91 41 curveto
+  80 38 26 38 14 41 curveto closepath fill
+  % pines: trunk, then cushions
+  [ Ink Near 0.12 mix3 ] lake-ink
+  newpath -30 20 moveto -26 52 -52 74 -40 118 curveto -36 132 -26 140 -22 150 curveto
+  << /Width 7.5 /EndTaper 0.8 >> pkribbon
+  newpath -40 88 moveto -56 98 -70 98 -84 104 curveto << /Width 3 /EndTaper 0.7 >> pkribbon
+  newpath -42 104 moveto -22 110 -8 108 6 116 curveto << /Width 3 /EndTaper 0.7 >> pkribbon
+  newpath -66 14 moveto -70 34 -84 44 -84 66 curveto << /Width 4 /EndTaper 0.7 >> pkribbon
+  newpath 96 9 moveto 98 26 106 32 103 48 curveto << /Width 3.4 /EndTaper 0.7 >> pkribbon
+  /lx lx VW 0.655 mul sub def
+  [ [ -84 105 25 ] [ -58 98 15 ] [ 8 118 25 ] [ -14 110 15 ] [ -44 128 23 ] [ -18 140 22 ] [ -26 155 14 ]
+    [ -92 60 17 ] [ -76 68 18 ] [ -86 76 11 ] [ 97 44 14 ] [ 108 50 13 ] [ 102 58 9 ] ] { aload pop lake-pad } forall
+  /lx VW LampX mul def
+  grestore
+} bind def
+
+% What the water mirrors: no more than this.
+% @internal
+/lake-land { lake-paint-sky lake-hills lake-island } bind def
+
+% A rowing boat with a figure and a lantern, standing on its own foot.
+% @internal
+/lake-boat {
+  gsave VW 0.33 mul WL 74 sub translate
+  Ink lake-ink
+  newpath -48 13 moveto -28 6 24 5 50 15 curveto 42 3 32 -2 22 -3 curveto -24 -3 lineto -36 0 -43 5 -48 13 curveto closepath fill
+  newpath -9 5 moveto -14 26 -6 33 -1 33 curveto 7 33 10 24 9 5 curveto closepath fill
+  newpath 0 38 5.4 0 360 arc fill
+  newpath -13 39 moveto 0 50 lineto 13 39 lineto closepath fill
+  newpath 4 26 moveto 24 14 lineto << /Width 2.6 >> pkribbon
+  newpath 10 24 moveto 58 -10 lineto << /Width 1.8 >> pkribbon
+  newpath -38 10 moveto -40 24 -40 30 -34 34 curveto << /Width 1.6 >> pkribbon
+  [ Glow [1.0 0.80 0.42] Night mix3 ] lake-ink
+  Night 0 gt { 1 1 7 { 0.07 Night mul setalpha newpath -33 27 3 -1 roll 4 mul 0 360 arc fill } for 1 setalpha } if
+  newpath -33 27 4 0 360 arc fill
+  grestore
+} bind def
+
+% Reeds in front of everything, a thick stand on the left and a thin one on
+% the right. Half of the tall ones carry a seed head.
+% @internal
+/lake-reeds {
+  Seed 400 add srand
+  Ink lake-ink
+  [ [ -0.03 0.17 38 205 ] [ 0.90 0.13 20 140 ] ] {
+    aload pop /rh exch def /rn exch def /rw exch def /rx exch def
+    rn {
+      /ux rx rw frnd mul add VW mul def
+      /uh rh 0.35 0.65 frnd mul add mul def
+      /ul uh 0.05 0.22 frnd mul add mul def               % lean, with the wind
+      newpath ux -6 moveto ux uh 0.45 mul ux ul 0.4 mul add uh 0.8 mul ux ul add uh curveto
+      << /Width 2.2 1.6 frnd mul add /EndTaper 0.75 >> pkribbon
+      uh rh 0.68 mul gt frnd 0.5 gt and {
+        newpath ux ul 0.72 mul add uh 0.90 mul moveto ux ul 1.02 mul add uh 1.03 mul lineto
+        << /Width 7 >> pkribbon
+      } {
+        newpath ux uh 0.35 mul moveto
+        ux ul 0.5 mul add uh 0.62 mul ux ul 1.3 mul add uh 0.72 mul ux ul 2.1 mul add 14 add uh 0.60 mul curveto
+        << /Width 2.6 /EndTaper 0.8 >> pkribbon
+      } ifelse
+    } repeat
+  } forall
+} bind def
+
+% @kind: Procedure
+% @summary: The sky alone, for a box of any shape: graded for the hour, with streaked clouds, the sun or the moon in its place, and stars at night. The bottom edge of the box is the horizon.
+% @example: 0 200 640 280 << /Hour 20 /Seed 3 >> lake-sky
+% @param: /Hour [hours] the time of day, 0..24 (default 18.6)
+% @param: /Seed [integer] picks the clouds and the stars (default 1)
+/lake-sky {
+  << /Hour 18.6 /Seed 1 >> lake-options
+  lake-setup
+  /WL 0 def
+  gsave lake-canvas lake-paint-sky grestore
+  Start srand
+  end
+} bind def
+
+% @kind: Procedure
+% @summary: A whole picture in a box: four ranges of hills in mist, an island with pines and a tea house, a rowing boat, reeds, and the lake mirroring it all, lit for the hour. Best in boxes from square to twice as wide as high. The same /Seed at two hours is the same place.
+% @example: 0 0 720 400 << /Hour 6.5 /Seed 4 >> lake-scene
+% @param: /Hour [hours] the time of day, 0..24; sunrise is near 6 and sunset near 19 (default 18.6)
+% @param: /Seed [integer] picks the hills, clouds, stars, reeds and waves (default 1)
+% @param: /Ripple [0..1] 0 is a dead calm (default 0.45)
+% @param: /Haze [0..1] mist lying along the shore (default 0.5)
+% @param: /Boat [boolean] the rowing boat (default true)
+% @param: /Reeds [boolean] the reeds in front (default true)
+/lake-scene {
+  << /Hour 18.6 /Seed 1 /Ripple 0.45 /Haze 0.5 /Boat true /Reeds true >> lake-options
+  lake-setup
+  /WL 232 def
+  gsave
+  lake-canvas
+  lake-land
+  0 0 VW WL { lake-land }
+  << /Ripple Ripple /Tint Water /Shallow 0.04 /Deep 0.55 /Seed Seed >> wtr-mirror
+  % mist along the shore, over land and water alike
+  Seed 500 add srand
+  Mist lake-ink 0.20 Haze mul setalpha
+  [ [ -.05 4 .5 12 ] [ .25 -2 .45 9 ] [ .62 3 .5 11 ] [ .1 14 .4 12 ] ] {
+    aload pop /ct exch def /cl exch def /cy exch def /cx exch def
+    VW cx mul WL cy add VW cl mul ct lake-slips
+  } forall
+  1 setalpha
+  0 0 VW WL <<
+    /Light [ Mist Glow 0.4 mix3 ] /Dark Water /Patches 10 /Crests 8
+    /Strength 0.6 Ripple mul 0.12 add 1 min /Seed Seed
+  >> wtr-ripples
+  /lx VW LampX mul def
+  0 0 VW WL lx <<
+    /Color [ Glow Low 0.35 mix3 ] /Core [ Glow [1 1 1] 0.5 mix3 ]
+    /Count 330 /Spread 0.05 0.06 LampY mul add /Strength 1 0.45 LampY mul sub /Seed Seed
+  >> wtr-glints
+  Boat {
+    VW 0.33 mul 110 sub 0 220 WL 76 sub { 0.7 setalpha lake-boat }
+    << /Ripple Ripple 0.2 add 1 min /Shallow 0 /Deep 0 /Seed Seed >> wtr-mirror
+    VW 0.33 mul 58 add WL 86 sub 34
+    << /Rings 3 /Light [ Glow Mist 0.3 mix3 ] /Dark Water /Width 1.6 /Strength 0.7 /Seed Seed >> wtr-rings
+    lake-boat
+  } if
+  Reeds { lake-reeds } if
+  grestore
+  Start srand
+  end
+} bind def

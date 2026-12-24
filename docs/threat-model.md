@@ -102,24 +102,32 @@ The agent's own provider sees its queries and our answers. A local tool cannot c
 | A download the user did not ask for | Only `fetch` uses the network, and nothing in the library calls it | in place |
 | Redirects to another host, or an endless response | HTTPS only, also after a redirect; at most 5 redirects; reading stops at the pinned size; timeouts are set but not tested | in place |
 | A malicious or replaced collection update | None. An import replaces the collection, whoever made the file | not covered |
-| Rollback to an old collection or index | None. There is no signature, sequence number or publisher identity | not covered |
-| Credentials sent to a registry or mirror | No registry exists, and no rule either | not covered |
+| Rollback to an old collection or index | None. There is no signature, sequence number or publisher identity. A registry can hide its newer releases; a lockfile keeps what was installed | not covered |
+| Credentials sent to a registry or mirror | None are read or sent. `Registry::open` refuses an address with a user, a password or a query, which would end up in the lockfile | in place |
+| A registry reached without encryption, or a redirect to one | [`registry.rs`](../crates/capdb-pkg/src/registry.rs) allows plain HTTP only for this machine, and then follows no redirect. HTTPS follows 5, to HTTPS only | in place |
+| Endless or huge answers from a registry | Reading stops at the limit for an index or release, and at the listed size for a file | in place |
+| An index made to keep the resolver busy | Limits on versions looked at, packages and bytes in [`resolve.rs`](../crates/capdb-pkg/src/resolve.rs) and `install.rs`. Each bound holds alone; the time under a hostile registry was not measured | in place |
 
 A signature would prove who published something, not that it is safe.
 
 ## 3. Install
 
-Nothing installs packages yet ([ADR 0006](adr/0006-package-layer.md)).
+What `capdb-pkg` and `capdb-pkg-pscat` do ([formats](packages.md)). The code is in [`crates/capdb-pkg/src`](../crates/capdb-pkg/src).
 
 | Threat | Check | State |
 |---|---|---|
-| A package file changed after it was locked | Refused, from the lockfile | planned (#15) |
-| A missing dependency or a wrong PSCat version | Refused with a clear message | planned (#15) |
-| Archive entries with `..`, absolute paths, symlinks or hard links | The [audit](audit/technology.md), section 5, tried checks for these in a spike. No issue asks for them | not covered |
-| Archive bombs | As above; entry counts were not tried | not covered |
-| Dependency confusion: the same name in two registries | None | not covered |
+| A package file changed after it was locked | The lockfile has the hash of the release document, which has the hash of every file. Both are checked on download, when read from the cache and while writing | in place |
+| A registry changes a published release | `publish` refuses to. An install refuses it if the environment has that version from the same registry, or if it has a lockfile. A first install cannot notice | in place |
+| A registry answers with another package or version | The name and version in the release document must match | in place |
+| A missing dependency or a wrong PSCat version | Refused with who asked for what, also from a lockfile | in place |
+| Paths with `..`, absolute or drive paths, reserved names, clashes | `check_path` and `no_clashes` in `model.rs`. Only plain files are ever written | in place |
+| Archive bombs | There are no archives. Files, their sizes and their number are limited | in place |
+| Dependency confusion: the same name in two registries | An environment uses one registry | in place |
+| An install destroys the user's own files | It replaces only a folder with our lockfile in which every file is as installed | in place |
+| A failed or killed install breaks the environment | The new folder is complete before it is swapped in. By hand, 250 installs were killed at random moments on macOS (APFS) and every environment still verified; no test repeats this, and a power cut was not tried | in place |
+| A package is published with links to, or copies of, private files | `pack` refuses links, skips names with a dot in front and lists the rest. It does not look for secrets in other files | in place |
 | Name squatting, and names close to a known one | None | not covered |
-| A package replaces a library built into PSCat | None here. `pscat lib install` refuses such names, but a tree we write would not go through it | not covered |
+| A package replaces a library built into PSCat | Every path to be installed is looked up in the runtime first, and refused if it is built in | in place |
 | A malicious package that is exactly what its author published | None: no review, trust list or quarantine | not covered |
 
 ## 4. Activation

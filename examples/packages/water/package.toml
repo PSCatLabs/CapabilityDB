@@ -1,0 +1,13 @@
+format = "capdb-package/1"
+name = "demo/water"
+version = "0.1.0"
+license = "MIT OR Apache-2.0"
+summary = "Rippled reflections of a whole scene, wind ripples, rings and sun glints for Paintkit"
+entry = "water.ps"
+# Files the runtime itself provides, in the order they have to be run.
+provided = ["lib/artkit.ps", "lib/paintkit.ps"]
+
+[runtime]
+pscat = ">=0.8.0"
+
+[dependencies]
