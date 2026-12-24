@@ -1,0 +1,50 @@
+title: Start
+description: Build the tool from source, import a collection, search it, and connect an agent.
+---
+<h1>Build it, import something, search</h1>
+<p class="lede">There is no download yet. You need Rust, a C++ compiler for DuckDB, and a few minutes for the first build.</p>
+
+<section>
+<h2 id="build">Build</h2>
+<aside class="note"><p>Source: {{src|docs/usage.md}}. Only <code>model fetch</code> uses the network once the programs are
+built.</p></aside>
+<pre class="term" tabindex="0"><span class="cmd">git clone https://github.com/PSCatLabs/{{name}}</span>
+<span class="cmd">cd {{name}}</span>
+<span class="cmd">cargo install --locked --path crates/{{cmd}}</span>
+<span class="cmd">cargo install --locked --path crates/{{cmd}}-import</span>
+<span class="cmd">{{cmd}} model fetch</span></pre>
+<p>The last command downloads the embedding model, {{q|docs/usage.md|134 MB}}, and checks it against pinned hashes.</p>
+</section>
+
+<section>
+<h2 id="search">Import and search</h2>
+<aside class="note"><p>These steps were run on macOS for this page, with programs and a model that were already there.</p></aside>
+<p>An importer turns a source into one <em>collection file</em>. A second command adds the file to your catalog. The
+repository has the Rust API Guidelines as test data:</p>
+<pre class="term" tabindex="0"><span class="cmd">{{cmd}}-import markdown fixtures/rust-api-guidelines/src --id rust-api-guidelines \
+  --title "Rust API Guidelines" -o guidelines.jsonl</span>
+<span class="cmd">{{cmd}} import guidelines.jsonl</span>
+<span class="rem">imported rust-api-guidelines: 15 resources, 93 records (93 embedded, 0 unchanged), 0 removed</span>
+<span class="cmd">{{cmd}} search what should I call a method that converts a value</span>
+<span class="cmd">{{cmd}} get rust-api-guidelines:naming naming.md --lines 49-74</span>
+<span class="cmd">{{cmd}} doctor</span></pre>
+<p>For a folder of Agent Skills, use <code>{{cmd}}-import skills DIR --id ID -o FILE</code>. For anything else, write the
+{{src|docs/collection-format.md|collection format}} yourself: it is one JSON object per line.</p>
+</section>
+
+<section>
+<h2 id="agent">Connect an agent</h2>
+<aside class="note"><p>{{status|works}}</p><p>Claude Code was tried on macOS, with the server given by
+<code>--mcp-config</code>. Codex, Linux and Windows were <strong>not</strong> tried by hand
+({{src|docs/usage.md#what-was-tried|what was tried}}).</p></aside>
+<pre class="term" tabindex="0"><span class="cmd">claude mcp add {{cmd}} -- {{cmd}} serve</span>
+<span class="cmd">codex mcp add {{cmd}} -- {{cmd}} serve</span></pre>
+<p>The agent gets three tools, and none of them changes anything.</p>
+<dl class="facts">
+<dt><code>search</code></dt><dd>Takes a task in plain words or an exact name. Returns refs, best first, with the passages that matched.</dd>
+<dt><code>describe</code></dt><dd>Takes a ref. Returns usage, version, licence, requirements, files and related resources.</dd>
+<dt><code>get_content</code></dt><dd>Takes a ref and a path. Returns the file, or some lines of it.</dd>
+</dl>
+<p>A short skill, {{src|skills/semantic-search/SKILL.md}}, teaches an agent to use them well. Copy its folder to where
+your agent looks for skills.</p>
+</section>

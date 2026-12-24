@@ -1,0 +1,66 @@
+title: Measured
+description: What the tool costs in context, how fast it is, and how good its results are, with the weak spots.
+---
+<h1>Cost, speed and quality</h1>
+<p class="lede">All numbers are from 2026-12-23, on one Apple M4, with other builds running. The tables are read from the
+repository when this site is built.</p>
+
+<section>
+<h2 id="context">What it costs in context</h2>
+<aside class="note"><p>Source: {{src|docs/usage.md|docs/usage.md}}, measured with three collections and 1,124 records. Four
+bytes are about one token.</p></aside>
+<p>An agent pays a small fixed cost in every session, and then for what it opens.</p>
+{{table|docs/usage.md|What it costs in context|Bytes that reach the model}}
+<p>One example from the <a href="answers.html#read">answers</a>: finding and reading how to paint a watercolour wash.</p>
+<dl class="facts">
+<dt>Search, five results</dt><dd>{{bytes|answers.searches.wash.bytes}} bytes</dd>
+<dt>29 lines of the guide</dt><dd>{{bytes|answers.reads.wash.bytes}} bytes</dd>
+<dt>Together</dt><dd>about {{tokens|answers.searches.wash.bytes|answers.reads.wash.bytes}} tokens</dd>
+<dt>Paintkit's source alone</dt><dd>{{bytes|answers.paintkit_ps_bytes}} bytes, about {{tokens|answers.paintkit_ps_bytes}} tokens</dd>
+<dt>All stored text</dt><dd>{{total|stored_bytes}} bytes in the three collections</dd>
+</dl>
+<p>That is not a fair race: no agent would load everything. It shows why something has to choose. Most of the cost is the
+list of five results. Asking for fewer, or setting <code>token_budget</code>, makes it smaller. Of this site's sample
+queries with five results, the largest took {{bytes|answers.searches.convert.bytes}} bytes, a little over the range in
+the table.</p>
+</section>
+
+<section>
+<h2 id="speed">Speed</h2>
+<aside class="note"><p>Source: {{src|docs/usage.md#speed|docs/usage.md}}. Release build.</p></aside>
+{{table|docs/usage.md|Speed|Time for an MCP client}}
+<p>One search from the shell takes {{q|docs/usage.md|about 0.14 s and 330 MB of memory}}, since it loads the model each
+time. Importing all three collections took {{q|docs/usage.md|63 s and 1.3 GB}}.</p>
+</section>
+
+<section>
+<h2 id="quality">Quality, by kind of query</h2>
+<aside class="note"><p>Source: {{src|eval/RESULTS.md}}; method: {{src|eval/README.md}}.</p><p>One language model wrote
+the queries and the right answers. <strong>Nobody checked them.</strong> The numbers compare settings. They do not show how
+useful the tool is to people.</p></aside>
+<p>The search does well when the agent knows a name or describes a task. It misses about half of the good answers when
+the words are far from those of the source.</p>
+{{bars}}
+<p>The groups are small, down to three queries. One query moves a mean by a lot. On the other half of the queries, which
+were used to choose the settings, paraphrases scored only {{q|eval/RESULTS.md|0.30}}.</p>
+</section>
+
+<section>
+<h2 id="modes">Do words and meaning help each other?</h2>
+<aside class="note"><p>Recall@5: good answers among the first five. MRR@10: how early the first best answer comes. nDCG@10:
+how good the whole order is. Evidence@5: whether the passage shown is the right one. 1 is best.</p></aside>
+<p>Yes, a little. Both together order results better than either alone, in both collections.</p>
+{{table|eval/RESULTS.md|Test queries|Test queries, by way of ranking}}
+</section>
+
+<section>
+<h2 id="weak">Weak spots</h2>
+<ul>
+<li><strong>Oblique paraphrases.</strong> See <a href="answers.html#miss">the headstone</a> and {{issue|26}}.</li>
+<li><strong>No “nothing fits”.</strong> Every query without an answer got a full page of results.</li>
+<li><strong>Small collections drown.</strong> Searched together with PSCat, the Rust guidelines fell from nDCG
+{{q|eval/RESULTS.md|0.896 to 0.782}}. Naming the collection helps.</li>
+<li><strong>Few queries.</strong> 47 test queries count towards these means, over two collections. All of them have now been
+seen, so the next claim needs new ones.</li>
+</ul>
+</section>

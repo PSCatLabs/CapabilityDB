@@ -1,0 +1,118 @@
+{
+ "steps": [
+  {
+   "id": "pack",
+   "args": [
+    "pack",
+    "examples/packages/water"
+   ],
+   "exit": 0,
+   "out": "      1884  README.md\n    245091  examples/morning-sail.png\n      6362  examples/morning-sail.ps\n     11690  water.ps\ndemo/water 0.1.0  release 15fd7c1d304803758674abef8ab94b8e6920d429e6466cd34576549fd0217949"
+  },
+  {
+   "id": "publish-water",
+   "args": [
+    "publish",
+    "examples/packages/water",
+    "--registry",
+    "registry"
+   ],
+   "exit": 0,
+   "out": "published demo/water 0.1.0"
+  },
+  {
+   "id": "publish-lake",
+   "args": [
+    "publish",
+    "examples/packages/lake",
+    "--registry",
+    "registry"
+   ],
+   "exit": 0,
+   "out": "published demo/lake 0.1.0"
+  },
+  {
+   "id": "install",
+   "args": [
+    "install",
+    "demo/lake@^0.1",
+    "--registry",
+    "registry",
+    "--env",
+    "env"
+   ],
+   "exit": 0,
+   "out": "demo/water 0.1.0  Rippled reflections of a whole scene, wind ripples, rings and sun glints for Paintkit\ndemo/lake 0.1.0  A mountain lake painted at any hour of the day, for Paintkit and demo/water\n\nrun a program with this environment:\nPSCAT_HOME=/path/to/env pscat --read-root /path/to/env program.ps\n\nlines that load the packages:\n(lib/artkit.ps) run\n(lib/paintkit.ps) run\n(lib/demo-water/water.ps) run\n(lib/demo-lake/lake.ps) run"
+  },
+  {
+   "id": "verify",
+   "args": [
+    "verify",
+    "--env",
+    "env"
+   ],
+   "exit": 0,
+   "out": "ok"
+  },
+  {
+   "id": "list",
+   "args": [
+    "list",
+    "--env",
+    "env"
+   ],
+   "exit": 0,
+   "out": "demo/water 0.1.0  Rippled reflections of a whole scene, wind ripples, rings and sun glints for Paintkit\ndemo/lake 0.1.0  A mountain lake painted at any hour of the day, for Paintkit and demo/water"
+  },
+  {
+   "id": "locked",
+   "args": [
+    "install",
+    "--locked",
+    "--lock",
+    "packages.lock",
+    "--env",
+    "env2",
+    "--offline"
+   ],
+   "exit": 0,
+   "out": "demo/water 0.1.0  Rippled reflections of a whole scene, wind ripples, rings and sun glints for Paintkit\ndemo/lake 0.1.0  A mountain lake painted at any hour of the day, for Paintkit and demo/water\n\nrun a program with this environment:\nPSCAT_HOME=/path/to/env2 pscat --read-root /path/to/env2 program.ps\n\nlines that load the packages:\n(lib/artkit.ps) run\n(lib/paintkit.ps) run\n(lib/demo-water/water.ps) run\n(lib/demo-lake/lake.ps) run"
+  },
+  {
+   "id": "missing",
+   "args": [
+    "install",
+    "demo/lake@^2",
+    "--registry",
+    "registry",
+    "--env",
+    "env3"
+   ],
+   "exit": 1,
+   "out": "Error: no set of versions fits together:\n  no version of demo/lake fits: you ask for ^2; the registry has 0.1.0"
+  },
+  {
+   "id": "edited",
+   "args": [
+    "verify",
+    "--env",
+    "env"
+   ],
+   "exit": 1,
+   "out": "changed: lib/demo-water/water.ps\nError: env is not as installed"
+  },
+  {
+   "id": "refused",
+   "args": [
+    "install",
+    "demo/lake@^0.1",
+    "--registry",
+    "registry",
+    "--env",
+    "env"
+   ],
+   "exit": 1,
+   "out": "Error: /path/to/env would lose files that are not as installed. Move them away, then install again:\n  changed: lib/demo-water/water.ps"
+  }
+ ]
+}
