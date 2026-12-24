@@ -16,10 +16,11 @@ built on the generic tool, as a collection plus an importer.
 
 ## Status
 
-**There is no search yet.** The [collection format and its
-importers](docs/collection-format.md) work, and so does the [package
-manager](docs/packages.md) for PSCat libraries, which has no public registry
-yet. The rest is being designed and built. Work is tracked in the
+**Search works as a library; the CLI and MCP server are in review.** The
+[collection format and its importers](docs/collection-format.md), the local
+model and the catalog are in place, and search quality is
+[measured](eval/RESULTS.md). The [package manager](docs/packages.md) for PSCat
+libraries works too, but there is no public registry. Work is tracked in the
 [issues](https://github.com/PSCatLabs/CapabilityDB/issues).
 
 | Milestone | Scope |

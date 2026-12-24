@@ -1,6 +1,6 @@
 # Threat model
 
-What can go wrong between an agent's question and code running on a user's machine, and what stops it. Written 2026-12-23, when `main` held the collection format, contracts and ranking, but no store, importer, model, server or package layer. The collection checks were tightened the same day.
+What can go wrong between an agent's question and code running on a user's machine, and what stops it. Written 2026-12-23, and kept up to date as parts land. There is no package layer yet.
 
 Every check has one state:
 
@@ -83,9 +83,9 @@ Each step needs its own decision. Finding something never downloads it, download
 
 | Threat | Check | State |
 |---|---|---|
-| A failed or interrupted import damages the catalog | The old catalog stays usable | planned (#6) |
-| DuckDB downloads and loads an extension | None is ever downloaded | planned (#6) |
-| A catalog from another schema or embedding space | Refused | planned (#6) |
+| A failed or interrupted import damages the catalog | A complete new file is built, then renamed over the old one. Tests stop an import with an error and by killing it. Power loss was not tested | in place |
+| DuckDB downloads and loads an extension | Automatic install and load are off on every connection; readers also cannot reach other files or the network. Tests in [`db.rs`](../crates/capdb-store/src/db.rs) | in place |
+| A catalog from another schema or embedding space | Another schema is refused. Searching with another model is refused; importing with one embeds everything again | in place |
 | A catalog file changed on disk, or taken from someone else, is opened as it is | None: no hash or signature. Exchange collection files, not catalogs ([ADR 0003](adr/0003-catalog-lifecycle.md)) | not covered |
 | A zero or non-finite vector poisons scores | `normalize` in [`embed.rs`](../crates/capdb-core/src/embed.rs) refuses it; an embedder has to call it | in place |
 | Queries leave the machine | The model runs locally ([ADR 0002](adr/0002-embeddings.md)). No test shows that searching opens no connection | not covered |
