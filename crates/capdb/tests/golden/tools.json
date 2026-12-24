@@ -1,7 +1,7 @@
 [
   {
     "name": "search",
-    "description": "Find a skill, library, tool, document or example for a task, or find out how to do something. Say what you want to do in plain words, or give an exact name. Returns refs, best first, with the passages that matched. The first is only the nearest: check that it fits.",
+    "description": "Find a skill, library, tool, document or example for a task, or find out how to do something. Say what you want to do in plain words, or give an exact name. Returns refs, best first, with the passages that matched. The first is only the nearest: check that it fits. For everyday language, `rephrased` with two other wordings finds much more.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -30,6 +30,13 @@
         "query": {
           "description": "What you want to do, in plain words, or an exact name.",
           "type": "string"
+        },
+        "rephrased": {
+          "description": "Up to 3 other wordings of the same request. Give two when `query` is\neveryday language: name the technique or thing as an author would.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
         "runtimes": {
           "additionalProperties": {

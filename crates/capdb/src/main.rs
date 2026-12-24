@@ -97,6 +97,9 @@ struct Search {
     /// What you want to do, in plain words, or an exact name.
     #[arg(required = true)]
     query: Vec<String>,
+    /// The same request in other words. Repeat for up to 3.
+    #[arg(short, long, value_name = "TEXT")]
+    rephrased: Vec<String>,
     /// Only this collection. Repeat for more.
     #[arg(short, long = "collection", value_name = "ID")]
     collections: Vec<String>,
@@ -167,6 +170,7 @@ fn run(cli: Cli) -> Result<ExitCode, Error> {
         Command::Search(s) => {
             let request = SearchRequest {
                 query: s.query.join(" "),
+                rephrased: s.rephrased,
                 collections: s.collections,
                 kinds: s.kinds,
                 tags: s.tags,

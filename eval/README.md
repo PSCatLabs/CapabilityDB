@@ -11,13 +11,17 @@ Queries with the resources that should answer them, used to choose ranking weigh
 
 `rust-api-guidelines` has 25 queries, labelled the same way: by one language model (Claude) from the files in `fixtures/rust-api-guidelines`, before any search over them. It also wrote the importer and had read the records it makes, so it knew how the text is split. The checklist names every guideline in a line, so it has grade 1 wherever a guideline is the answer.
 
+The `-2` files (46 queries) were written later by another session of the same kind of model, from the sources, without a search or a look at the results. It had seen the first queries, so as not to repeat them.
+
 ## Files
 
 | Path | What |
 |---|---|
 | `queries/<collection>.jsonl` | One query per line |
 | `refs/<collection>.txt` | Every id a label may use, sorted |
-| `check.py` | Checks both: `python3 -I eval/check.py` |
+| `queries/<collection>-2.jsonl` | Later queries for the same collection, all `test` |
+| `rephrased/*.json` | Two other wordings for each query, by a model that saw only the query text |
+| `check.py` | Checks the queries: `python3 -I eval/check.py` |
 
 | Field | Meaning |
 |---|---|

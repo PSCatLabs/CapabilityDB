@@ -109,7 +109,7 @@
     "-c",
     "pscat"
    ],
-   "bytes": 6628,
+   "bytes": 7387,
    "incompatible": 0,
    "hits": [
     {
@@ -209,7 +209,7 @@
     "-c",
     "pscat"
    ],
-   "bytes": 7781,
+   "bytes": 7791,
    "incompatible": 0,
    "hits": [
     {
@@ -331,7 +331,7 @@
   "browser": {
    "query": "test a web page in a browser",
    "args": [],
-   "bytes": 7731,
+   "bytes": 8142,
    "incompatible": 0,
    "hits": [
     {
@@ -394,7 +394,7 @@
     "-n",
     "20"
    ],
-   "bytes": 26978,
+   "bytes": 27595,
    "incompatible": 0,
    "hits": [
     {
@@ -532,6 +532,23 @@
      ]
     },
     {
+     "ref": "pscat:library/fonts/lapidary",
+     "kind": "postscript-library",
+     "title": "fonts/lapidary",
+     "summary": "/Lapidary, chiseled capitals. Public names: Lapidary",
+     "needs": [],
+     "match": "fonts/lapidary: /Lapidary, chiseled capitals",
+     "path": "lib/fonts/lapidary.ps",
+     "lines": [
+      6,
+      19
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
      "ref": "pscat:library/apparel",
      "kind": "postscript-library",
      "title": "apparel",
@@ -594,6 +611,43 @@
       26
      ],
      "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:example/ring_of_type",
+     "kind": "example",
+     "title": "Ring of Type",
+     "summary": "One sentence set glyph by glyph around eleven shrinking rings.",
+     "needs": [],
+     "match": "Ring of Type",
+     "path": "gallery/ring_of_type.ps",
+     "lines": [
+      7,
+      12
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/drychalk",
+     "kind": "postscript-library",
+     "title": "drychalk",
+     "summary": "chalk on a board: the chalk preset and board dressing. Public names: dcboard, dcchalk, dcchalkcolor, dcleader, dctext",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "dctext (drychalk procedure)",
+     "path": "lib/drychalk.ps",
+     "lines": [
+      1181,
+      1192
+     ],
+     "via": [
+      "meaning",
       "words"
      ]
     },
@@ -614,6 +668,37 @@
      ]
     },
     {
+     "ref": "pscat:example/out_of_register",
+     "kind": "example",
+     "title": "Out of Register",
+     "summary": "A three-plate risograph sunset, misregistered on purpose: every tone is a halftone dot.",
+     "needs": [],
+     "match": "Out of Register",
+     "path": "gallery/out_of_register.ps",
+     "lines": null,
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/pagekit",
+     "kind": "postscript-library",
+     "title": "pagekit",
+     "summary": "parameterized page templates for artkit. Public names: marigold, pgcard, pgcertificate, pginvitation, pgletter, pgposter, vellum",
+     "needs": [],
+     "match": "pagekit: parameterized page templates for artkit",
+     "path": "lib/pagekit.ps",
+     "lines": [
+      28,
+      38
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
      "ref": "pscat:library/artkit",
      "kind": "postscript-library",
      "title": "artkit",
@@ -627,103 +712,20 @@
      ]
     },
     {
-     "ref": "pscat:library/paintkit",
+     "ref": "pscat:library/handscript",
      "kind": "postscript-library",
-     "title": "paintkit",
-     "summary": "pressure-sensitive ribbon strokes for artkit. Public names: PigmentNames, Pigments, pigcolor, pigcolors, pigment, pigmix, pigshade, pigtint…",
-     "needs": [
-      "pscat >=0.6.0"
-     ],
-     "match": "paintkit: pressure-sensitive ribbon strokes for artkit",
-     "path": "lib/paintkit.ps",
-     "lines": [
-      99,
-      121
-     ],
-     "via": [
-      "words"
-     ]
-    },
-    {
-     "ref": "pscat:library/fonts/lapidary",
-     "kind": "postscript-library",
-     "title": "fonts/lapidary",
-     "summary": "/Lapidary, chiseled capitals. Public names: Lapidary",
+     "title": "handscript",
+     "summary": "the /HandScript handwriting library. Public names: HandScript, hs-linecount, hs-write",
      "needs": [],
-     "match": "fonts/lapidary: /Lapidary, chiseled capitals",
-     "path": "lib/fonts/lapidary.ps",
+     "match": "handscript: the /HandScript handwriting library",
+     "path": "lib/handscript.ps",
      "lines": [
       6,
-      19
-     ],
-     "via": [
-      "meaning"
-     ]
-    },
-    {
-     "ref": "pscat:library/qr",
-     "kind": "postscript-library",
-     "title": "qr",
-     "summary": "Native QR Model 2 library: byte-mode data, versions 1-40, all four error-correction levels, automatic or forced masks, vector drawing. Load with…",
-     "needs": [
-      "pscat >=0.7.0"
-     ],
-     "match": "qrencode (qr procedure)",
-     "path": "lib/qr.ps",
-     "lines": [
-      915,
-      921
-     ],
-     "via": [
-      "words"
-     ]
-    },
-    {
-     "ref": "pscat:library/fonts/phosphor",
-     "kind": "postscript-library",
-     "title": "fonts/phosphor",
-     "summary": "/Phosphor, a video-terminal font on an 8x16 cell. Public names: Phosphor, Phosphor-Scan",
-     "needs": [],
-     "match": "fonts/phosphor: /Phosphor, a video-terminal font on an 8x16 cell",
-     "path": "lib/fonts/phosphor.ps",
-     "lines": [
-      33,
-      59
+      35
      ],
      "via": [
       "meaning",
       "words"
-     ]
-    },
-    {
-     "ref": "pscat:library/drykit",
-     "kind": "postscript-library",
-     "title": "drykit",
-     "summary": "dry media core: a stick drawn across a toothed surface. Public names: dkbatch, dkclip, dkstroke, dksurface",
-     "needs": [
-      "pscat >=0.6.0"
-     ],
-     "match": "drykit: what it provides",
-     "path": null,
-     "lines": null,
-     "via": [
-      "words"
-     ]
-    },
-    {
-     "ref": "pscat:example/ring_of_type",
-     "kind": "example",
-     "title": "Ring of Type",
-     "summary": "One sentence set glyph by glyph around eleven shrinking rings.",
-     "needs": [],
-     "match": "Ring of Type",
-     "path": "gallery/ring_of_type.ps",
-     "lines": [
-      7,
-      12
-     ],
-     "via": [
-      "meaning"
      ]
     }
    ]
@@ -781,6 +783,139 @@
      "lines": [
       120,
       120
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    }
+   ]
+  },
+  "specks": {
+   "query": "nothing but specks, crowded together in the shadows and sparse in the light",
+   "args": [
+    "-c",
+    "pscat"
+   ],
+   "bytes": 7533,
+   "incompatible": 0,
+   "hits": [
+    {
+     "ref": "pscat:example/mirror_garden",
+     "kind": "example",
+     "title": "Mirror Garden",
+     "summary": "A ray tracer in PostScript: chrome and glazed spheres on polished marble in late sun.",
+     "needs": [],
+     "match": "Mirror Garden",
+     "path": "gallery/mirror_garden.ps",
+     "lines": null,
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:example/evening_stream",
+     "kind": "example",
+     "title": "Evening Stream",
+     "summary": "An autumn evening: a stream comes out of the sunset glow, over a little fall, past a cabin with its lamp lit.",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "Evening Stream",
+     "path": "gallery/evening_stream.ps",
+     "lines": [
+      16,
+      43
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:example/paintkit_massing_demo",
+     "kind": "example",
+     "title": "Paintkit — light-aware massing, a lit side on a scumbled region",
+     "summary": "Specimen for pkscumblein's /Light, /Reach and /Feather (lib/paintkit.ps, \"Brush motions\"). A scumbled mass painted in one load is flat: every circle…",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "Paintkit — light-aware massing, a lit side on a scumbled region",
+     "path": "examples/paintkit_massing_demo.ps",
+     "lines": [
+      6,
+      20
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    }
+   ]
+  },
+  "specks3": {
+   "query": "nothing but specks, crowded together in the shadows and sparse in the light",
+   "args": [
+    "-c",
+    "pscat",
+    "-r",
+    "stipple dot shading halftone",
+    "-r",
+    "pointillism stippling density dots"
+   ],
+   "bytes": 7730,
+   "incompatible": 0,
+   "hits": [
+    {
+     "ref": "pscat:library/stipplekit",
+     "kind": "postscript-library",
+     "title": "stipplekit",
+     "summary": "density-driven stippling and point-shading primitives. Public names: stipple",
+     "needs": [],
+     "match": "stipplekit: density-driven stippling and point-shading primitives",
+     "path": "lib/stipplekit.ps",
+     "lines": [
+      11,
+      25
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/surfacekit",
+     "kind": "postscript-library",
+     "title": "surfacekit",
+     "summary": "paper, canvas, and print-surface textures. Public names: fiber, grain, misreg, scuff, weave",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "surfacekit: paper, canvas, and print-surface textures",
+     "path": "lib/surfacekit.ps",
+     "lines": [
+      143,
+      149
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/paintkit",
+     "kind": "postscript-library",
+     "title": "paintkit",
+     "summary": "pressure-sensitive ribbon strokes for artkit. Public names: PigmentNames, Pigments, pigcolor, pigcolors, pigment, pigmix, pigshade, pigtint…",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "pkspray (paintkit procedure)",
+     "path": "lib/paintkit.ps",
+     "lines": [
+      1704,
+      1716
      ],
      "via": [
       "meaning",
@@ -857,7 +992,7 @@
     "pscat=0.5.0"
    ],
    "bytes": 6218,
-   "incompatible": 28,
+   "incompatible": 21,
    "hits": [
     {
      "ref": "pscat:skill/psart",

@@ -32,7 +32,7 @@ capdb doctor
 |---|---|
 | `import FILE...` | Adds collections. Each file replaces the collection with the same id, and only changed text is embedded |
 | `remove ID`, `list` | Removes one, or lists them all |
-| `search QUERY` | `-c ID`, `-k KIND` and `-t TAG` filter, `--runtime node=22.1.0` leaves out what cannot work with it, `-n 10` gives more results |
+| `search QUERY` | `-c ID`, `-k KIND` and `-t TAG` filter, `--runtime node=22.1.0` leaves out what cannot work with it, `-n 10` gives more results. `-r TEXT`, up to three times, adds the same request in other words, which finds much more when the request is in everyday language |
 | `describe REF` | How to use a resource, its files and what it relates to. `REF` is the `collection:id` of a search result |
 | `get REF PATH` | Prints a file, whole or `--lines 10-40`. In a pipe the bytes are exact, so `> file` copies it |
 | `model fetch`, `model path` | Downloads the model, or says where it is |
@@ -100,15 +100,15 @@ In bytes, with the three collections below; four bytes are about one token:
 
 | | The model sees (structured) | Text copy |
 |---|---|---|
-| Every session: instructions | 665 | |
-| Every session: `search` (name, description, input schema) | 1,288 | |
+| Every session: instructions | 691 | |
+| Every session: `search` (name, description, input schema) | 1,572 | |
 | When first used: `describe`, `get_content` | 363 and 764 | |
 | `search`, 5 results: median, and range over 55 queries of [eval](../eval/README.md) | 7,533, from 5,939 to 9,105 | 1,469, from 1,048 to 1,805 |
 | `describe` | 750 to 5,200 | 400 to 1,600 |
 | `get_content`, one section | 1,100 to 1,300 | 900 to 1,200 |
 | `get_content`, a 15,261 byte file | 15,847 | 15,318 |
 
-`tools/list` is 9,743 bytes on the wire. Most of that is output schemas; we did not check whether a host passes those to its model. `search` asks Claude Code to load it always (`anthropic/alwaysLoad`), so that it does not first have to be found by a tool search; the other two are loaded when needed.
+`tools/list` is 10,027 bytes on the wire. Most of that is output schemas; we did not check whether a host passes those to its model. `search` asks Claude Code to load it always (`anthropic/alwaysLoad`), so that it does not first have to be found by a tool search; the other two are loaded when needed.
 
 Limits: a search answer stays under 50,000 bytes, or `token_budget` if that is smaller, but always holds one result. `describe` cuts long lists and texts and says so. `get_content` returns 20,000 characters unless asked for more, at most 60,000, and gives the line to go on from. Claude Code writes a result over 50,000 characters to a file.
 
@@ -121,5 +121,7 @@ Release build, Apple M4, 1,124 records in three collections (PSCat 0.8.0, the Ru
 | Start until the server answers `initialize` | 43 ms | 47 ms (8 runs) |
 | First search, which loads the model | 104 ms | 268 ms (8 runs) |
 | Later searches | 9.6 ms | 11.2 ms (95th percentile of 240) |
+
+Two other wordings make a search about 2.8 times as long: 341 against 939 ms in the median of 39 queries, on the same machine under so much load that only the ratio means anything.
 
 One `capdb search` from the shell takes about 0.14 s and 330 MB of memory. Importing all three took 63 s and 1.3 GB. Importing one again without changes took 0.25 s.

@@ -46,21 +46,33 @@ were used to choose the settings, paraphrases scored only {{q|eval/RESULTS.md|0.
 </section>
 
 <section>
+<h2 id="wordings">What helps: the same request in other words</h2>
+<aside class="note"><p>46 new queries, written before any search over them. The other wordings came from a small language
+model that saw only the query.</p></aside>
+<p>The agent can send up to three other wordings with a request. With two of them, 32 of 46 new queries were ordered better
+and 4 worse.</p>
+{{table|eval/RESULTS.md|New test queries: one wording against three|New test queries, by number of wordings}}
+<p>These queries were harder than the first ones, below and above. With one wording, only
+{{q|eval/RESULTS.md|0.604}} of the good PSCat answers were among the first five.</p>
+</section>
+
+<section>
 <h2 id="modes">Do words and meaning help each other?</h2>
 <aside class="note"><p>Recall@5: good answers among the first five. MRR@10: how early the first best answer comes. nDCG@10:
 how good the whole order is. Evidence@5: whether the passage shown is the right one. 1 is best.</p></aside>
-<p>Yes, a little. Both together order results better than either alone, in both collections.</p>
+<p>In this first test yes, a little, in both collections. The new PSCat queries confirm it only with several wordings.
+With one there is no clear difference: together won {{q|eval/RESULTS.md|12 queries and lost 10}} against meaning alone.</p>
 {{table|eval/RESULTS.md|Test queries|Test queries, by way of ranking}}
 </section>
 
 <section>
 <h2 id="weak">Weak spots</h2>
 <ul>
-<li><strong>Oblique paraphrases.</strong> See <a href="answers.html#miss">the headstone</a> and {{issue|26}}.</li>
+<li><strong>Oblique paraphrases.</strong> See <a href="answers.html#miss">the headstone</a>. Other wordings help with most, not with all.</li>
 <li><strong>No “nothing fits”.</strong> Every query without an answer got a full page of results.</li>
 <li><strong>Small collections drown.</strong> Searched together with PSCat, the Rust guidelines fell from nDCG
 {{q|eval/RESULTS.md|0.896 to 0.782}}. Naming the collection helps.</li>
-<li><strong>Few queries.</strong> 47 test queries count towards these means, over two collections. All of them have now been
+<li><strong>Few queries.</strong> 93 test queries count towards these means, over two collections. All of them have now been
 seen, so the next claim needs new ones.</li>
 </ul>
 </section>

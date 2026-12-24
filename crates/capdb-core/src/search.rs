@@ -14,12 +14,17 @@ pub const MAX_LIMIT: usize = 20;
 pub const MAX_QUERY_CHARS: usize = 1_000;
 pub const DEFAULT_CONTENT_CHARS: usize = 20_000;
 pub const MAX_CONTENT_CHARS: usize = 60_000;
+pub const MAX_REPHRASED: usize = 3;
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct SearchRequest {
     /// What you want to do, in plain words, or an exact name.
     pub query: String,
+    /// Up to 3 other wordings of the same request. Give two when `query` is
+    /// everyday language: name the technique or thing as an author would.
+    #[serde(default)]
+    pub rephrased: Vec<String>,
     /// Only these collections. Empty means all.
     #[serde(default)]
     pub collections: Vec<String>,

@@ -27,8 +27,8 @@ The two rows share no data, and only the version check and text clean-up of `cap
 ## One search
 
 1. The request is checked: length, limits, known collections and kinds.
-2. The model embeds the query. The catalog has to be in the same `Space`, or it is an error.
-3. The store ranks resources by their best record, once by cosine and once by BM25, and fuses the ranks. Words weigh half. An exact name comes first.
+2. The model embeds the query and each other wording of it. The catalog has to be in the same `Space`, or it is an error.
+3. The store ranks resources by their best record, once by cosine and once by BM25, and fuses the ranks. Words weigh half, and so do the lists of the other wordings. An exact name comes first.
 4. Resources known not to fit `runtimes` are left out and counted. Unknown is shown, not hidden.
 5. Each hit gets up to three records as evidence, with path and lines. The answer is cut to its size limit and says so.
 

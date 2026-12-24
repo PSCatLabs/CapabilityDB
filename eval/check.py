@@ -21,6 +21,7 @@ REQUEST = {"collections", "kinds", "tags", "runtimes"}
 OPTIONAL = REQUEST | {"evidence", "excluded", "group"}
 MINIMUM = {"pscat": 50}
 MINIMUM_OTHER = 15
+LATER = re.compile(r"-\d+$")
 MAX_QUERY_CHARS = 1000  # MAX_QUERY_CHARS in capdb-core/src/search.rs
 SEMVER = re.compile(r"\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?")
 
@@ -112,15 +113,17 @@ def check_query(q, refs):
 
 def check_file(path, seen):
     errors, queries = [], []
-    refs_path = ROOT / "refs" / f"{path.stem}.txt"
+    # `pscat-2.jsonl` has later queries for the collection `pscat`, all for testing.
+    collection = LATER.sub("", path.stem)
+    refs_path = ROOT / "refs" / f"{collection}.txt"
     if not refs_path.is_file():
-        return [f"{path.name}: no eval/refs/{path.stem}.txt"], []
+        return [f"{path.name}: no eval/refs/{collection}.txt"], []
     lines = refs_path.read_text("utf-8").split("\n")[:-1]
     refs = set(lines)
     if lines != sorted(refs):
         errors.append(f"{refs_path.name}: ids must be sorted and unique")
-    if any(not r.startswith(f"{path.stem}:") for r in refs):
-        errors.append(f"{refs_path.name}: ids must start with {path.stem}:")
+    if any(not r.startswith(f"{collection}:") for r in refs):
+        errors.append(f"{refs_path.name}: ids must start with {collection}:")
     for number, line in enumerate(path.read_text("utf-8").splitlines(), 1):
         try:
             q = json.loads(line, object_pairs_hook=unique_keys)
@@ -136,6 +139,11 @@ def check_file(path, seen):
                 seen[key] = f"{path.name}:{number}"
         errors += [f"{path.name}:{number}: {e}" for e in found]
     if errors:
+        return errors, queries
+    if collection != path.stem:
+        wrong = [q["id"] for q in queries if q["split"] != "test"]
+        if wrong:
+            errors.append(f"{path.name}: later queries are for testing only: {wrong}")
         return errors, queries
     expected = assign(queries)
     for q in queries:
@@ -154,6 +162,8 @@ def main():
     paths = sorted((ROOT / "queries").glob("*.jsonl"))
     if "--split" in sys.argv:
         for path in paths:
+            if LATER.search(path.stem):
+                continue
             rows = [json.loads(x) for x in path.read_text("utf-8").splitlines()]
             for name, split in assign(rows).items():
                 print(name, split)

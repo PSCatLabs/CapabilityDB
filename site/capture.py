@@ -19,6 +19,8 @@ SUMMARY_CHARS = 200
 # Where a source states no licence, only this many words of its summary.
 UNLICENSED_WORDS = 12
 
+SPECKS = "nothing but specks, crowded together in the shadows and sparse in the light"
+
 # id, query, extra arguments, how many hits to keep
 QUERIES = [
     ("water", "paint calm water with reflections", ["-c", "pscat"], 5),
@@ -28,6 +30,10 @@ QUERIES = [
     ("browser", "test a web page in a browser", [], 3),
     ("headstone", "an inscription for a headstone", ["-c", "pscat", "-n", "20"], 20),
     ("chisel", "chiseled stone lettering", ["-c", "pscat"], 3),
+    ("specks", SPECKS, ["-c", "pscat"], 3),
+    # The other wordings are those of p08 in eval/rephrased/tune.json.
+    ("specks3", SPECKS, ["-c", "pscat", "-r", "stipple dot shading halftone",
+                         "-r", "pointillism stippling density dots"], 3),
     ("sourdough", "How long should sourdough prove in a cold kitchen?", [], 3),
     ("old", "paint calm water with reflections", ["-c", "pscat", "--runtime", "pscat=0.5.0"], 3),
 ]

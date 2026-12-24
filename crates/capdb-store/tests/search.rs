@@ -9,7 +9,8 @@ use capdb_core::collection::{
 };
 use capdb_core::embed::StubEmbedder;
 use capdb_core::search::{
-    Compatibility, ContentRequest, DescribeRequest, QueryError, SearchRequest, Via, compatibility,
+    Compatibility, ContentRequest, DescribeRequest, Hit, QueryError, SearchRequest, Via,
+    compatibility,
 };
 use capdb_store::{RankOptions, Searcher, catalog_path};
 use common::*;
@@ -155,7 +156,7 @@ fn filters_apply_before_the_best_are_taken() {
 #[test]
 fn incompatible_resources_are_left_out_and_counted() {
     let mut c = collection("k");
-    for i in 0..200 {
+    for i in 0..500 {
         let mut r = resource(&format!("new{i}"), "skill");
         r.requires = vec![Requirement {
             runtime: "node".into(),
@@ -195,7 +196,7 @@ fn incompatible_resources_are_left_out_and_counted() {
         .unwrap();
     assert_eq!(plain.compatibility, Compatibility::Unstated);
     // At most a full list of candidates can match.
-    assert_eq!(answer.incompatible, 100);
+    assert_eq!(answer.incompatible, 400);
     // Without runtimes nothing is left out, and unknown is said.
     let answer = search(&s, &ask("new7"));
     assert_eq!(
@@ -581,5 +582,46 @@ fn content_is_paged_and_says_when_it_is_elsewhere() {
     ] {
         let e = get("a.txt", lines, max).unwrap_err();
         assert!(matches!(e, QueryError::InvalidRequest(_)), "{e}");
+    }
+}
+
+#[test]
+fn other_wordings_help_and_are_not_names() {
+    let (_dir, s) = opened(&[documents(
+        "k",
+        &[
+            ("stipple", "shading made of dots"),
+            ("salt", "specks of salt on wet paint"),
+            ("flour", "specks of flour"),
+        ],
+    )]);
+    let ask = |rephrased: &[&str]| SearchRequest {
+        rephrased: rephrased.iter().map(|s| s.to_string()).collect(),
+        ..ask("specks")
+    };
+    let place = |rephrased: &[&str]| {
+        let r = search(&s, &ask(rephrased));
+        refs(&r).iter().position(|r| *r == "k:stipple").unwrap()
+    };
+    let (two, three) = (
+        ["dots shading", "shading with dots"],
+        ["dots", "shading", "dots shading"],
+    );
+    assert_eq!(place(&[]), 2);
+    // Two guesses count as much as the request itself, and do not outvote it.
+    assert_eq!(place(&two), 1);
+    assert_eq!(place(&three), 0);
+    // An exact name counts only in `query`, where nobody guessed it.
+    let r = search(&s, &ask(&["stipple"]));
+    let named = |h: &Hit| h.matches.iter().any(|m| m.via.contains(&Via::Name));
+    assert!(!r.hits.iter().any(named));
+
+    for bad in [
+        &["a", "b", "c", "d"][..],
+        &[" "],
+        &["x".repeat(1_001).as_str()],
+    ] {
+        let e = failure(&s, ask(bad));
+        assert!(matches!(e, QueryError::InvalidRequest(_)), "{bad:?}");
     }
 }

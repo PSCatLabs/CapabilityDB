@@ -13,7 +13,7 @@ use capdb_core::rank::{Bm25, fuse, tokens};
 use capdb_core::search::{
     Compatibility, ContentRequest, ContentResponse, DEFAULT_CONTENT_CHARS, DEFAULT_LIMIT,
     DescribeRequest, Description, FileEntry, Hit, MAX_CONTENT_CHARS, MAX_LIMIT, MAX_QUERY_CHARS,
-    Match, QueryError, SearchRequest, SearchResponse, Via, compatibility,
+    MAX_REPHRASED, Match, QueryError, SearchRequest, SearchResponse, Via, compatibility,
 };
 use duckdb::types::Value;
 use duckdb::{Connection, OptionalExt, params};
@@ -26,8 +26,12 @@ use crate::{CollectionInfo, StoreError, build, catalog_path, db, page};
 /// can put in either list, so a large one cannot fill it.
 const MAX_MATCHES: usize = 3;
 /// Records taken from each list. More than `MAX_LIMIT * MAX_MATCHES`, so
-/// either list alone can fill the largest answer.
-const POOL: usize = 100;
+/// either list alone can fill the largest answer. Several wordings gain from long
+/// lists, where one can support what another found.
+const POOL: usize = 400;
+/// Weight of each text in `rephrased`, with `query` at 1, so that two guesses
+/// do not outvote the request itself.
+const REPHRASED: f64 = 0.5;
 const MAX_TITLE_CHARS: usize = 200;
 const MAX_SUMMARY_CHARS: usize = 1_000;
 /// Files and edges listed by `describe`.
@@ -124,8 +128,9 @@ struct Ranked {
 
 /// Best first.
 struct Candidates {
-    meaning: Vec<u32>,
-    words: Vec<u32>,
+    /// A list for each wording of the request.
+    meaning: Vec<Vec<u32>>,
+    words: Vec<Vec<u32>>,
     /// Resources with the exact name, and the records that have it.
     named: BTreeMap<u32, Named>,
 }
@@ -371,17 +376,21 @@ impl State {
             words: Vec::new(),
             named: BTreeMap::new(),
         };
-        if options.meaning > 0.0 {
-            found.meaning = self.by_meaning(query, e, passes)?;
+        let wordings = || std::iter::once(query).chain(r.rephrased.iter().map(|s| s.trim()));
+        for wording in wordings() {
+            if options.meaning > 0.0 {
+                found.meaning.push(self.by_meaning(wording, e, passes)?);
+            }
+            if options.words > 0.0 {
+                let list = self
+                    .words
+                    .search(wording, usize::MAX, |ix| passes(self.records[ix].resource));
+                found
+                    .words
+                    .push(list.into_iter().map(|(ix, _)| ix as u32).collect());
+            }
         }
-        if options.words > 0.0 {
-            found.words = self
-                .words
-                .search(query, usize::MAX, |ix| passes(self.records[ix].resource))
-                .into_iter()
-                .map(|(ix, _)| ix as u32)
-                .collect();
-        }
+        // Only `query` can be an exact name: a guessed name must not win.
         if options.names {
             for &(resource, record) in self.names.get(&fold(query)).into_iter().flatten() {
                 if passes(resource) {
@@ -412,7 +421,7 @@ impl State {
         };
 
         let records = self.records_of(shown)?;
-        let words: HashSet<String> = tokens(query).into_iter().collect();
+        let words: HashSet<String> = wordings().flat_map(tokens).collect();
         let mut response = SearchResponse {
             incompatible,
             ..Default::default()
@@ -446,11 +455,20 @@ impl State {
         if r.query.trim().is_empty() {
             return bad("query is empty; say what you want to do, or give an exact name".into());
         }
-        let length = r.query.trim().chars().count();
-        if length > MAX_QUERY_CHARS {
-            return bad(format!(
-                "query has {length} characters, the most is {MAX_QUERY_CHARS}; shorten it to the task"
-            ));
+        if r.rephrased.len() > MAX_REPHRASED {
+            return bad(format!("give at most {MAX_REPHRASED} texts in `rephrased`"));
+        }
+        if r.rephrased.iter().any(|s| s.trim().is_empty()) {
+            return bad("a text in `rephrased` is empty; leave it out".into());
+        }
+        let texts = r.rephrased.iter().map(|s| ("a text in `rephrased`", s));
+        for (name, text) in std::iter::once(("query", &r.query)).chain(texts) {
+            let length = text.trim().chars().count();
+            if length > MAX_QUERY_CHARS {
+                return bad(format!(
+                    "{name} has {length} characters, the most is {MAX_QUERY_CHARS}; shorten it to the task"
+                ));
+            }
         }
         let limit = r.limit.unwrap_or(DEFAULT_LIMIT);
         if !(1..=MAX_LIMIT).contains(&limit) {
@@ -557,8 +575,9 @@ impl State {
                 .take(POOL)
                 .collect::<Vec<u32>>()
         };
-        let meaning = best(&found.meaning);
-        let words = best(&found.words);
+        let meaning: Vec<_> = found.meaning.iter().map(|l| best(l)).collect();
+        let words: Vec<_> = found.words.iter().map(|l| best(l)).collect();
+        let weighted = [(options.meaning, &meaning), (options.words, &words)];
         let resources = |list: &[u32]| {
             let mut seen = HashSet::new();
             list.iter()
@@ -570,23 +589,35 @@ impl State {
         // Each list ranks a resource by its best record there, and these ranks
         // are fused. Fusing records first would split the vote of a resource
         // whose best record by meaning is not its best by words.
-        let mut order: Vec<Ranked> = fuse(&[
-            (options.meaning, &resources(&meaning)[..]),
-            (options.words, &resources(&words)[..]),
-        ])
-        .into_iter()
-        .map(|(resource, _)| Ranked {
-            resource,
-            matches: Vec::new(),
-        })
-        .collect();
+        let lists: Vec<(f64, Vec<u32>)> = weighted
+            .iter()
+            .flat_map(|&(weight, lists)| {
+                lists.iter().enumerate().map(move |(wording, list)| {
+                    let share = if wording == 0 { 1.0 } else { REPHRASED };
+                    (weight * share, resources(list))
+                })
+            })
+            .collect();
+        let lists: Vec<_> = lists.iter().map(|(w, l)| (*w, &l[..])).collect();
+        let mut order: Vec<Ranked> = fuse(&lists)
+            .into_iter()
+            .map(|(resource, _)| Ranked {
+                resource,
+                matches: Vec::new(),
+            })
+            .collect();
         let mut at: HashMap<u32, usize> = (0..).zip(&order).map(|(i, r)| (r.resource, i)).collect();
         // The weights order resources. Evidence counts both lists alike, or the
         // lighter one would hardly ever be shown. A list that is off is empty.
-        for (ix, _) in fuse(&[(1.0, &meaning[..]), (1.0, &words[..])]) {
+        let lists: Vec<_> = meaning
+            .iter()
+            .chain(&words)
+            .map(|l| (1.0, &l[..]))
+            .collect();
+        for (ix, _) in fuse(&lists) {
             let via = [(Via::Meaning, &meaning), (Via::Words, &words)]
                 .into_iter()
-                .filter(|(_, list)| list.contains(&ix))
+                .filter(|(_, lists)| lists.iter().any(|l| l.contains(&ix)))
                 .map(|(via, _)| via)
                 .collect();
             let position = at[&self.records[ix as usize].resource];

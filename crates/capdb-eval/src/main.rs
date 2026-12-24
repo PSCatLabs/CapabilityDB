@@ -41,6 +41,9 @@ struct Args {
     /// Search all collections together, not only the one of the query file.
     #[arg(long)]
     mixed: bool,
+    /// JSON files with other wordings of each query, `{"id": ["...", "..."]}`.
+    #[arg(long)]
+    rephrased: Vec<PathBuf>,
     /// Only the mode with this name.
     #[arg(long)]
     only: Option<String>,
@@ -167,9 +170,19 @@ fn main() -> Result<()> {
         seen: Mutex::default(),
     });
     let searcher = Searcher::open(&args.catalog)?;
+    let mut rephrased: HashMap<String, Vec<String>> = HashMap::new();
+    for file in &args.rephrased {
+        let more: HashMap<_, _> = serde_json::from_slice(&std::fs::read(file)?)?;
+        rephrased.extend(more);
+    }
 
     for file in &args.queries {
-        let collection = file.file_stem().context("no name")?.to_string_lossy();
+        let stem = file.file_stem().context("no name")?.to_string_lossy();
+        // `pscat-2.jsonl` has more queries for the collection `pscat`.
+        let collection = match stem.rsplit_once('-') {
+            Some((name, n)) if n.bytes().all(|b| b.is_ascii_digit()) => name,
+            _ => &*stem,
+        };
         let queries: Vec<Query> = std::fs::read_to_string(file)?
             .lines()
             .filter(|l| !l.trim().is_empty())
@@ -209,6 +222,7 @@ fn main() -> Result<()> {
             let run = |q: &Query| -> Result<SearchResponse> {
                 let request = SearchRequest {
                     query: q.query.clone(),
+                    rephrased: rephrased.get(&q.id).cloned().unwrap_or_default(),
                     collections: if q.collections.is_empty() && !args.mixed {
                         vec![collection.to_string()]
                     } else {
@@ -277,6 +291,8 @@ fn main() -> Result<()> {
                     slowest.get().as_secs_f64() * 1e3
                 );
                 for ((q, r), s) in queries.iter().zip(&responses).zip(&scores) {
+                    let score = s.map_or("-".into(), |s| format!("{:.3}", s.ndcg10));
+                    println!("    {} nDCG {score}  {}", q.id, q.query);
                     if s.is_some_and(|s| s.mrr10 == 1.0 && s.recall5 == 1.0) {
                         continue;
                     }
@@ -286,7 +302,6 @@ fn main() -> Result<()> {
                             .find(|l| l.reference == reference)
                             .map_or(0, |l| l.grade)
                     };
-                    println!("    {} {}", q.id, q.query);
                     for h in r.hits.iter().take(5) {
                         let evidence = h.matches.first().map_or("", |m| m.title.as_str());
                         println!(
