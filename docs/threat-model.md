@@ -57,7 +57,7 @@ Each step needs its own decision. Finding something never downloads it, download
 | Paths that differ only in case, or `a` beside `a/b`, when files are written out | `validate` refuses both | in place |
 | Stored text that does not match its hash | `validate` compares size and SHA-256. The file states its own hash, so this finds damage, not forgery | in place |
 | A file given only as a `url` | The hash must be 64 hex digits and the URL http or https. We never fetch it, and nothing checks the file an agent downloads | in place |
-| Control characters in titles, summaries and usage lines, which can drive a terminal | `validate` refuses them. A file's own text keeps them, so `capdb` replaces them, and characters that reorder a line, when it prints to a terminal or as plain text. A file or pipe gets a file's exact bytes. The importers and `capdb-pkg-pscat` clean what they quote. Tests: `a_terminal_gets_no_control_characters`, `untrusted_text_cannot_drive_a_terminal` | in place |
+| Control characters in titles, summaries and usage lines, which can drive a terminal | `validate` refuses them. A file's own text keeps them, so `capdb` replaces them, and characters that reorder a line, when it prints to a terminal or as plain text. A file or pipe gets a file's exact bytes. The importers and `capdb-pkg-pscat` clean what they quote. Tests: `a_terminal_gets_no_control_characters`, `warnings_cannot_reorder_a_line`, `untrusted_text_cannot_drive_a_terminal` | in place |
 
 **Importers.**
 
