@@ -112,7 +112,7 @@ In bytes, with the three collections below; four bytes are about one token:
 | `get_content`, one section | 1,100 to 1,300 | 900 to 1,200 |
 | `get_content`, a 15,261 byte file | 15,847 | 15,318 |
 
-`tools/list` is 10,027 bytes on the wire. Most of that is output schemas; we did not check whether a host passes those to its model. `search` asks Claude Code to load it always (`anthropic/alwaysLoad`), so that it does not first have to be found by a tool search; the other two are loaded when needed.
+`tools/list` is 10,065 bytes on the wire. Most of that is output schemas; we did not check whether a host passes those to its model. `search` asks Claude Code to load it always (`anthropic/alwaysLoad`), so that it does not first have to be found by a tool search; the other two are loaded when needed.
 
 Limits: a search answer stays under 50,000 bytes, or `token_budget` if that is smaller, but always holds one result. `describe` cuts long lists and texts and says so. `get_content` returns 20,000 characters unless asked for more, at most 60,000, and gives the line to go on from. Claude Code writes a result over 50,000 characters to a file.
 
