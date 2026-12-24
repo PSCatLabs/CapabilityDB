@@ -190,6 +190,12 @@ def colours(png):
     return len(seen)
 
 
+def error_line(stderr):
+    """PostScript's error, or else the first line. A warning about a font can come before the error."""
+    lines = stderr.strip().splitlines() or [""]
+    return next((l for l in lines if l.startswith("%%[ Error")), lines[0])[:200]
+
+
 def grade_do(task, text, pscat):
     """Runs the program in PSCat's sandbox: no writes, no network, reads only its own lib."""
     blocks = re.findall(r"```(?:postscript|ps)?[ \t]*\n(.*?)```", text or "", re.S | re.I)
@@ -220,7 +226,7 @@ def grade_do(task, text, pscat):
     used = [n for n in used if n not in defined]
     why = "" if used and drawn else "error" if not runs else "empty page" if not drawn else "not the library's way"
     return {"right": bool(used and drawn), "runs": runs, "drawn": drawn, "used": used, "why": why,
-            "error": "" if runs else (done.stderr.strip().splitlines() or [""])[0][:200], "program": program}
+            "error": "" if runs else error_line(done.stderr), "program": program}
 
 
 # ---------------------------------------------------------------- one agent run

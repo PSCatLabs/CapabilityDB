@@ -52,7 +52,7 @@ The tables follow the rules as committed. These points came later:
 - **2p09** describes a fault, and the label is the procedure that prevents it. Drawing the fault, as Sonnet with files did, is a fair reading.
 - **2t06:** Sonnet with files wrote a program with an error, in one run.
 - **2p04** has a second good answer in paintkit that the label does not accept. It cost both setups a right answer.
-- **2t09 and 2t11:** the programs often asked for fonts of a pack that was not installed. This hit every setup.
+- **2t09 and 2t11:** programs asked for fonts of a pack that was not installed. With Haiku that is 4 of the 7 misses of nosewise in *do*, and 2 of the 5 of files. The `error` field of these runs shows the warning about the font and not the error after it; `run.py` now keeps the error.
 
 ## Limits
 
