@@ -1,0 +1,14 @@
+format = "capdb-package/1"
+name = "demo/lake"
+version = "0.1.0"
+license = "MIT OR Apache-2.0"
+summary = "A mountain lake painted at any hour of the day, for Paintkit and demo/water"
+entry = "lake.ps"
+# Files the runtime itself provides, in the order they have to be run.
+provided = ["lib/artkit.ps", "lib/paintkit.ps"]
+
+[runtime]
+pscat = ">=0.8.0"
+
+[dependencies]
+"demo/water" = "^0.1"
