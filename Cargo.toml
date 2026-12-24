@@ -19,10 +19,10 @@ anyhow = "1"
 candle-core = "0.11.1"
 candle-nn = "0.11.1"
 candle-transformers = "0.11.1"
-clap = { version = "4", features = ["derive"] }
-duckdb = { version = "1.20001.0", features = ["bundled"] }
+clap = { version = "4", features = ["derive", "env"] }
 pulldown-cmark = { version = "0.13.6", default-features = false }
 saphyr-parser = "0.4.1"
+duckdb = { version = "1.20001.0", features = ["bundled"] }
 schemars = "1.2"
 semver = { version = "1.0.28", features = ["serde"] }
 serde = { version = "1", features = ["derive"] }

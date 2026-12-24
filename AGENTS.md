@@ -24,6 +24,7 @@ A generic, local-first semantic search tool for agents, over MCP. Paintkit skill
 | `crates/capdb` | CLI and MCP server |
 | `crates/capdb-import` | Importer for Markdown and Agent Skills |
 | `crates/capdb-import-pscat` | Importer for PSCat |
+| `crates/capdb-eval`, `eval/` | Search quality: queries, metrics, results |
 | `docs/adr` | Decisions |
 | `docs/audit` | What was found and measured before design |
 
