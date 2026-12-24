@@ -122,4 +122,6 @@ Release build, Apple M4, 1,124 records in three collections (PSCat 0.8.0, the Ru
 | First search, which loads the model | 104 ms | 268 ms (8 runs) |
 | Later searches | 9.6 ms | 11.2 ms (95th percentile of 240) |
 
+Two other wordings make a search about 2.8 times as long: 341 against 939 ms in the median of 39 queries, on the same machine under so much load that only the ratio means anything.
+
 One `capdb search` from the shell takes about 0.14 s and 330 MB of memory. Importing all three took 63 s and 1.3 GB. Importing one again without changes took 0.25 s.

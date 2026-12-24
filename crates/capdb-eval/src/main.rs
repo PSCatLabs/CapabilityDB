@@ -179,7 +179,10 @@ fn main() -> Result<()> {
     for file in &args.queries {
         let stem = file.file_stem().context("no name")?.to_string_lossy();
         // `pscat-2.jsonl` has more queries for the collection `pscat`.
-        let collection = stem.trim_end_matches(|c: char| c == '-' || c.is_ascii_digit());
+        let collection = match stem.rsplit_once('-') {
+            Some((name, n)) if n.bytes().all(|b| b.is_ascii_digit()) => name,
+            _ => &*stem,
+        };
         let queries: Vec<Query> = std::fs::read_to_string(file)?
             .lines()
             .filter(|l| !l.trim().is_empty())

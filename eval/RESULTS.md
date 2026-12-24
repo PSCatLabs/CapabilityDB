@@ -2,7 +2,7 @@
 
 **In short.** Sending two other wordings with a request (`rephrased`) is the largest gain found: on 46 new queries it ranked 32 better and 4 worse. With one wording, exact names work well, plain tasks fairly well, and oblique paraphrases badly.
 
-**A correction.** The first test found meaning and words together better than meaning alone. The new PSCat queries do not confirm that for one wording: nDCG 0.600 together, 0.624 for meaning alone. With other wordings, together is clearly better (0.753 against 0.680).
+**A correction.** The first test found meaning and words together better than meaning alone. The new PSCat queries do not confirm that for one wording: nDCG is 0.600 together and 0.624 for meaning alone, and together won 12 queries and lost 10, so there is no clear difference. With three wordings, together is better (0.753 against 0.680; won 17, lost 7).
 
 The labels come from one language model and nobody checked them ([README](README.md)). These numbers compare settings. They do not show how useful the tool is to people.
 
@@ -30,14 +30,17 @@ The labels come from one language model and nobody checked them ([README](README
 
 ## Will an agent use it?
 
-Claude Code with Claude Haiku, only the three search tools, four questions, each asked twice, nothing said about searching:
+Claude Code with Claude Haiku, only the three search tools, nothing said about searching. A first trial asked four questions once, then the instructions were changed, and four questions, two of them the same, were asked twice with each version:
 
 | Server instructions | Sessions that searched | Of these, with `rephrased` |
 |---|---|---|
-| before this change | 1 of 8 | 0 |
+| before this change, first trial | 2 of 4 | 2 |
+| before this change, second trial | 1 of 8 | 0 |
 | "search before you answer from memory" | 8 of 8 | 8 |
 
-Searching is not yet a good answer: both times, the headstone question ended with an ordinary font and not the carved one that the collection has. One model, a small trial.
+Codex 0.180.0, one question with the new instructions: it searched, with two other wordings, and answered correctly.
+
+Searching is not yet a good answer: both times, the headstone question ended with an ordinary font and not the carved one that the collection has. A small trial. The instructions now ask the agent to search even if it thinks it knows the answer, so it will search more than before.
 
 ## Tried for paraphrases
 
