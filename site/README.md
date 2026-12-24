@@ -23,7 +23,7 @@ Tables of measurements are read from `docs/usage.md`, `eval/RESULTS.md` and `REA
 By `capture.py`, on 2026-12-23, macOS on an Apple M4, from this branch in a release build. CI does not run it.
 
 ```sh
-cargo build --release --workspace
+cargo build --release -p {command} -p {command}-pkg-pscat   # {command} is CMD in build.py
 python3 site/capture.py --bin target/release --catalog CATALOG --model MODEL --pscat PSCAT \
   pscat.jsonl rust-api-guidelines.jsonl anthropic-skills.jsonl
 ```
@@ -36,7 +36,7 @@ python3 site/capture.py --bin target/release --catalog CATALOG --model MODEL --p
 | `rust-api-guidelines` | rust-lang/api-guidelines, `97a0969c` |
 | `anthropic-skills` | two skills of anthropics/skills, `719bc4d7` |
 
-- `catalog.json`: ids, kinds, titles, licences and summaries, cut to 200 characters, or to 12 words where the source states no licence. No file bodies.
+- `catalog.json`: ids, kinds, titles, licences and summaries, cut to 200 characters, or to 12 words where the importer recorded none. No file bodies.
 - `answers.json`: search results in their real order, with one passage each, and two short excerpts. `bytes` is the size of the whole answer as compact JSON.
 - `walkthrough.json`: the output of the package steps. Folder names of the machine became `/path/to`, and the options `--pscat` and `--cache` are left out.
 

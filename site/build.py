@@ -331,7 +331,7 @@ def m_catalog():
                    f'{len(c["resources"])} resources, {thousands(c["records"])} searchable passages. From {source} at '
                    f'<code>{esc(c["revision"][:8])}</code>.</p><ul class="cards">')
         for r in c["resources"]:
-            licence = esc(r["license"]) if r["license"] else "licence not stated"
+            licence = esc(r["license"]) if r["license"] else "no licence recorded"
             title = "" if r["title"] == r["id"].split("/", 1)[-1] else f'<strong>{esc(r["title"])}</strong> '
             out.append(f'<li data-kind="{esc(r["kind"])}"><p class="ref">{ref_code(c["id"] + ":" + r["id"])} '
                        f'<span class="kind">{esc(r["kind"])}</span></p><p class="sum">{title}{esc(r["summary"])}</p>'

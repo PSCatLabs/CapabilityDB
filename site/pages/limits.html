@@ -8,7 +8,7 @@ description: Trade-offs that were chosen, the roadmap, and where Speakeasy, Agor
 <aside class="note"><p>Reasons: the records in {{src|docs/adr}}, and for the last two the {{src|docs/threat-model.md|threat model}}.</p></aside>
 <dl class="facts">
 <dt>A small local model</dt><dd>Queries stay on your machine and take milliseconds. It understands distant wording less
-well. Larger models have not been tried ({{issue|26}}).</dd>
+well. Trying a larger one is on the list ({{issue|26}}).</dd>
 <dt>Always an answer</dt><dd>No fixed cut-off separates good from bad scores, so there is none. The agent must judge.</dd>
 <dt>A new file for each import</dt><dd>Readers never wait and never see half an update. Each import writes the whole
 catalog again, but embeds only what changed.</dd>

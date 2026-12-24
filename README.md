@@ -20,10 +20,10 @@ built on the generic tool, as a collection plus an importer.
 from the command line, or give an agent the three read-only MCP tools. See
 [using it](docs/usage.md), and [how good the results are](eval/RESULTS.md).
 The [package manager](docs/packages.md) for PSCat libraries works too, but there
-is no public registry. A [website](site/README.md) can be built, and there is an
-[architecture overview](docs/architecture.md). Nothing is released yet, and formats and names can still
+is no public registry. Nothing is released yet, and formats and names can still
 change.
 Work is tracked in the [issues](https://github.com/PSCatLabs/CapabilityDB/issues).
+See also the [architecture](docs/architecture.md) and the [website](site/README.md), which you can build.
 
 | Milestone | Scope |
 |---|---|

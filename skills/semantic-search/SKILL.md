@@ -18,6 +18,8 @@ description: Find skills, libraries, tool descriptions and documents that are no
 3. **`get_content`** with that path and those `lines`. This is often enough.
 4. **`describe`** when you need how to load it, its version, licence, requirements, files or related resources.
 
+An example, with a collection about painting in PostScript:
+
 ```json
 {"query": "watercolour wash that bleeds at the edges", "collections": ["pscat"], "runtimes": {"pscat": "0.8.0"}}
 {"ref": "pscat:skill/psart", "path": "references/paint.md", "lines": [122, 150]}
@@ -32,9 +34,9 @@ capdb get pscat:skill/psart references/paint.md --lines 122-150
 
 ## Phrasing
 
-- Say what the thing does or looks like, in the words its author would use. "chiseled stone lettering" finds a font that "an inscription for a headstone" misses.
-- One task for each query. Split "paint a lake and add a chart".
-- For an exact name, send only the name: `pkwash`. It comes first.
+- Say what the thing does or looks like, in the words its author would use, not what you want it for. Search is weak at guessing a purpose.
+- One task for each query. Split a request that has two.
+- For an exact name, send only the name, with nothing around it. It comes first.
 - If the hits do not fit, try two other wordings, then without `kinds` or `tags`. Then stop.
 
 ## Judging results
