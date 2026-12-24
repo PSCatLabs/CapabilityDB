@@ -156,7 +156,7 @@ fn filters_apply_before_the_best_are_taken() {
 #[test]
 fn incompatible_resources_are_left_out_and_counted() {
     let mut c = collection("k");
-    for i in 0..200 {
+    for i in 0..500 {
         let mut r = resource(&format!("new{i}"), "skill");
         r.requires = vec![Requirement {
             runtime: "node".into(),
@@ -196,7 +196,7 @@ fn incompatible_resources_are_left_out_and_counted() {
         .unwrap();
     assert_eq!(plain.compatibility, Compatibility::Unstated);
     // At most a full list of candidates can match.
-    assert_eq!(answer.incompatible, 100);
+    assert_eq!(answer.incompatible, 400);
     // Without runtimes nothing is left out, and unknown is said.
     let answer = search(&s, &ask("new7"));
     assert_eq!(
@@ -599,9 +599,18 @@ fn other_wordings_help_and_are_not_names() {
         rephrased: rephrased.iter().map(|s| s.to_string()).collect(),
         ..ask("specks")
     };
-    assert_ne!(refs(&search(&s, &ask(&[])))[0], "k:stipple");
-    let r = search(&s, &ask(&["dots shading", "shading with dots"]));
-    assert_eq!(refs(&r)[0], "k:stipple");
+    let place = |rephrased: &[&str]| {
+        let r = search(&s, &ask(rephrased));
+        refs(&r).iter().position(|r| *r == "k:stipple").unwrap()
+    };
+    let (two, three) = (
+        ["dots shading", "shading with dots"],
+        ["dots", "shading", "dots shading"],
+    );
+    assert_eq!(place(&[]), 2);
+    // Two guesses count as much as the request itself, and do not outvote it.
+    assert_eq!(place(&two), 1);
+    assert_eq!(place(&three), 0);
     // An exact name counts only in `query`, where nobody guessed it.
     let r = search(&s, &ask(&["stipple"]));
     let named = |h: &Hit| h.matches.iter().any(|m| m.via.contains(&Via::Name));
