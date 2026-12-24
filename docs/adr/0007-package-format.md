@@ -12,6 +12,8 @@
 - **Lockfile:** registry, runtime version, and for each package its version and release hash. Installing from it needs no resolving, and no network if the cache is full.
 - **Install:** build a complete new folder of real files, check every hash, then swap it in. Nothing in a package is run.
 
+Details that this record leaves open are in [packages.md](../packages.md).
+
 **Consequences.**
 - One request for each file is slower than one archive. Packages are small, and equal files are stored once.
 - A hash proves that a file is the one the registry listed, not who made it. Signatures wait for M4.
