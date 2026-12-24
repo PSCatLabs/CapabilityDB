@@ -7,7 +7,7 @@
     "examples/packages/water"
    ],
    "exit": 0,
-   "out": "      1884  README.md\n    245091  examples/morning-sail.png\n      6362  examples/morning-sail.ps\n     11690  water.ps\ndemo/water 0.1.0  release 15fd7c1d304803758674abef8ab94b8e6920d429e6466cd34576549fd0217949"
+   "out": "      1884  README.md\n    245091  examples/morning-sail.png\n      6362  examples/morning-sail.ps\n     11690  water.ps\ndemo/water 0.1.0  release a26a1a9c3ffed731582cb70f8ddbb54c2042a97601b6107cc918ea3492040569"
   },
   {
    "id": "publish-water",
