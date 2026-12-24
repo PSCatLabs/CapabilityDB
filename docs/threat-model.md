@@ -57,7 +57,7 @@ Each step needs its own decision. Finding something never downloads it, download
 | Paths that differ only in case, or `a` beside `a/b`, when files are written out | `validate` refuses both | in place |
 | Stored text that does not match its hash | `validate` compares size and SHA-256. The file states its own hash, so this finds damage, not forgery | in place |
 | A file given only as a `url` | The hash must be 64 hex digits and the URL http or https. We never fetch it, and nothing checks the file an agent downloads | in place |
-| Control characters in titles, summaries and usage lines, which can drive a terminal | `validate` refuses them. A file's own text keeps them, so the CLI replaces them, and characters that reorder a line, when it prints to a terminal or as plain text. A file or pipe gets a file's exact bytes | in place |
+| Control characters in titles, summaries and usage lines, which can drive a terminal | `validate` refuses them. A file's own text keeps them, so `capdb` replaces them, and characters that reorder a line, when it prints to a terminal or as plain text. A file or pipe gets a file's exact bytes. The importers and `capdb-pkg-pscat` clean what they quote. Tests: `a_terminal_gets_no_control_characters`, `untrusted_text_cannot_drive_a_terminal` | in place |
 
 **Importers.**
 
@@ -65,8 +65,8 @@ Each step needs its own decision. Finding something never downloads it, download
 |---|---|---|
 | Symlinks out of the source folder, oversized files, too many files, bad frontmatter | Reported, not followed or fatal. Tests in `crates/capdb-import` | in place |
 | The same in the PSCat importer | It reads files through the same code | in place |
-| Importing runs code from the source | ADR 0001 forbids it; no test enforces it | not covered |
-| Secrets in an imported folder (`.env`, keys) become searchable | Files with the usual names, and private keys in PEM form, are skipped with a warning. Passwords and tokens inside other files are not found | in place |
+| Importing runs code from the source | ADR 0001 forbids it. `importers_start_no_process_and_open_no_connection` in [`programs.rs`](../crates/capdb-jail/tests/programs.rs) runs each importer where the system kills it if it tries | in place |
+| Secrets in an imported folder (`.env`, keys) become searchable | Files with the usual names, and private keys in PEM form, are skipped with a warning. Passwords and tokens inside other files are not found. Test: `likely_secrets_are_left_out` | in place |
 
 **Prompt injection and misleading results.**
 
@@ -89,8 +89,8 @@ Each step needs its own decision. Finding something never downloads it, download
 | A catalog from another schema or embedding space | Another schema is refused. Searching with another model is refused; importing with one embeds everything again | in place |
 | A catalog file changed on disk, or taken from someone else, is opened as it is | None: no hash or signature. Exchange collection files, not catalogs ([ADR 0003](adr/0003-catalog-lifecycle.md)) | not covered |
 | A zero or non-finite vector poisons scores | `normalize` in [`embed.rs`](../crates/capdb-core/src/embed.rs) refuses it; an embedder has to call it | in place |
-| Queries leave the machine | The model runs locally ([ADR 0002](adr/0002-embeddings.md)). No automatic test shows that searching opens no connection; one search was run by hand on macOS with the network denied, and worked | not covered |
-| Queries kept in logs | The server logs its folder and the code of each error, to stderr, and never a query or a result. Tested. The host may keep its own log | in place |
+| Queries leave the machine | The model runs locally ([ADR 0002](adr/0002-embeddings.md)). `searching_opens_no_connection` in [`programs.rs`](../crates/capdb-jail/tests/programs.rs) runs a server where the system kills it if it makes a socket. CI has no model, so there an embedder for tests takes its place; `searching_with_the_model_opens_no_connection` has to be run by hand | in place |
+| Queries kept in logs | The server logs its folder and the code of each error, to stderr, and never a query or a result, and no option changes that. Tests: `raw_protocol_with_a_slow_search`, `errors_are_logged_by_code_only`. The host may keep its own log | in place |
 
 The agent's own provider sees its queries and our answers. A local tool cannot change that.
 
@@ -163,8 +163,8 @@ This tool runs no PostScript and no scripts. What follows is what the user's `ps
 | Threat | Check | State |
 |---|---|---|
 | A dependency changes under us | `Cargo.lock` has checksums, and [`gate.sh`](../scripts/gate.sh) uses `--locked` | in place |
-| A known-vulnerable crate, or one from outside crates.io | `AGENTS.md` has the rule; no advisory or source check runs | not covered |
-| A CI action is replaced | [`ci.yml`](../.github/workflows/ci.yml) pins actions by commit | in place |
+| A known-vulnerable crate, one from outside crates.io, or one with a licence we do not accept | The `deny` job in CI runs `cargo deny` with [`deny.toml`](../deny.toml). An unmaintained crate fails only if we name it ourselves | in place |
+| A CI action is replaced | [`ci.yml`](../.github/workflows/ci.yml) pins actions by commit, and checks the hash of the one program it downloads | in place |
 | CI leaks a token | `ci.yml` has read-only permissions and does not keep checkout credentials | in place |
 | Memory-unsafe code of ours | `unsafe_code = "deny"` in [`Cargo.toml`](../Cargo.toml). An `allow` can override it, and DuckDB is C++ | in place |
 
