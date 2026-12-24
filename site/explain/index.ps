@@ -86,7 +86,7 @@
   ground (Built whole, then swapped in) head
   /away 9.2 10.0 /cubic-in tween def
   /mv 9.6 10.6 /cubic-inout tween def
-  away 1 lt { 0.4 /fade { gsave 1 away sub setalpha (old catalog) old 0 away 260 mul sub 0 exch shifted 1 /muted cyl grestore } enters } if
+  away 1 lt { 0.4 /fade { gsave 1 away 1.6 mul sub 0 max setalpha (old catalog) old 0 away 260 mul sub 0 exch shifted 1 /muted cyl grestore } enters } if
   0.8 /pop { (agent) agt /surface node } enters
   1.2 { [ 1000 420 0 20 ] [ 910 420 0 20 ] << /Route /straight /Draw 0 0.5 ramp /Width 2.5 >> edge } after
   2.6 { [/pop 0.5] { mv 0.5 lt { (new catalog) } { (catalog) } ifelse mv new old between 0.6 5.4 ramp /accent cyl } entering } after
