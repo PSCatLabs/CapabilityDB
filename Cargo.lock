@@ -475,146 +475,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "capdb"
-version = "0.0.0"
-dependencies = [
- "capdb-core",
- "capdb-embed",
- "capdb-store",
- "clap",
- "rmcp",
- "schemars",
- "serde",
- "serde_json",
- "tempfile",
- "tokio",
-]
-
-[[package]]
-name = "capdb-core"
-version = "0.0.0"
-dependencies = [
- "schemars",
- "semver",
- "serde",
- "serde_json",
- "sha2",
- "thiserror 2.0.24",
-]
-
-[[package]]
-name = "capdb-embed"
-version = "0.0.0"
-dependencies = [
- "candle-core",
- "candle-nn",
- "candle-transformers",
- "capdb-core",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "thiserror 2.0.24",
- "tokenizers",
- "ureq",
-]
-
-[[package]]
-name = "capdb-eval"
-version = "0.0.0"
-dependencies = [
- "anyhow",
- "capdb-core",
- "capdb-embed",
- "capdb-store",
- "clap",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "capdb-import"
-version = "0.0.0"
-dependencies = [
- "anyhow",
- "capdb-core",
- "clap",
- "pulldown-cmark",
- "saphyr-parser",
- "serde_json",
- "spdx",
- "tempfile",
-]
-
-[[package]]
-name = "capdb-import-pscat"
-version = "0.0.0"
-dependencies = [
- "anyhow",
- "capdb-core",
- "capdb-import",
- "clap",
- "semver",
- "serde",
- "serde_json",
- "tempfile",
-]
-
-[[package]]
-name = "capdb-jail"
-version = "0.0.0"
-dependencies = [
- "capdb-core",
- "capdb-store",
- "libc",
- "seccompiler",
- "serde_json",
- "tempfile",
-]
-
-[[package]]
-name = "capdb-pkg"
-version = "0.0.0"
-dependencies = [
- "capdb-core",
- "rustix",
- "semver",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "thiserror 2.0.24",
- "toml",
- "ureq",
-]
-
-[[package]]
-name = "capdb-pkg-pscat"
-version = "0.0.0"
-dependencies = [
- "anyhow",
- "capdb-core",
- "capdb-pkg",
- "clap",
- "semver",
- "tempfile",
-]
-
-[[package]]
-name = "capdb-store"
-version = "0.0.0"
-dependencies = [
- "capdb-core",
- "duckdb",
- "schemars",
- "semver",
- "serde",
- "serde_json",
- "tempfile",
- "thiserror 2.0.24",
-]
-
-[[package]]
 name = "cast"
 version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1774,6 +1634,146 @@ checksum = "d273983c5a657a70a3e8f2a01329822f3b8c8172b73826411a55751e404a0a4a"
 dependencies = [
  "memchr",
  "minimal-lexical",
+]
+
+[[package]]
+name = "nosewise"
+version = "0.0.0"
+dependencies = [
+ "clap",
+ "nosewise-core",
+ "nosewise-embed",
+ "nosewise-store",
+ "rmcp",
+ "schemars",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tokio",
+]
+
+[[package]]
+name = "nosewise-core"
+version = "0.0.0"
+dependencies = [
+ "schemars",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2",
+ "thiserror 2.0.24",
+]
+
+[[package]]
+name = "nosewise-embed"
+version = "0.0.0"
+dependencies = [
+ "candle-core",
+ "candle-nn",
+ "candle-transformers",
+ "nosewise-core",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror 2.0.24",
+ "tokenizers",
+ "ureq",
+]
+
+[[package]]
+name = "nosewise-eval"
+version = "0.0.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "nosewise-core",
+ "nosewise-embed",
+ "nosewise-store",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "nosewise-import"
+version = "0.0.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "nosewise-core",
+ "pulldown-cmark",
+ "saphyr-parser",
+ "serde_json",
+ "spdx",
+ "tempfile",
+]
+
+[[package]]
+name = "nosewise-import-pscat"
+version = "0.0.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "nosewise-core",
+ "nosewise-import",
+ "semver",
+ "serde",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
+name = "nosewise-jail"
+version = "0.0.0"
+dependencies = [
+ "libc",
+ "nosewise-core",
+ "nosewise-store",
+ "seccompiler",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
+name = "nosewise-pkg"
+version = "0.0.0"
+dependencies = [
+ "nosewise-core",
+ "rustix",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror 2.0.24",
+ "toml",
+ "ureq",
+]
+
+[[package]]
+name = "nosewise-pkg-pscat"
+version = "0.0.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "nosewise-core",
+ "nosewise-pkg",
+ "semver",
+ "tempfile",
+]
+
+[[package]]
+name = "nosewise-store"
+version = "0.0.0"
+dependencies = [
+ "duckdb",
+ "nosewise-core",
+ "schemars",
+ "semver",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.24",
 ]
 
 [[package]]

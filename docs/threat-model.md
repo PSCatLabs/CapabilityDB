@@ -44,7 +44,7 @@ Each step needs its own decision. Finding something never downloads it, download
 
 ## 1. Discovery
 
-**Hostile collection files.** The reader is `Collection::read` and `Collection::validate` in [`collection.rs`](../crates/capdb-core/src/collection.rs).
+**Hostile collection files.** The reader is `Collection::read` and `Collection::validate` in [`collection.rs`](../crates/nosewise-core/src/collection.rs).
 
 | Threat | Check | State |
 |---|---|---|
@@ -57,15 +57,15 @@ Each step needs its own decision. Finding something never downloads it, download
 | Paths that differ only in case, or `a` beside `a/b`, when files are written out | `validate` refuses both | in place |
 | Stored text that does not match its hash | `validate` compares size and SHA-256. The file states its own hash, so this finds damage, not forgery | in place |
 | A file given only as a `url` | The hash must be 64 hex digits and the URL http or https. We never fetch it, and nothing checks the file an agent downloads | in place |
-| Control characters in titles, summaries and usage lines, which can drive a terminal | `validate` refuses them. A file's own text keeps them, so `capdb` replaces them, and characters that reorder a line, when it prints to a terminal or as plain text. A file or pipe gets a file's exact bytes. The importers and `capdb-pkg-pscat` clean what they quote. Tests: `a_terminal_gets_no_control_characters`, `warnings_cannot_reorder_a_line`, `untrusted_text_cannot_drive_a_terminal` | in place |
+| Control characters in titles, summaries and usage lines, which can drive a terminal | `validate` refuses them. A file's own text keeps them, so `nosewise` replaces them, and characters that reorder a line, when it prints to a terminal or as plain text. A file or pipe gets a file's exact bytes. The importers and `nosewise-pkg-pscat` clean what they quote. Tests: `a_terminal_gets_no_control_characters`, `warnings_cannot_reorder_a_line`, `untrusted_text_cannot_drive_a_terminal` | in place |
 
 **Importers.**
 
 | Threat | Check | State |
 |---|---|---|
-| Symlinks out of the source folder, oversized files, too many files, bad frontmatter | Reported, not followed or fatal. Tests in `crates/capdb-import` | in place |
+| Symlinks out of the source folder, oversized files, too many files, bad frontmatter | Reported, not followed or fatal. Tests in `crates/nosewise-import` | in place |
 | The same in the PSCat importer | It reads files through the same code | in place |
-| Importing runs code from the source | ADR 0001 forbids it. `importers_start_no_process_and_open_no_connection` in [`programs.rs`](../crates/capdb-jail/tests/programs.rs) runs each importer where the system kills it if it tries | in place |
+| Importing runs code from the source | ADR 0001 forbids it. `importers_start_no_process_and_open_no_connection` in [`programs.rs`](../crates/nosewise-jail/tests/programs.rs) runs each importer where the system kills it if it tries | in place |
 | Secrets in an imported folder (`.env`, keys) become searchable | Files with the usual names, and private keys in PEM form, are skipped with a warning. Passwords and tokens inside other files are not found. Test: `likely_secrets_are_left_out` | in place |
 
 **Prompt injection and misleading results.**
@@ -85,11 +85,11 @@ Each step needs its own decision. Finding something never downloads it, download
 | Threat | Check | State |
 |---|---|---|
 | A failed or interrupted import damages the catalog | A complete new file is built, then renamed over the old one. Tests stop an import with an error and by killing it. Power loss was not tested | in place |
-| DuckDB downloads and loads an extension | Automatic install and load are off on every connection; readers also cannot reach other files or the network. Tests in [`db.rs`](../crates/capdb-store/src/db.rs) | in place |
+| DuckDB downloads and loads an extension | Automatic install and load are off on every connection; readers also cannot reach other files or the network. Tests in [`db.rs`](../crates/nosewise-store/src/db.rs) | in place |
 | A catalog from another schema or embedding space | Another schema is refused. Searching with another model is refused; importing with one embeds everything again | in place |
 | A catalog file changed on disk, or taken from someone else, is opened as it is | None: no hash or signature. Exchange collection files, not catalogs ([ADR 0003](adr/0003-catalog-lifecycle.md)) | not covered |
-| A zero or non-finite vector poisons scores | `normalize` in [`embed.rs`](../crates/capdb-core/src/embed.rs) refuses it; an embedder has to call it | in place |
-| Queries leave the machine | The model runs locally ([ADR 0002](adr/0002-embeddings.md)). `searching_opens_no_connection` in [`programs.rs`](../crates/capdb-jail/tests/programs.rs) runs a server where the system kills it if it makes a socket. CI has no model, so there an embedder for tests takes its place; `searching_with_the_model_opens_no_connection` has to be run by hand | in place |
+| A zero or non-finite vector poisons scores | `normalize` in [`embed.rs`](../crates/nosewise-core/src/embed.rs) refuses it; an embedder has to call it | in place |
+| Queries leave the machine | The model runs locally ([ADR 0002](adr/0002-embeddings.md)). `searching_opens_no_connection` in [`programs.rs`](../crates/nosewise-jail/tests/programs.rs) runs a server where the system kills it if it makes a socket. CI has no model, so there an embedder for tests takes its place; `searching_with_the_model_opens_no_connection` has to be run by hand | in place |
 | Queries kept in logs | The server logs its folder and the code of each error, to stderr, and never a query or a result, and no option changes that. Tests: `raw_protocol_with_a_slow_search`, `errors_are_logged_by_code_only`. The host may keep its own log | in place |
 
 The agent's own provider sees its queries and our answers. A local tool cannot change that.
@@ -98,21 +98,21 @@ The agent's own provider sees its queries and our answers. A local tool cannot c
 
 | Threat | Check | State |
 |---|---|---|
-| A changed or tampered model | [`fetch`](../crates/capdb-embed/src/fetch.rs) pins the revision, checks size and hash, and moves the folder into place whole. `BgeSmall::load` hashes every file again | in place |
+| A changed or tampered model | [`fetch`](../crates/nosewise-embed/src/fetch.rs) pins the revision, checks size and hash, and moves the folder into place whole. `BgeSmall::load` hashes every file again | in place |
 | A download the user did not ask for | Only `fetch` uses the network, and nothing in the library calls it | in place |
 | Redirects to another host, or an endless response | HTTPS only, also after a redirect; at most 5 redirects; reading stops at the pinned size; timeouts are set but not tested | in place |
 | A malicious or replaced collection update | None. An import replaces the collection, whoever made the file | not covered |
 | Rollback to an old collection or index | None. There is no signature, sequence number or publisher identity. A registry can hide its newer releases; a lockfile keeps what was installed | not covered |
 | Credentials sent to a registry or mirror | None are read or sent. `Registry::open` refuses an address with a user, a password or a query, which would end up in the lockfile | in place |
-| A registry reached without encryption, or a redirect to one | [`registry.rs`](../crates/capdb-pkg/src/registry.rs) allows plain HTTP only for this machine, and then follows no redirect. HTTPS follows 5, to HTTPS only | in place |
+| A registry reached without encryption, or a redirect to one | [`registry.rs`](../crates/nosewise-pkg/src/registry.rs) allows plain HTTP only for this machine, and then follows no redirect. HTTPS follows 5, to HTTPS only | in place |
 | Endless or huge answers from a registry | Reading stops at the limit for an index or release, and at the listed size for a file | in place |
-| An index made to keep the resolver busy | Limits on versions looked at, packages and bytes in [`resolve.rs`](../crates/capdb-pkg/src/resolve.rs) and `install.rs`. Each bound holds alone; the time under a hostile registry was not measured | in place |
+| An index made to keep the resolver busy | Limits on versions looked at, packages and bytes in [`resolve.rs`](../crates/nosewise-pkg/src/resolve.rs) and `install.rs`. Each bound holds alone; the time under a hostile registry was not measured | in place |
 
 A signature would prove who published something, not that it is safe.
 
 ## 3. Install
 
-What `capdb-pkg` and `capdb-pkg-pscat` do ([formats](packages.md)). The code is in [`crates/capdb-pkg/src`](../crates/capdb-pkg/src).
+What `nosewise-pkg` and `nosewise-pkg-pscat` do ([formats](packages.md)). The code is in [`crates/nosewise-pkg/src`](../crates/nosewise-pkg/src).
 
 | Threat | Check | State |
 |---|---|---|

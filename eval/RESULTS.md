@@ -115,8 +115,8 @@ PSCat by category, chosen setting:
 - Embedding: 34.8 s and 4.0 s. The catalog is 5.0 MB. Slowest search, including the model: 47 ms.
 
 ```sh
-export CAPDB_MODEL_DIR=<model folder>
-cargo run --release -p capdb-eval -- --catalog <empty folder> \
+export NOSEWISE_MODEL_DIR=<model folder>
+cargo run --release -p nosewise-eval -- --catalog <empty folder> \
   --import pscat.jsonl --import rust-api-guidelines.jsonl \
   --split tune --words 0.25 --words 0.5 --words 1 --words 2 \
   eval/queries/pscat.jsonl eval/queries/rust-api-guidelines.jsonl

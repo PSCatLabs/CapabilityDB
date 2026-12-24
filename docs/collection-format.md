@@ -1,6 +1,6 @@
-# Collection format: `capdb-collection/1`
+# Collection format: `nosewise-collection/1`
 
-A collection is a UTF-8 file with one JSON object per line. The first line is the header; the others can come in any order. The Rust types in [`collection.rs`](../crates/capdb-core/src/collection.rs) are the authority, and reading a file checks every rule below.
+A collection is a UTF-8 file with one JSON object per line. The first line is the header; the others can come in any order. The Rust types in [`collection.rs`](../crates/nosewise-core/src/collection.rs) are the authority, and reading a file checks every rule below.
 
 | `type` | What it is | Required fields |
 |---|---|---|
@@ -11,7 +11,7 @@ A collection is a UTF-8 file with one JSON object per line. The first line is th
 | `edge` | A relation between two resources | `from`, `to`, `relation`, `origin`, `evidence` |
 
 ```json
-{"type":"collection","format":"capdb-collection/1","id":"kitchen","title":"Kitchen notes"}
+{"type":"collection","format":"nosewise-collection/1","id":"kitchen","title":"Kitchen notes"}
 {"type":"resource","id":"bread","kind":"document","title":"Bread","summary":"How to bake a plain loaf."}
 {"type":"record","id":"bread#proving","resource":"bread","role":"section","title":"Proving","text":"Let the dough rise until it doubles.","names":["proving"]}
 ```
@@ -39,9 +39,9 @@ Only records are searched. The title and text are embedded together, and the mod
 An importer writes this file, and nothing else reads its source. Importers never run anything from a source folder.
 
 ```sh
-capdb-import markdown DIR --id ID -o FILE      # a document per Markdown file
-capdb-import skills DIR --id ID -o FILE        # a skill per folder with a SKILL.md
-capdb-import-pscat --source TREE --capabilities JSON --revision COMMIT -o FILE
+nosewise-import markdown DIR --id ID -o FILE      # a document per Markdown file
+nosewise-import skills DIR --id ID -o FILE        # a skill per folder with a SKILL.md
+nosewise-import-pscat --source TREE --capabilities JSON --revision COMMIT -o FILE
 ```
 
 The first two also take `--title`, `--kind`, `--license`, `--source-url`, `--source-path` and `--revision`. State the source: without a URL, binary files are left out, since only their hash and address are stored. Warnings go to stderr and do not stop the import.
@@ -53,7 +53,7 @@ The first two also take `--title`, `--kind`, `--license`, `--source-url`, `--sou
 
 ### PSCat
 
-`capdb-import-pscat` needs the source tree of a release and the output of its `pscat --capabilities`.
+`nosewise-import-pscat` needs the source tree of a release and the output of its `pscat --capabilities`.
 
 | Id | From |
 |---|---|

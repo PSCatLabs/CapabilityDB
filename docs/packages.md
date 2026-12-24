@@ -1,22 +1,22 @@
 # Packages
 
-A package is a folder of plain files with a `package.toml`. This page has the formats and a walkthrough; [ADR 0007](adr/0007-package-format.md) has the reasons. The types and limits in [`model.rs`](../crates/capdb-pkg/src/model.rs) are the authority, and reading a document checks every rule.
+A package is a folder of plain files with a `package.toml`. This page has the formats and a walkthrough; [ADR 0007](adr/0007-package-format.md) has the reasons. The types and limits in [`model.rs`](../crates/nosewise-pkg/src/model.rs) are the authority, and reading a document checks every rule.
 
-`capdb-pkg` is the generic library. `capdb-pkg-pscat` is the command for PSCat libraries.
+`nosewise-pkg` is the generic library. `nosewise-pkg-pscat` is the command for PSCat libraries.
 
 ## Walkthrough
 
 With the two packages in [`examples/packages`](../examples/packages) and pscat 0.8.0 or later on the `PATH`, or named with `--pscat`:
 
 ```sh
-capdb-pkg-pscat pack examples/packages/water            # check, list the files, change nothing
-capdb-pkg-pscat publish examples/packages/water --registry registry
-capdb-pkg-pscat publish examples/packages/lake --registry registry
+nosewise-pkg-pscat pack examples/packages/water            # check, list the files, change nothing
+nosewise-pkg-pscat publish examples/packages/water --registry registry
+nosewise-pkg-pscat publish examples/packages/lake --registry registry
 
-capdb-pkg-pscat install demo/lake@^0.1 --registry registry --env env
-capdb-pkg-pscat verify --env env
-capdb-pkg-pscat list --env env
-capdb-pkg-pscat prelude --env env                       # the lines that load everything
+nosewise-pkg-pscat install demo/lake@^0.1 --registry registry --env env
+nosewise-pkg-pscat verify --env env
+nosewise-pkg-pscat list --env env
+nosewise-pkg-pscat prelude --env env                       # the lines that load everything
 ```
 
 `install` ends with how to run a program and what the program has to load:
@@ -33,8 +33,8 @@ PSCAT_HOME=/path/to/env pscat --read-root /path/to/env program.ps
 To repeat an install, keep its `packages.lock`:
 
 ```sh
-capdb-pkg-pscat install --locked --lock packages.lock --env env2            # same files
-capdb-pkg-pscat install --locked --lock packages.lock --env env2 --offline  # from the cache alone
+nosewise-pkg-pscat install --locked --lock packages.lock --env env2            # same files
+nosewise-pkg-pscat install --locked --lock packages.lock --env env2 --offline  # from the cache alone
 ```
 
 Without `--lock`, the environment's own lockfile is used, which also brings back missing files. `--registry` with `--locked` names another place to get the same files from.
@@ -44,7 +44,7 @@ To serve a registry, put its folder on any static web server.
 ## `package.toml`
 
 ```toml
-format = "capdb-package/1"
+format = "nosewise-package/1"
 name = "demo/lake"
 version = "0.1.0"
 license = "MIT OR Apache-2.0"
@@ -74,8 +74,8 @@ A release is this JSON, which `pack --output` writes to a file. The SHA-256 of i
 
 ```json
 {
-  "format": "capdb-release/1",
-  "package": { "format": "capdb-package/1", "name": "demo/lake", "...": "all of package.toml" },
+  "format": "nosewise-release/1",
+  "package": { "format": "nosewise-package/1", "name": "demo/lake", "...": "all of package.toml" },
   "files": [ { "path": "lake.ps", "size": 16099, "sha256": "..." } ]
 }
 ```
@@ -86,7 +86,7 @@ A release is this JSON, which `pack --output` writes to a file. The SHA-256 of i
 
 | Path | What |
 |---|---|
-| `index/<namespace>/<name>.json` | `{"format":"capdb-index/1","name":"demo/lake","releases":[{"version":"0.1.0","sha256":"..."}]}` |
+| `index/<namespace>/<name>.json` | `{"format":"nosewise-index/1","name":"demo/lake","releases":[{"version":"0.1.0","sha256":"..."}]}` |
 | `blobs/<sha256>` | Release documents and package files |
 
 `publish` writes the index last and never changes a listed release. An address has to be `https`; plain `http` works only for this machine (`localhost`, `127.0.0.1`, `[::1]`). No password or token is ever sent.
@@ -109,7 +109,7 @@ A release is this JSON, which `pack --output` writes to a file. The SHA-256 of i
 
 ```json
 {
-  "format": "capdb-lock/1",
+  "format": "nosewise-lock/1",
   "registry": "https://example.org/registry",
   "runtime": { "name": "pscat", "version": "0.8.0" },
   "requested": { "demo/lake": "^0.1" },
@@ -120,7 +120,7 @@ A release is this JSON, which `pack --output` writes to a file. The SHA-256 of i
 - `packages` is in load order. `registry` is what the user typed: a relative folder is relative to where the command runs.
 - `install` makes the environment hold exactly the named packages and what they need, and prints what it removed.
 - With `--locked`, the requirements are checked again for the present runtime. Its version may differ from the locked one.
-- The new folder is built beside the old one, in `.<name>.capdb-install`, and swapped in with one system call on Linux and macOS. Where the disk or system cannot do that, two renames are used; if the process is killed between them, the next install puts the old folder back.
+- The new folder is built beside the old one, in `.<name>.nosewise-install`, and swapped in with one system call on Linux and macOS. Where the disk or system cannot do that, two renames are used; if the process is killed between them, the next install puts the old folder back.
 - An install refuses a folder with files that it did not put there, or that were edited since. It never deletes them.
 - Files are not flushed to disk one by one. After a power cut, run `verify`.
 

@@ -1,6 +1,6 @@
 # 0004: Three read-only MCP tools
 
-**Decision.** `search`, `describe` and `get_content`, with the types in `capdb-core/src/search.rs`. The CLI has the same three, with the same JSON. Importing, indexing and fetching a model are CLI commands only.
+**Decision.** `search`, `describe` and `get_content`, with the types in `nosewise-core/src/search.rs`. The CLI has the same three, with the same JSON. Importing, indexing and fetching a model are CLI commands only.
 
 **Why.** An agent should see a small, fixed cost before it searches, then pay only for what it opens. Read-only tools can be allowed without a prompt for each call.
 

@@ -1,6 +1,6 @@
 # Working in this repository
 
-A generic, local-first semantic search tool for agents, over MCP. Paintkit skill lookup is its first use. The command and the crates are still called `capdb`; they will get the project's name, Nosewise.
+A generic, local-first semantic search tool for agents, over MCP. Paintkit skill lookup is its first use.
 
 ## Rules
 
@@ -18,18 +18,18 @@ A generic, local-first semantic search tool for agents, over MCP. Paintkit skill
 
 | Path | What |
 |---|---|
-| `crates/capdb-core` | Collection format, embedding contract, ranking, request and response types |
-| `crates/capdb-store` | DuckDB catalog |
-| `crates/capdb-embed` | Local models |
-| `crates/capdb` | CLI and MCP server |
-| `crates/capdb-import` | Importer for Markdown and Agent Skills |
-| `crates/capdb-import-pscat` | Importer for PSCat |
-| `crates/capdb-eval`, `eval/` | Search quality: queries, metrics, results |
-| `crates/capdb-pkg` | Packages: formats, registry, resolver, install |
-| `crates/capdb-pkg-pscat` | Package manager command for PSCat libraries |
-| `crates/capdb-jail` | Tests that the programs open no connection and start no process |
+| `crates/nosewise-core` | Collection format, embedding contract, ranking, request and response types |
+| `crates/nosewise-store` | DuckDB catalog |
+| `crates/nosewise-embed` | Local models |
+| `crates/nosewise` | CLI and MCP server |
+| `crates/nosewise-import` | Importer for Markdown and Agent Skills |
+| `crates/nosewise-import-pscat` | Importer for PSCat |
+| `crates/nosewise-eval`, `eval/` | Search quality: queries, metrics, results |
+| `crates/nosewise-pkg` | Packages: formats, registry, resolver, install |
+| `crates/nosewise-pkg-pscat` | Package manager command for PSCat libraries |
+| `crates/nosewise-jail` | Tests that the programs open no connection and start no process |
 | `docs/adr` | Decisions |
 | `docs/audit` | What was found and measured before design |
 | `site`, `skills` | The website, built by `site/build.py`; a skill for agents that search. Overview: [architecture](docs/architecture.md) |
 
-Local files that are not in git go in `.local/`. `CAPDB_MODEL_DIR` points at the model folder; tests that need a model are `#[ignore]`d and read it.
+Local files that are not in git go in `.local/`. `NOSEWISE_MODEL_DIR` points at the model folder; tests that need a model are `#[ignore]`d and read it.

@@ -1,6 +1,6 @@
 # 0001: The core reads a neutral file and knows nothing about its source
 
-**Decision.** Importers write a `capdb-collection/1` file ([format](../collection-format.md)). The store, ranking, CLI and MCP server read only that. `capdb-core`, `capdb-store`, `capdb-embed` and `capdb` must not depend on an importer or name PSCat, PostScript or Paintkit outside docs and test data.
+**Decision.** Importers write a `nosewise-collection/1` file ([format](../collection-format.md)). The store, ranking, CLI and MCP server read only that. `nosewise-core`, `nosewise-store`, `nosewise-embed` and `nosewise` must not depend on an importer or name PSCat, PostScript or Paintkit outside docs and test data.
 
 **Why.** The product is a generic semantic search tool; Paintkit lookup is its first use. A file boundary makes that testable: index a collection the core has never seen, with no code change.
 

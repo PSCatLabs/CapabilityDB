@@ -22,7 +22,7 @@ OPTIONAL = REQUEST | {"evidence", "excluded", "group"}
 MINIMUM = {"pscat": 50}
 MINIMUM_OTHER = 15
 LATER = re.compile(r"-\d+$")
-MAX_QUERY_CHARS = 1000  # MAX_QUERY_CHARS in capdb-core/src/search.rs
+MAX_QUERY_CHARS = 1000  # MAX_QUERY_CHARS in nosewise-core/src/search.rs
 SEMVER = re.compile(r"\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?")
 
 

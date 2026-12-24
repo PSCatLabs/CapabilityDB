@@ -4,26 +4,26 @@ For agents and developers who are about to change something. How to use the tool
 
 ```
 source ──importer──▶ collection file ──import──▶ catalog ──▶ engine ──▶ CLI
-(never run)          capdb-collection/1          DuckDB        │   └───▶ MCP server (stdio, read-only)
+(never run)          nosewise-collection/1          DuckDB        │   └───▶ MCP server (stdio, read-only)
                                                  model ────────┘
 
 package folder ──publish──▶ registry ──install──▶ environment ──▶ run by the user, not by us
                             static files          files + lockfile
 ```
 
-The two rows share no data, and only the version check and text clean-up of `capdb-core`. Search does not know about packages, and nothing goes from a hit to an install by itself.
+The two rows share no data, and only the version check and text clean-up of `nosewise-core`. Search does not know about packages, and nothing goes from a hit to an install by itself.
 
 | Crate | Job | Uses |
 |---|---|---|
-| `capdb-core` | Types and rules: collection format, `Embedder`, BM25 and rank fusion, requests and answers | none of ours |
-| `capdb-store` | The catalog: import, exact vector scan, filters, evidence | core |
-| `capdb-embed` | bge-small with candle; the only network code of the search half, in `fetch` | core |
-| `capdb` | `Engine`, with the command line and the MCP server on top | core, store, embed |
-| `capdb-import`, `capdb-import-pscat` | Sources to collection files | core; the second also uses the first |
-| `capdb-jail` | Tests that searching opens no connection and importers start no process: the system kills a program that tries | core and store, only in tests |
-| `capdb-eval` | Ranking measured on labelled queries | core, store, embed |
-| `capdb-pkg` | Package formats, registry, resolver, install | a little of core |
-| `capdb-pkg-pscat` | The command for PSCat libraries: runtime version, folder layout | pkg |
+| `nosewise-core` | Types and rules: collection format, `Embedder`, BM25 and rank fusion, requests and answers | none of ours |
+| `nosewise-store` | The catalog: import, exact vector scan, filters, evidence | core |
+| `nosewise-embed` | bge-small with candle; the only network code of the search half, in `fetch` | core |
+| `nosewise` | `Engine`, with the command line and the MCP server on top | core, store, embed |
+| `nosewise-import`, `nosewise-import-pscat` | Sources to collection files | core; the second also uses the first |
+| `nosewise-jail` | Tests that searching opens no connection and importers start no process: the system kills a program that tries | core and store, only in tests |
+| `nosewise-eval` | Ranking measured on labelled queries | core, store, embed |
+| `nosewise-pkg` | Package formats, registry, resolver, install | a little of core |
+| `nosewise-pkg-pscat` | The command for PSCat libraries: runtime version, folder layout | pkg |
 
 ## One search
 
@@ -39,16 +39,16 @@ The two rows share no data, and only the version check and text clean-up of `cap
 - **The file is the boundary.** Importers write collection files; nothing else reads a source. A new kind of source is a new importer and no change elsewhere.
 - **Replace, never edit.** The catalog and an environment are each built whole beside the old one and swapped in. A failure leaves the old one.
 - **Untrusted text stays data.** Every reader has limits. The server returns text and has no tool that writes or runs.
-- **One engine.** CLI `--json` and the MCP tools give the same answers and error codes. Change the types in `capdb-core/src/search.rs`, not one of the two.
+- **One engine.** CLI `--json` and the MCP tools give the same answers and error codes. Change the types in `nosewise-core/src/search.rs`, not one of the two.
 
 ## Where to change what
 
 | To change | Look at | Then |
 |---|---|---|
-| Ranking | `capdb-core/src/rank.rs`, `capdb-store` | Run `capdb-eval` on the tuning queries; see [eval](../eval/README.md) |
+| Ranking | `nosewise-core/src/rank.rs`, `nosewise-store` | Run `nosewise-eval` on the tuning queries; see [eval](../eval/README.md) |
 | What a source gives | its importer | Import again; ids are used by `eval/refs` |
-| A tool's fields | `capdb-core/src/search.rs` | Update the sizes in [usage.md](usage.md) |
-| A package format | `capdb-pkg/src/model.rs` | Update [packages.md](packages.md) |
+| A tool's fields | `nosewise-core/src/search.rs` | Update the sizes in [usage.md](usage.md) |
+| A package format | `nosewise-pkg/src/model.rs` | Update [packages.md](packages.md) |
 | Any check on input | the code | Update its row in the [threat model](threat-model.md) |
 | The website | [`site/`](../site/README.md) | `python3 -I site/build.py --check` |
 
