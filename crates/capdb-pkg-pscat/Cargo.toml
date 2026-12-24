@@ -1,0 +1,21 @@
+[package]
+name = "capdb-pkg-pscat"
+description = "Package manager for PSCat libraries"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+capdb-pkg.workspace = true
+clap.workspace = true
+semver.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

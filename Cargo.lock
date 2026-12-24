@@ -355,6 +355,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "capdb-pkg-pscat"
+version = "0.0.0"
+dependencies = [
+ "anyhow",
+ "capdb-pkg",
+ "clap",
+ "semver",
+ "tempfile",
+]
+
+[[package]]
 name = "capdb-store"
 version = "0.0.0"
 dependencies = [
