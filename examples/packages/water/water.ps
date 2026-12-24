@@ -111,7 +111,7 @@
 % @param: /Levels [count] different wavelet slopes, 1..6; each runs the scene once more (default 5)
 % @param: /Tint [rgb array] the colour of the water itself (default [0.06 0.16 0.22])
 % @param: /Shallow [0..1] strength of the tint at the waterline (default 0.08)
-% @param: /Deep [0..1] strength of the tint nearest the viewer (default 0.45)
+% @param: /Deep [0..1] strength of the tint nearest the viewer; below /Shallow it counts as /Shallow (default 0.45)
 % @param: /Seed [integer] picks the pattern of wavelets (default 1)
 /wtr-mirror {
   << /Ripple 0.5 /Cover 1 /Levels 5 /Tint [0.06 0.16 0.22]
@@ -140,7 +140,7 @@
   Tint aload pop setrgbcolor
   Shallow setalpha x y w h rectfill
   /steps 48 def
-  1 1 Deep sub 1 Shallow sub div 0.001 max 1 steps div exp sub setalpha
+  1 1 Deep sub 1 Shallow sub 0.001 max div 0.001 max 1 min 1 steps div exp sub setalpha
   1 1 steps { /i exch def x y w h 1 i steps div 0.8 exp sub mul rectfill } for
   grestore
   Start srand
@@ -243,7 +243,7 @@
 % @example: 0 0 640 200 420 << /Color [1 0.7 0.35] /Core [1 0.96 0.82] >> wtr-glints
 % @param: /Count [count] flakes of light (default 260)
 % @param: /Spread [fraction of w] half width of the path nearest the viewer; must be > 0 (default 0.13)
-% @param: /Reach [0..1] how far toward the viewer the path runs (default 1)
+% @param: /Reach [0..1] how far toward the viewer the path runs; must be > 0 (default 1)
 % @param: /Color [rgb array] flakes at the sides (default [1 0.78 0.45])
 % @param: /Core [rgb array] flakes along the middle (default [1 0.97 0.86])
 % @param: /Strength [0..1] opacity along the middle (default 0.9)
@@ -252,6 +252,7 @@
 /wtr-glints {
   << /Count 260 /Spread 0.13 /Reach 1 /Color [1 0.78 0.45] /Core [1 0.97 0.86]
      /Strength 0.9 /Size 1 /Seed 1 >> wtr-options
+  Reach 0 le { (wtr-glints: /Reach must be > 0) wtr-fail } if
   /sx exch def
   /h exch def /w exch def /y exch def /x exch def
   /wl y h add def /Start rrand def
