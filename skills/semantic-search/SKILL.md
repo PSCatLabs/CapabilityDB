@@ -21,23 +21,26 @@ description: Find skills, libraries, tool descriptions and documents that are no
 An example, with a collection about painting in PostScript:
 
 ```json
-{"query": "watercolour wash that bleeds at the edges", "collections": ["pscat"], "runtimes": {"pscat": "0.8.0"}}
+{"query": "watercolour wash that bleeds at the edges", "collections": ["pscat"], "runtimes": {"pscat": "0.8.0"},
+ "rephrased": ["wet-in-wet wash with diffusion", "pigment bloom and edge darkening"]}
 {"ref": "pscat:skill/psart", "path": "references/paint.md", "lines": [122, 150]}
 ```
 
 The same from a shell; add `--json` for the full answer:
 
 ```sh
-capdb search "watercolour wash that bleeds at the edges" -c pscat --runtime pscat=0.8.0
+capdb search "watercolour wash that bleeds at the edges" -c pscat --runtime pscat=0.8.0 \
+  -r "wet-in-wet wash with diffusion" -r "pigment bloom and edge darkening"
 capdb get pscat:skill/psart references/paint.md --lines 122-150
 ```
 
 ## Phrasing
 
 - Say what the thing does or looks like, in the words its author would use, not what you want it for. Search is weak at guessing a purpose.
+- When the request is in everyday language, add two entries in `rephrased`: the same request in other words that name the likely technique or thing. This finds much that one wording misses. Leave it out for an exact name.
 - One task for each query. Split a request that has two.
 - For an exact name, send only the name, with nothing around it. It comes first.
-- If the hits do not fit, try two other wordings, then without `kinds` or `tags`. Then stop.
+- If the hits do not fit, try once more with new wordings, without `kinds` or `tags`. Then stop.
 
 ## Judging results
 

@@ -207,7 +207,8 @@ fn tools() -> Vec<Tool> {
             "Find a skill, library, tool, document or example for a task, or find out how to do \
              something. Say what you want to do in plain words, or give an exact name. Returns \
              refs, best first, with the passages that matched. The first is only the nearest: \
-             check that it fits.",
+             check that it fits. For everyday language, `rephrased` with two other wordings \
+             finds much more.",
         )
         .with_meta(MetaObject(always.into_iter().collect())),
         tool::<DescribeRequest, Description>(

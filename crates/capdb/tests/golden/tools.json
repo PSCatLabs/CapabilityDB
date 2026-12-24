@@ -31,6 +31,13 @@
           "description": "What you want to do, in plain words, or an exact name.",
           "type": "string"
         },
+        "rephrased": {
+          "description": "Up to 3 other wordings of the same request. Give two when `query` is\neveryday language: name the technique or thing as an author would.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "runtimes": {
           "additionalProperties": {
             "type": "string"

@@ -9,7 +9,8 @@ use capdb_core::collection::{
 };
 use capdb_core::embed::StubEmbedder;
 use capdb_core::search::{
-    Compatibility, ContentRequest, DescribeRequest, QueryError, SearchRequest, Via, compatibility,
+    Compatibility, ContentRequest, DescribeRequest, Hit, QueryError, SearchRequest, Via,
+    compatibility,
 };
 use capdb_store::{RankOptions, Searcher, catalog_path};
 use common::*;
@@ -581,5 +582,37 @@ fn content_is_paged_and_says_when_it_is_elsewhere() {
     ] {
         let e = get("a.txt", lines, max).unwrap_err();
         assert!(matches!(e, QueryError::InvalidRequest(_)), "{e}");
+    }
+}
+
+#[test]
+fn other_wordings_help_and_are_not_names() {
+    let (_dir, s) = opened(&[documents(
+        "k",
+        &[
+            ("stipple", "shading made of dots"),
+            ("salt", "specks of salt on wet paint"),
+            ("flour", "specks of flour"),
+        ],
+    )]);
+    let ask = |rephrased: &[&str]| SearchRequest {
+        rephrased: rephrased.iter().map(|s| s.to_string()).collect(),
+        ..ask("specks")
+    };
+    assert_ne!(refs(&search(&s, &ask(&[])))[0], "k:stipple");
+    let r = search(&s, &ask(&["dots shading", "shading with dots"]));
+    assert_eq!(refs(&r)[0], "k:stipple");
+    // An exact name counts only in `query`, where nobody guessed it.
+    let r = search(&s, &ask(&["stipple"]));
+    let named = |h: &Hit| h.matches.iter().any(|m| m.via.contains(&Via::Name));
+    assert!(!r.hits.iter().any(named));
+
+    for bad in [
+        &["a", "b", "c", "d"][..],
+        &[" "],
+        &["x".repeat(1_001).as_str()],
+    ] {
+        let e = failure(&s, ask(bad));
+        assert!(matches!(e, QueryError::InvalidRequest(_)), "{bad:?}");
     }
 }
