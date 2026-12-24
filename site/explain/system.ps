@@ -1,0 +1,44 @@
+% The whole system. wide 920 400, narrow 340 850
+Narrow not {
+  % the border of what knows its source
+  gsave { rule } dashed exec 1.4 setlinewidth 438 24 at 438 H 214 sub lineto stroke grestore
+  small soft 20 20 at (knows its source) show  900 20 at (knows nothing about it) dup stringwidth pop neg 0 rmoveto show
+  20 60 170 130 { water } box 34 88 [ (Sources) (skills, documents,) (libraries,) (anything else) ] lines
+  236 60 170 130 { water } box 250 88 [ (Importer) (reads the text,) (never runs it, cuts) (it into passages) ] lines
+  192 125 232 125 { water } to
+  470 60 170 130 { sail } box 470 60 170 130 { sail } band 488 88 [ (Collection file) (one line for each) (thing; you can) (read and check it) ] lines
+  408 125 466 125 { water } to
+  710 60 190 130 { water } drum 728 106 [ (Catalog) (DuckDB: passages,) (words and vectors) ] lines
+  642 125 706 125 { water } to  small soft 674 116 at (import) mid
+  470 262 170 96 { water } drum 488 306 [ (Local model) (text to vector) ] lines
+  710 262 190 96 { water } box 726 292 [ (Engine) (ranks, groups,) (cuts to size) ] lines
+  805 260 805 194 { water } to  small soft 815 232 at (reads) show
+  708 310 644 310 { water } to
+  236 262 170 40 { water } box plain ink 250 287 at (command line) show
+  236 318 170 40 { water } box plain ink 250 343 at (MCP server) show
+  20 318 170 40 { water } box plain ink 34 343 at (your agent) show
+  192 338 232 338 { water } to
+  [ 408 282 424 282 424 380 805 380 805 370 ] { water } way  [ 408 338 424 338 ] { water } way
+  805 376 805 361 { water } to
+} {
+  4 24 332 62 { water } box 18 48 [ (Sources) (skills, documents, libraries) ] lines
+  60 88 60 112 { water } to
+  4 116 332 62 { water } box 18 140 [ (Importer) (reads the text, never runs it) ] lines
+  small soft 336 14 at (knows its source) dup stringwidth pop neg 0 rmoveto show
+  60 180 60 204 { water } to
+  4 208 332 80 { sail } box 4 208 332 80 { sail } band 22 232 [ (Collection file) (one line for each thing;) (you can read and check it) ] lines
+  gsave dashed rule 1.4 setlinewidth 4 306 at 336 H 306 sub lineto stroke grestore
+  small soft 336 324 at (knows nothing about the source) dup stringwidth pop neg 0 rmoveto show
+  60 290 60 336 { water } to small soft 72 324 at (import) show
+  4 340 332 92 { water } drum 22 384 [ (Catalog) (DuckDB: passages, words, vectors) ] lines
+  60 466 60 436 { water } to small soft 72 456 at (reads) show
+  4 470 332 62 { water } box 18 494 [ (Engine) (ranks, groups, cuts to size) ] lines
+  60 534 60 562 { water } to
+  4 566 332 84 { water } drum 22 610 [ (Local model) (text to vector) ] lines
+  [ 336 501 338 501 338 700 ] pop
+  4 690 160 40 { water } box plain ink 18 715 at (command line) show
+  176 690 160 40 { water } box plain ink 190 715 at (MCP server) show
+  small soft 4 678 at (use the engine:) show
+  256 772 256 734 { water } to
+  176 776 160 40 { water } box plain ink 190 801 at (your agent) show
+} ifelse

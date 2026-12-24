@@ -68,3 +68,15 @@ showpage</pre>
 <p>A hash proves that a file is the one the registry listed. It does not prove who made it or that it is safe. There are
 no signatures and no review. PSCat is not a sandbox: run a package as you would run a stranger's script.</p>
 </section>
+
+<section>
+<h2 id="jobs">Where packages fit</h2>
+<aside class="note"><p>Sources: {{src|docs/threat-model.md}}, {{src|docs/adr/0006-package-layer.md|decision 0006}} and
+{{src|docs/adr/0007-package-format.md|decision 0007}}.</p></aside>
+<p>Finding something never installs it, and installing never runs it. Search does not need the other two jobs: a catalog of
+company documents has no packages at all.</p>
+{{diagram|jobs}}
+<p>From search to run, the two rows are not connected by code. The example packages are not in a catalog either: you would
+have to import them as a collection first.</p>
+{{diagram|life}}
+</section>

@@ -1,0 +1,28 @@
+% How an import replaces the catalog. wide 920 342, narrow 340 560
+Narrow not {
+  /col { 230 mul 20 add } def
+  0 1 3 { /i exch def /x i col def
+    title ink x 26 at [ (1. In use) (2. Built beside it) (3. Swapped) (Or: it fails) ] i get show } for
+  /agentline { /x exch def x 270 190 40 { water } box plain ink x 14 add 295 at (searches) show } def
+  0 1 3 { col agentline } for
+  0 col 110 100 90 { water } drum title ink 0 col 50 add 166 at (old) mid
+  1 col 110 90 90 { water } drum title ink 1 col 45 add 166 at (old) mid
+  1 col 100 add 60 90 140 { sail } drum 
+  title ink 1 col 145 add 138 at (new) mid small soft 1 col 145 add 156 at (unfinished) mid
+  2 col 60 90 140 { water } drum title ink 2 col 45 add 138 at (new) mid
+  3 col 110 90 90 { water } drum title ink 3 col 45 add 166 at (old) mid
+  gsave dashed 3 col 100 add 60 90 140 { rule } drum grestore unbroken
+  small soft 3 col 145 add 138 at (thrown) mid 3 col 145 add 156 at (away) mid
+  [ 50 45 45 45 ] 0 1 3 { /i exch def dup i get i col add dup 268 exch 204 { water } to } for pop
+  small soft 20 332 at (The new file is complete and closed before the swap. The swap is one rename.) show
+} {
+  /step { 136 mul 10 add } def
+  0 1 3 { /i exch def /y i step def
+    title ink 4 y 14 add at [ (1. In use) (2. Built beside it) (3. Swapped) (Or: it fails) ] i get show
+    4 y 44 add 96 40 { water } box plain ink 18 y 69 add at (searches) show
+    102 y 64 add 134 y 64 add { water } to
+    138 y 26 add 88 78 { water } drum title ink 182 y 74 add at i 2 eq { (new) } { (old) } ifelse mid
+    i 1 eq { 246 y 26 add 88 78 { sail } drum title ink 290 y 74 add at (new) mid small soft 290 y 90 add at (unfinished) mid } if
+    i 3 eq { gsave dashed 246 y 26 add 88 78 { rule } drum grestore small soft 290 y 70 add at (thrown) mid 290 y 86 add at (away) mid } if
+  } for
+} ifelse

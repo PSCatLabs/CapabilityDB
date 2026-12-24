@@ -1,0 +1,65 @@
+% The look the films share: colours of site/style.css, places and furniture.
+% A film runs this after its `animation` line.
+
+/pkdiagram use /pkcode use /pktype use
+
+<< /bg      [0.929 0.949 0.949]
+   /surface [0.984 0.992 0.988]
+   /line    [0.60 0.70 0.72]
+   /fg      [0.071 0.157 0.184]
+   /muted   [0.278 0.373 0.400]
+   /accent  [0.059 0.361 0.471]
+   /accent2 [0.698 0.216 0.122]
+   /accent3 [0.776 0.510 0.098]
+   /good    [0.180 0.450 0.330]
+   /title /Palatino-Bold /display /Palatino-Bold
+   /body /Helvetica /mono /Courier-Bold
+>> usetheme
+
+/page     [ 70 46 1140 628 ] def
+/headbox  [ 70 610 1140 64 ] def
+/stagebox [ 70 130 1140 460 ] def
+/capbox   [ 70 40 1140 70 ] def
+
+% (title) head: the heading of a beat, for as long as the beat lasts
+/head {
+  3 dict begin /h-t exch def
+  /title 44 face /fg ink headbox /w boxpoint 14 sub moveto
+  0.1 { h-t /words 0.05 /rise kinetic } after
+  end
+} def
+
+% [ [t0 t1 (text)] ... ] say: the narration line
+/say { capbox << /Size 31 /Plate false >> captions } def
+
+% The motif: a scent trail of footfalls along the current path.
+% u trail: the first part u of it, as dots that fade towards the start
+/trail {
+  3 dict begin /tr-u exch def
+  /accent2 ink 5 setlinewidth 1 setlinecap [0 17] 0 setdash
+  0 tr-u trimpath stroke [] 0 setdash
+  end
+} def
+
+% the film's progress, along the bottom edge
+/progress-bar { /accent2 ink 0 0 width progress mul 5 rectfill } def
+
+% (text) box role chip: a pill of text
+/chip {
+  4 dict begin /c-r exch def /c-b exch def /c-s exch def
+  /surface ink c-b dup 3 get 2 div roundpath fill
+  c-r ink 2.5 setlinewidth c-b dup 3 get 2 div roundpath stroke
+  /body 27 face /fg ink c-s c-b /c showin
+  end
+} def
+
+% (title) (kind) box role card: one search result
+/card {
+  5 dict begin /d-r exch def /d-b exch def /d-k exch def /d-t exch def
+  /surface ink d-b 7 roundpath fill
+  /line ink 1.5 setlinewidth d-b 7 roundpath stroke
+  d-r ink [ d-b 0 get d-b 1 get 8 d-b 3 get ] boxpath fill
+  /body 25 face /fg ink d-b 0 get 24 add d-b 1 get d-b 3 get 2 div add 8 sub moveto d-t show
+  /body 19 face /muted ink d-b 0 get d-b 2 get add 16 sub d-b 1 get d-b 3 get 2 div add 6 sub moveto d-k showright
+  end
+} def

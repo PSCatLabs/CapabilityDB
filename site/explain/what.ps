@@ -1,0 +1,152 @@
+%!PS
+% What Nosewise is for. A film for the website: psanim render what.ps -o what.mp4
+
+[ /title 5  [0.5 /dissolve]  /problem 11  [0.5 /dissolve]  /ask 15  [0.5 /dissolve]
+  /tools 13  [0.5 /dissolve]  /local 13  [0.5 /dissolve]  /end 6 ] storyboard
+<< /Size [1280 720] /Duration storylength /FPS 30 /Title (What Nosewise is for)
+   /Description (Why an agent needs search, what the three tools do, and what stays on your computer.) >> animation
+(look.ps) run
+
+/beat-title {
+  ground
+  gsave 90 150 moveto 300 60 430 300 640 250 curveto 850 200 930 90 1130 190 curveto
+    0.4 3.4 /cubic-inout tween trail grestore
+  3.1 /pop { /accent ink 1150 200 17 disc } enters
+  /title 104 face /fg ink 90 430 moveto
+  0.2 { (Nosewise) /glyphs 0.05 /mask-up kinetic } after
+  1.3 /fade { /body 34 face /muted ink 96 366 moveto (Search for AI agents, on your own computer) show } enters
+} def
+
+% a sheet of paper with a few lines on it, in a box
+/sheet {
+  4 dict begin /r exch def /b exch def
+  /surface ink b 4 roundpath fill /line ink 1.5 setlinewidth b 4 roundpath stroke
+  r ink b 0 get 10 add b 1 get b 3 get add 18 sub b 2 get 0.55 mul 6 rectfill
+  /line ink 0 1 3 { /l exch def b 0 get 10 add b 1 get b 3 get add 32 sub l 12 mul sub
+    b 2 get 20 sub l 3 eq { 0.6 mul } if 4 rectfill } for
+  end
+} def
+/roles [ /accent /accent2 /accent3 /good ] def
+
+% the agent's context: a tall box that fills
+/ctx [ 850 150 300 400 ] def
+/context {  % u role context
+  3 dict begin /r exch def /u exch def
+  /surface ink ctx 10 roundpath fill
+  gsave ctx 10 roundpath clip r ink ctx 0 get ctx 1 get ctx 2 get ctx 3 get u mul rectfill grestore
+  /fg ink 2.5 setlinewidth ctx 10 roundpath stroke
+  /body 25 face /fg ink ctx /n boxpoint 16 add moveto (the agent\'s context) showcenter
+  end
+} def
+
+/clampramp { 2 dict begin /q1 exch def /q0 exch def q0 sub q1 q0 sub div 0 1 clamp end } def
+/pilebox { % i pilebox box : where sheet i rests on the left
+  4 dict begin /k exch def [ 100 k 6 mod 104 mul add  430 k 6 idiv 128 mul sub  84 104 ] end } def
+/beat-problem {
+  ground (An agent cannot carry everything) head
+  /u [ 0 0  4.0 0  8.2 0.96 /quad-inout ] keyframes def
+  u /accent /accent2 u 0.45 0.85 clampramp mixink context
+  0 1 17 { /i exch def
+    /rest i pilebox def
+    /go 4.0 i 0.2 mul add def
+    now go 0.8 add lt {
+      /w go go 0.8 add /cubic-in tween def
+      0.3 i 0.05 mul add /pop {
+        gsave w rest [ 958 300 84 104 ] between roles i 4 mod get sheet grestore } enters
+    } if
+  } for
+  1.4 /fade { now 5 lt { /body 25 face /muted ink 100 566 moveto (skills, documents, code libraries) show } if } enters
+  [ [0.5 3.7 (There are more skills and libraries than anyone can read.)]
+    [4.0 7.4 (Load them all, and the context fills up.)]
+    [7.7 10.8 (Little room is left for the task itself.)] ] say
+} def
+
+/cat [ 480 250 230 210 ] def
+/beat-ask {
+  ground (So they stay in a catalog) head
+  /u [ 0 0.10  9.9 0.10  10.7 0.19 /quad-out ] keyframes def
+  u /accent context
+  0 1 17 { /i exch def
+    /rest i pilebox def
+    /go 0.7 i 0.09 mul add def
+    now go 0.7 add lt { gsave
+      go go 0.7 add /cubic-in tween rest [ 553 300 84 104 ] between roles i 4 mod get sheet grestore } if
+  } for
+  () cat << /Shape /cylinder /Fill /surface /Stroke /accent >> node
+  /title 32 face /fg ink cat /c boxpoint 14 sub moveto (catalog) showcenter
+  4.0 /fade { /body 27 face /accent2 ink 780 410 moveto (1. asks) showcenter } enters
+  4.0 { [ 850 380 0 10 ] [ 710 380 0 10 ]
+        << /Route /straight /Draw 0 0.6 /cubic-inout tween /Role /accent2 /Width 3 >> edge } after
+  6.4 { [ 710 330 0 10 ] [ 850 330 0 10 ]
+        << /Route /straight /Draw 0 0.6 /cubic-inout tween /Role /accent /Width 3 >> edge } after
+  6.4 /fade { /body 27 face /accent ink 780 294 moveto (2. where) showcenter } enters
+  9.6 { /w 0 0.9 /cubic-inout tween def /s w 0 1 between def
+        w 0 gt w 1 lt and { gsave w 8 mul 1 min setalpha w [ 660 250 60 34 ] [ 965 205 60 34 ] between /accent sheetlet grestore } if } after
+  9.4 /fade { /body 27 face /fg ink 780 178 moveto (3. reads) showcenter } enters
+  4.0 /rise { /mono 23 face /accent2 ink 100 560 moveto (search "paint calm water with reflections") show } enters
+  0 1 2 { /i exch def
+    6.8 i 0.25 mul add /slide-left {
+      [ [(Alpine Lake) (lines 36-52)] [(psart) (paint.md)] [(Evening Stream) (lines 16-43)] ] i get aload pop
+      [ 100 456 i 84 mul sub 345 66 ] i 0 eq { /accent2 } { /accent } ifelse card } enters
+  } for
+  [ [0.5 3.7 (With Nosewise they stay on your disk, in a catalog.)]
+    [4.0 6.2 (The agent asks in plain words,)]
+    [6.4 9.2 (sees which sources fit, and where in them,)]
+    [9.5 14.7 (and reads only the lines it needs.)] ] say
+} def
+/sheetlet { % box role sheetlet : a strip of lines
+  2 dict begin /r exch def /b exch def
+  r ink 0 1 2 { /l exch def b 0 get b 1 get l 12 mul add b 2 get 5 rectfill } for end } def
+
+/steps [ [ 110 440 1060 96 ] [ 110 320 1060 96 ] [ 110 200 1060 96 ] ] def
+/names [ (search) (describe) (get_content) ] def
+/quest [ (What is there for this task?) (What is in it, and what does it need?) (Show me these lines.) ] def
+/beat-tools {
+  ground (Three tools, and all of them only read) head
+  0 1 2 { /i exch def /b steps i get def
+    0.6 i 2.6 mul add /slide-right {
+      /surface ink b 8 roundpath fill /line ink 1.5 setlinewidth b 8 roundpath stroke
+      roles i get ink [ b 0 get b 1 get 10 96 ] boxpath fill
+      /mono 33 face roles i get ink b 0 get 44 add b 1 get 37 add moveto names i get show
+      /serif 33 face /fg ink b 0 get 380 add b 1 get 37 add moveto quest i get show
+    } enters
+  } for
+  [ [0.6 8.6 (Each step returns a little more, about fewer things.)]
+    [8.9 12.8 (Nothing is installed or run. That takes a decision of its own.)] ] say
+} def
+
+/house [ 100 160 700 400 ] def
+/ag [ 140 400 180 90 ] def /srv [ 440 400 310 90 ] def /mdl [ 440 220 140 110 ] def /ctg [ 610 220 140 110 ] def
+/web [ 960 290 220 120 ] def
+/beat-local {
+  ground (It works on your computer) head
+  0.4 /fade { (your computer) house << /Size 26 >> group } enters
+  1.0 /pop { (agent) ag /surface node } enters
+  1.4 /pop { (Nosewise) srv << /Fill /accent /Ink /bg >> node } enters
+  1.9 /pop { (model) mdl << /Shape /cylinder /Fill /surface /Size 25 >> node } enters
+  2.2 /pop { (catalog) ctg << /Shape /cylinder /Fill /surface /Size 25 >> node } enters
+  2.4 { ag srv << /Draw 0 0.5 ramp /Label (MCP) /LabelSize 22 /Width 2.5 >> edge
+        [ 440 400 140 90 ] mdl << /Draw 0 0.5 ramp /Width 2.5 >> edge
+        [ 610 400 140 90 ] ctg << /Draw 0 0.5 ramp /Width 2.5 >> edge } after
+  5.0 /fade { (network) web << /Shape /pill /Fill /bg /Stroke /line /Ink /muted /Size 28 >> node } enters
+  5.4 { [ 750 440 0 10 ] [ 960 350 0 10 ] << /Route /straight /Draw 0 0.5 ramp /Dash true /Head false /Width 2.5 >> edge } after
+  6.0 /pop { /accent2 ink 6 setlinewidth 1 setlinecap 863 390 moveto 891 418 lineto 863 418 moveto 891 390 lineto stroke } enters
+  [ [0.5 4.7 (The model and the catalog are files on your disk.)]
+    [5.0 8.4 (Searching opens no connection.)]
+    [8.7 12.7 (Your agent\'s own provider still sees its requests and the answers.)] ] say
+} def
+
+/beat-end {
+  ground
+  /title 62 face /fg ink 90 440 moveto
+  0.1 { (One search, any collection) /words 0.1 /mask-up kinetic } after
+  1.0 /fade { /body 34 face /muted ink 94 372 moveto (skills, documents, libraries, or a source of your own) show } enters
+  2.0 /fade { /mono 27 face /accent ink 94 290 moveto (pscatlabs.github.io/nosewise) show } enters
+  gsave 90 150 moveto 420 260 800 40 1130 190 curveto 1.0 3.6 /cubic-inout tween trail grestore
+} def
+
+/scene {
+  /title { beat-title } inbeat  /problem { beat-problem } inbeat  /ask { beat-ask } inbeat
+  /tools { beat-tools } inbeat  /local { beat-local } inbeat  /end { beat-end } inbeat
+  progress-bar
+} def

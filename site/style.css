@@ -135,7 +135,7 @@ tbody th { font-weight: 500; }
 
 /* --- Drawings --- */
 .drawing { margin: 1.6rem 0 2rem; }
-.drawing svg { display: block; width: 100%; height: auto; }
+.drawing svg, .drawing img { display: block; width: 100%; height: auto; }
 .drawing text { fill: var(--ink); font: 14.5px var(--plain); }
 .drawing text.t { font-weight: 700; }
 .drawing text.small { font-size: 13.5px; fill: var(--soft); }
@@ -148,6 +148,11 @@ tbody th { font-weight: 500; }
 .head.planned { fill: var(--sail); }
 .line.hand { stroke: var(--ink); stroke-dasharray: 1.75 4; }
 .head.hand { fill: var(--ink); }
+.film { margin: 1.6rem 0 2rem; }
+.film video { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.film details { font: 0.88rem/1.5 var(--plain); margin-top: 0.5rem; }
+.film summary { cursor: pointer; color: var(--water); padding: 0.3rem 0; }
+.film dl { margin: 0.6rem 0 0; }
 figcaption { font: 0.84rem/1.5 var(--plain); color: var(--soft); margin-top: 0.7rem; }
 .key { display: block; margin-top: 0.3rem; }
 .key i { display: inline-block; width: 1.8rem; border-top: 2px solid var(--water); margin: 0 0.4rem 0.25rem 0; }
@@ -203,6 +208,7 @@ figcaption { font: 0.84rem/1.5 var(--plain); color: var(--soft); margin-top: 0.7
   .pics { display: block; }
   h2 { margin-top: 2.6rem; }
   h2 .tag { margin-left: 0; margin-top: 0.4rem; }
+  .drawing picture { display: block; max-width: 26rem; }
   .facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .facts dd { margin-bottom: 0.8rem; }
   .band img { aspect-ratio: 16 / 9; }

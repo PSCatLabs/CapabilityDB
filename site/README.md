@@ -11,7 +11,8 @@ It needs Python 3 and nothing else. The product's name is in two variables at th
 | Path | What |
 |---|---|
 | `pages/` | The text, as HTML with `{{macros}}` from `build.py` |
-| `diagrams.py` | The drawings |
+| `diagrams.py` | Three drawings as inline SVG |
+| `explain/` | Drawings by PSCat and films by psanim: the programs, and what they drew in `out/` |
 | `data/` | Captured output, see below |
 | `img/` | Six pictures. The two of the example packages are copied from `examples/packages` |
 | `check.py` | The tests |
@@ -41,6 +42,20 @@ python3 site/capture.py --bin target/release --catalog CATALOG --model MODEL --p
 - `walkthrough.json`: the output of the package steps. Folder names of the machine became `/path/to`, and the options `--pscat` and `--cache` are left out.
 
 The text in these files comes from the sources. It is data: `build.py` escapes all of it.
+
+## How `explain/out/` was made
+
+```sh
+python3 -I site/explain/draw.py --pscat PSCAT --psanim PSANIM [NAME ...]
+```
+
+It needs the released pscat 0.8.0 and psanim 0.3.0, and `ffmpeg` for the films. CI does not run it, so draw again after changing a program. The drawings here are from macOS, the films from Ubuntu on GitHub.
+
+- `kit.ps` holds the words of the drawings, `look.ps` the look of the films.
+- Every drawing has four files: wide and narrow, light and dark.
+- The text below a film is read from the captions in its program, so the two cannot differ.
+- Before drawing, `psanim check NAME.ps --all` looks at every frame. Then look at `psanim sheet NAME.ps`.
+- No measured numbers in a picture: the build cannot check them. The rarity of four words in `search.ps` is the exception, from PSCat 0.8.0.
 
 ## How `img/` was made
 

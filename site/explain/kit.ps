@@ -1,0 +1,54 @@
+% Words for the still drawings, in plain PostScript for pscat. draw.py puts
+% this in front of a drawing, with /Dark and /Narrow already defined.
+% Coordinates run from the top left, y down, as in a browser.
+
+/colour { Dark { exch } if pop aload pop setrgbcolor } def   % light dark colour
+/ink    { [0.071 0.157 0.184] [0.875 0.918 0.918] colour } def
+/soft   { [0.278 0.373 0.400] [0.624 0.714 0.733] colour } def
+/sheet  { [0.984 0.992 0.988] [0.078 0.157 0.188] colour } def
+/rule   { [0.60 0.70 0.72]    [0.30 0.44 0.49]    colour } def
+/water  { [0.059 0.361 0.471] [0.525 0.796 0.886] colour } def
+/sail   { [0.698 0.216 0.122] [0.957 0.584 0.486] colour } def
+/amber  { [0.60 0.38 0.05]    [0.90 0.70 0.36]    colour } def
+/ground { [0.929 0.949 0.949] [0.051 0.110 0.133] colour } def
+
+/H currentpagedevice /PageSize get 1 get def
+/at { H exch sub moveto } def                                 % x y at
+/title { /Palatino-Bold findfont 17 scalefont setfont } def
+/plain { /Helvetica findfont 14 scalefont setfont } def
+/small { /Helvetica findfont 13 scalefont setfont } def
+/code  { /Courier-Bold findfont 14 scalefont setfont } def
+/mid   { dup stringwidth pop -2 div 0 rmoveto show } def      % centred on the point
+
+/rr {  % x y w h r rr : a rounded box as the path, y down
+  5 dict begin /r exch def /h exch def /w exch def /y exch H exch sub h sub def /x exch def
+  newpath x r add y moveto x w add y x w add y h add r arct x w add y h add x y h add r arct
+  x y h add x y r arct x y x w add y r arct closepath end } def
+/box {  % x y w h {role} box
+  5 dict begin /c exch def /h exch def /w exch def /y exch def /x exch def
+  x y w h 5 rr gsave sheet fill grestore c 1.6 setlinewidth stroke end } def
+/band { 5 dict begin /c exch def /h exch def /w exch def /y exch def /x exch def
+  gsave x y w h 5 rr clip c x H y sub h sub 6 h rectfill grestore end } def
+/oval { % x y rx ry from to oval : adds an arc of an ellipse, y up
+  matrix currentmatrix 7 1 roll 6 2 roll 4 2 roll translate scale 0 0 1 5 -2 roll arc setmatrix } def
+/drum {  % x y w h {role} drum : a cylinder
+  8 dict begin /c exch def /h exch def /w exch def /y exch H exch sub def /x exch def
+  /e 9 def /r w 2 div def /cx x r add def /top y e sub def /low y h sub e add def
+  newpath x top moveto x low lineto cx low r e 180 360 oval x w add top lineto cx top r e 0 180 oval closepath
+  gsave sheet fill grestore c 1.6 setlinewidth stroke
+  newpath cx top r e 180 360 oval stroke end } def
+/lines {  % x y [ (line) ... ] lines : a title and plain lines below it
+  5 dict begin /l exch def /y exch def /x exch def
+  title ink x y at l 0 get show plain soft
+  1 1 l length 1 sub { /i exch def x y i 18 mul add at l i get show } for end } def
+/to {  % x0 y0 x1 y1 {role} to : an arrow
+  8 dict begin /c exch def H exch sub /y1 exch def /x1 exch def H exch sub /y0 exch def /x0 exch def
+  c 1.8 setlinewidth newpath x0 y0 moveto x1 y1 lineto stroke
+  /a y1 y0 sub x1 x0 sub atan def
+  gsave x1 y1 translate a rotate newpath 1 0 moveto -9 4.5 lineto -9 -4.5 lineto closepath fill grestore end } def
+/way { % [x y x y ...] {role} way : a bent line without a head
+  4 dict begin /c exch def /p exch def c 1.8 setlinewidth newpath p 0 get p 1 get at
+  2 2 p length 2 sub { /i exch def p i get H p i 1 add get sub lineto } for stroke end } def
+/dotted { [1.5 4] 0 setdash 1 setlinecap } def
+/dashed { [6 4] 0 setdash } def
+/unbroken { [] 0 setdash 0 setlinecap } def

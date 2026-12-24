@@ -8,6 +8,7 @@ VOID = {"area", "base", "br", "col", "hr", "img", "input", "link", "meta", "sour
 LOADS = {"src", "srcset", "poster", "data", "background", "action", "formaction", "ping"}
 MAX_IMAGE = 300_000
 MAX_IMAGES = 8
+MAX_FILM = 3_000_000
 
 PRIVATE = {
     "a local path": r"/Volumes/|/Users/|/home/\w|/private/|/tmp/|/var/folders|[A-Z]:\\\\?Users|scratchpad",
@@ -103,6 +104,13 @@ def site(out):
     if len(images) > MAX_IMAGES:
         problems.append(f"{len(images)} images; the limit is {MAX_IMAGES}")
     problems += [f"{p.name} is over {MAX_IMAGE} bytes" for p in images if p.stat().st_size > MAX_IMAGE]
+
+    for path in sorted((out / "explain").iterdir()):
+        limit = MAX_FILM if path.suffix == ".mp4" else MAX_IMAGE
+        if path.stat().st_size > limit:
+            problems.append(f"{path.name} is over {limit} bytes")
+        if path.suffix != ".svg":  # the drawings are read below, as text
+            problems += private(path.name, path.read_bytes().decode("latin-1"))
 
     for path in sorted(p for p in out.rglob("*") if p.suffix in (".html", ".css", ".js", ".svg")):
         text = path.read_text(encoding="utf8")

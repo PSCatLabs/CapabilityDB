@@ -1,0 +1,41 @@
+% How the lists of one request are combined. wide 920 390, narrow 340 690
+/bar { 5 dict begin /c exch def /w exch def /y exch def /x exch def c x H y sub 12 sub w 12 rectfill end } def
+/rowof { % x y (text) weight-of-meaning weight-of-words scale
+  8 dict begin /s exch def /ww exch def /wm exch def /t exch def /y exch def /x exch def
+  plain ink x y at t show
+  x y 12 add wm s mul { water } bar  x y 30 add ww s mul { amber } bar
+  small soft x wm s mul add 8 add y 23 add at (meaning) show
+  x ww s mul add 8 add y 41 add at (words) show end } def
+Narrow not {
+  title ink 20 24 at (Six ranked lists) show
+  20 60 (the request) 1 0.5 170 rowof
+  20 164 (another wording) 0.5 0.25 170 rowof
+  20 268 (a third wording) 0.5 0.25 170 rowof
+  small soft 20 350 at (length: how much a place in the list counts) show
+  [ 290 90 330 90 330 194 ] { water } way [ 290 298 330 298 330 194 ] { water } way
+  290 194 366 194 { water } to
+  370 130 150 128 { water } box 384 158 [ (Places added) (not scores: those) (of two methods) (do not compare) ] lines
+  522 194 556 194 { water } to
+  560 130 150 128 { water } box 574 158 [ (One per source) (a big library) (cannot fill) (the answer) ] lines
+  712 194 746 194 { water } to
+  750 130 150 128 { sail } box 750 130 150 128 { sail } band 768 158 [ (Answer) (sources, each) (with up to three) (passages) ] lines
+  [ 445 60 825 60 ] { sail } way 825 60 825 126 { sail } to
+  gsave sail newpath 445 H 60 sub 4 0 360 arc fill grestore
+  small soft 445 44 at (an exact name goes straight to the top) show
+  small soft 560 296 at (left out and counted: what is known not to) show
+  560 313 at (fit the version you named) show
+} {
+  title ink 4 20 at (Six ranked lists) show
+  4 50 (the request) 1 0.5 170 rowof
+  4 130 (another wording) 0.5 0.25 170 rowof
+  4 210 (a third wording) 0.5 0.25 170 rowof
+  small soft 4 284 at (length: how much a place in the list counts) show
+  60 296 60 326 { water } to
+  4 330 332 80 { water } box 18 354 [ (Places added) (not scores: those of two methods) (do not compare) ] lines
+  60 412 60 438 { water } to
+  4 442 332 80 { water } box 18 466 [ (One per source) (a big library cannot fill) (the answer) ] lines
+  60 524 60 550 { water } to
+  4 554 332 80 { sail } box 4 554 332 80 { sail } band 22 578 [ (Answer) (sources, each with up to three) (passages) ] lines
+  small soft 4 658 at (An exact name goes straight to the top.) show
+  4 676 at (What does not fit your version is left out.) show
+} ifelse

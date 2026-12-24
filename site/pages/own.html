@@ -1,0 +1,95 @@
+title: Index your own
+description: How to make your own skills, documents, fonts or anything else searchable, with commands that were run.
+---
+<h1>Index your own skills, documents or anything else</h1>
+<p class="lede">Turn a source into a collection file, look at it, import it. What you import is read as text and never
+run.</p>
+{{film|index}}
+
+<section>
+<h2 id="skills">Agent Skills</h2>
+<aside class="note"><p>The output is from a run on macOS on 2026-12-23, shortened, with the skill of
+<a href="https://github.com/PSCatLabs/psanim">psanim 0.3.0</a>, a tool that makes films from PostScript.</p></aside>
+<p>Every folder below <code>skills/</code> that has a <code>SKILL.md</code> becomes one skill, with all its files.</p>
+<pre class="term" tabindex="0"><span class="cmd">{{cmd}}-import skills psanim/skills --id psanim --title "psanim 0.3.0" \
+  --source-url https://github.com/PSCatLabs/psanim --source-path skills \
+  --revision ec90bdd077dbf03ae064bdacedf630d2e4d1b10d \
+  --license "MIT OR Apache-2.0" -o psanim.jsonl</span>
+records: 672 (section 671, summary 1); words: median 115, most 324
+files: 32 (512210 bytes)
+<span class="cmd">{{cmd}} import psanim.jsonl</span>
+imported psanim: 1 resources, 672 records (672 embedded, 0 unchanged), 0 removed
+<span class="cmd">{{cmd}} search "animate boxes and arrows for an explainer film"  \
+  -r "progressive disclosure diagram video" -r "caption on screen while things appear"</span>
+1. psanim:skill/psanim  (skill)  psanim
+   references/explain.md lines 391-420  <span class="rem">... &gt; Putting them in a film</span></pre>
+<p>Before this import, the same catalog could only offer PSCat’s own guides, which hardly mention animation. The films on
+this site follow that guide.</p>
+<p>The source, revision and licence are shown with every result, so state them. Without a source address, pictures and other
+binary files are left out.</p>
+</section>
+
+<section>
+<h2 id="documents">Documents</h2>
+<p>For a folder of Markdown files, each file becomes a document that is searched by section:</p>
+<pre class="term" tabindex="0"><span class="cmd">{{cmd}}-import markdown handbook/ --id handbook --title "Team handbook" -o handbook.jsonl</span>
+<span class="cmd">{{cmd}} import handbook.jsonl</span></pre>
+<p>Hidden files, links and files that look like secrets are skipped. PDF and Word files are not read: convert them to
+Markdown first.</p>
+</section>
+
+<section>
+<h2 id="else">Anything else, for example fonts</h2>
+<aside class="note"><p>All fields and limits: {{src|docs/collection-format.md|collection format}}. The whole example:
+{{src|examples/collections/fonts.jsonl}}.</p></aside>
+<p>Any program, or your agent, can write a collection file. You need three kinds of line: the collection, a
+<em>resource</em> for each thing to find, and at least one <em>record</em>, the text that a request is compared with.</p>
+<pre class="term" tabindex="0">{"type": "collection", "format": "{{cmd}}-collection/1", "id": "fonts", "title": "PostScript fonts, described by look and use"}
+{"type": "resource", "id": "font/Courier", "kind": "font", "title": "Courier", "summary": "...",
+ "usage": ["/Courier findfont 24 scalefont setfont"]}
+{"type": "record", "id": "font/Courier#look", "resource": "font/Courier", "role": "section",
+ "title": "Courier: look and use", "names": ["Courier"],
+ "text": "Monospaced slab serif drawn like typewriter output. ... Suits source code, tables, screenplays, ..."}</pre>
+<p>With nine fonts described like this, one wording was enough for three of four requests:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Four requests to the fonts example"><table>
+<thead><tr><th scope="col">Request</th><th scope="col">First result</th></tr></thead><tbody>
+<tr><th scope="row">wedding invitation lettering</th><td>Zapf Chancery</td></tr>
+<tr><th scope="row">make it look typed on an old machine</th><td>Courier</td></tr>
+<tr><th scope="row">squeeze long labels into a narrow table</th><td>Helvetica Narrow</td></tr>
+<tr><th scope="row">an inscription for a headstone</th><td>AvantGarde. Palatino, described as fit for memorials, was missed, also with two
+other wordings</td></tr>
+</tbody></table></div>
+<p><strong>The description decides.</strong> The PSCat collection lists the same fonts by name only, so nothing in it can match
+“wedding invitation”. Functions that change a font can be described in the same way: say what the result looks like, what it
+is for, and which settings it takes. PSCat 0.8.0 has none yet; they come with a later release ({{issue|46}}).</p>
+</section>
+
+<section>
+<h2 id="pscat">A PSCat release</h2>
+<p>PSCat has an importer of its own. It reads the libraries procedure by procedure, the skills, the examples and the
+licences. See {{src|docs/collection-format.md#pscat|the format document}}. PostScript libraries in other projects cannot be
+read this way yet ({{issue|45}}).</p>
+</section>
+
+<section>
+<h2 id="good">What makes a good collection</h2>
+<ul>
+<li><strong>One source, one collection.</strong> Then you can update or remove it alone, and search only in it.</li>
+<li><strong>Leave copies out.</strong> Projects often carry copies of other projects’ skills. Old copies compete with the
+original. The importer takes every skill below a folder, so point it at a folder without them.</li>
+<li><strong>Leave out what only helps to develop the project itself,</strong> unless that is what you search for.</li>
+<li><strong>Say what a thing is for,</strong> in words that somebody would use who does not know its name.</li>
+<li><strong>Fix the revision,</strong> so that a result can be traced.</li>
+</ul>
+</section>
+
+<section>
+<h2 id="after">Check, update, remove</h2>
+<pre class="term" tabindex="0"><span class="cmd">{{cmd}} list</span>              <span class="rem"># what is in the catalog</span>
+<span class="cmd">{{cmd}} doctor</span>            <span class="rem"># catalog, model, and whether they fit</span>
+<span class="cmd">{{cmd}} import new.jsonl</span>  <span class="rem"># the same id: replaces the collection</span>
+<span class="cmd">{{cmd}} remove fonts</span></pre>
+<p>Importing again only computes what changed. Then ask five questions as your agent would, and look at whether the right thing
+is among the first five. If not, improve the text: there is no
+setting to turn.</p>
+</section>

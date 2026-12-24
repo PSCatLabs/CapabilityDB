@@ -1,44 +1,56 @@
 title: How it works
-description: Diagrams of discovery, registry and distribution, of a package from search to run, and of local and hosted use.
+description: The design and the code, with a film and drawings: the parts, a search, an import, the crates, and what runs where.
 ---
-<h1>Finding, listing and fetching are separate jobs</h1>
-<p class="lede">Finding something never installs it. Installing never runs it. Each step needs its own decision.</p>
+<h1>How it is built, and why</h1>
+<p class="lede">One decision shapes the rest: the search knows nothing about what it searches. Everything special about
+a source stays in the program that imports it.</p>
 
 <section>
-<h2 id="jobs">Discovery, registry, distribution</h2>
-<aside class="note"><p>Sources: {{src|docs/threat-model.md}}, {{src|docs/adr/0006-package-layer.md|decision 0006}} and
-{{src|docs/adr/0007-package-format.md|decision 0007}}.</p></aside>
-<p>These three are easy to confuse. Search does not need the other two: a catalog of company documents has no packages
-at all.</p>
-{{diagram|jobs}}
-</section>
-
-<section>
-<h2 id="life">A package, from search to run</h2>
-<aside class="note"><p>The steps with their real output: <a href="packages.html">Packages</a>.</p></aside>
-<p>The two rows are not connected by code. The example packages are not in a catalog either: you would have to import
-them as a collection first.</p>
-{{diagram|life}}
+<h2 id="parts">The parts</h2>
+<aside class="note"><p>Sources: {{src|docs/adr/0001-generic-core.md|decision 0001}} and
+{{src|docs/architecture.md|architecture}}.</p></aside>
+<p>An importer reads a folder and writes a <em>collection file</em>: plain text, one line for each thing. Everything after
+that file is the same for painting skills, Rust guidelines or fonts. So a new kind of source needs a new importer and no
+other change, and you can read what will be searched before you import it.</p>
+{{drawing|system}}
 </section>
 
 <section>
 <h2 id="inside">Inside a search</h2>
-<aside class="note"><p>Sources: {{src|docs/adr/0002-embeddings.md|decision 0002}},
-{{src|docs/adr/0003-catalog-lifecycle.md|0003}} and {{src|docs/adr/0005-ranking.md|0005}}.</p></aside>
+<aside class="note"><p>Sources: {{src|docs/adr/0002-embeddings.md|decision 0002}} and
+{{src|docs/adr/0005-ranking.md|0005}}. How well it works: <a href="measured.html">Measured</a>.</p></aside>
+<p>The film follows one real request, from the agent’s words to the lines that answer it.</p>
+{{film|search}}
 <ol>
-<li><strong>Passages, not files.</strong> The importer cuts each source into short records: a section of a guide, or one
-procedure of a library.</li>
-<li><strong>Two orders.</strong> Resources are ranked once by meaning, with vectors from the local model
-<code>bge-small-en-v1.5</code>, and once by words, with BM25. The two orders are combined by rank. Words count half as
-much as meaning.</li>
-<li><strong>Names win.</strong> If the query is exactly an id, a title or a name, that resource comes first.</li>
-<li><strong>Grouped by resource.</strong> You get libraries and guides, each with up to three passages as evidence, not
-ten passages of the same library.</li>
-<li><strong>Versions.</strong> Tell it which runtime you have, and it leaves out what is known not to work, and says how
-many it left out.</li>
+<li><strong>Several wordings.</strong> The agent may send up to three other wordings of its request. A small model on your
+disk does not know that “specks” can mean stippling. The agent does.</li>
+<li><strong>Two methods.</strong> Meaning finds what is said differently. Words find names and rare terms.</li>
+<li><strong>Places, not scores.</strong> The scores of the two methods cannot be compared, so each list only gives points
+for the place in it.</li>
+<li><strong>Grouped by source.</strong> You get libraries and guides, each with up to three passages, not ten passages of
+the same library.</li>
+<li><strong>Names win.</strong> If the request is exactly an id, a title or a name, that source comes first.</li>
 </ol>
-<p>The catalog is one DuckDB file. An import builds a complete new file and then swaps it in, so a search never sees half
-an update.</p>
+{{drawing|ranks}}
+</section>
+
+<section>
+<h2 id="import">Replacing the catalog</h2>
+<aside class="note"><p>Source: {{src|docs/adr/0003-catalog-lifecycle.md|decision 0003}}.</p></aside>
+<p>The catalog is one DuckDB file, and it is never changed while in use. An import builds a complete new file and swaps it
+in. A search never sees half an update, and a running server notices the new file at its next request. The price is
+space for two catalogs during an import.</p>
+{{drawing|swap}}
+</section>
+
+<section>
+<h2 id="code">The code</h2>
+<aside class="note"><p>What to change where: {{src|docs/architecture.md|architecture}}.</p></aside>
+<p>It is written in Rust, as a set of small crates. The command line and the MCP server share one engine, so they give the same
+answers. The model runs inside the program: there is no Python and no second service.</p>
+{{drawing|crates}}
+<p>The rules are tests. One fails if a generic crate mentions PSCat. Others run the programs in a sandbox in which the
+system stops them if a search opens a connection or an importer starts a program.</p>
 </section>
 
 <section>

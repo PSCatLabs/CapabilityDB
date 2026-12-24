@@ -16,6 +16,8 @@ nosewise model fetch                                     # 134 MB, checked again
 
 ## Import and search
 
+How to index your own skills, documents or other things, with examples: [the website](https://pscatlabs.github.io/nosewise/own.html).
+
 Importers turn a source into a [collection file](collection-format.md), and `nosewise import` adds that file to the catalog. This uses the Rust API guidelines from the repository's test data:
 
 ```sh

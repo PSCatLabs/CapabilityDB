@@ -1,0 +1,30 @@
+% Which crate uses which: each stands on what it uses. wide 920 330, narrow 340 600
+/brick { % x y w h {role} (name) [ (line) ... ] brick
+  8 dict begin /l exch def /n exch def /k exch def /h exch def /w exch def /y exch def /x exch def
+  x y w h { k } box code ink x 12 add y 24 add at n show plain soft
+  0 1 l length 1 sub { /i exch def x 12 add y 44 add i 17 mul add at l i get show } for end } def
+Narrow not {
+  20 230 880 70 { sail } (core) [ (the collection format, the ranking, the questions and answers; knows no source) ] brick
+  20 134 200 90 { water } (store) [ (the catalog, in) (DuckDB) ] brick
+  226 134 200 90 { water } (embed) [ (the local model, and) (the only download) ] brick
+  446 134 220 90 { water } (import) [ (Markdown and skills to) (collection files) ] brick
+  686 134 214 90 { water } (pkg) [ (packages: registry,) (resolver, install) ] brick
+  20 38 406 90 { water } (Nosewise itself) [ (command line and MCP server) ] brick
+  gsave dashed rule 1.4 setlinewidth 268 48 at 268 H 118 sub lineto stroke grestore
+  code ink 280 62 at (eval) show plain soft 280 82 at (measures how) show 280 99 at (good it is) show
+  446 38 220 90 { amber } (import-pscat) [ (PSCat releases to) (collection files) ] brick
+  686 38 214 90 { amber } (pkg-pscat) [ (packages of PSCat) (libraries) ] brick
+  small soft 20 322 at (Each block stands on what it uses. Amber: the only two that know PSCat.) show
+} {
+  title ink 4 18 at (Search) show
+  4 28 332 62 { water } (Nosewise itself, eval) [ (command line, MCP server; measuring) ] brick
+  4 96 163 78 { water } (store) [ (the catalog,) (in DuckDB) ] brick
+  173 96 163 78 { water } (embed) [ (the local model) ] brick
+  title ink 4 208 at (Import) show
+  4 218 332 62 { amber } (import-pscat) [ (PSCat releases) ] brick
+  4 286 332 62 { water } (import) [ (Markdown and skills) ] brick
+  title ink 4 382 at (Packages) show
+  4 392 332 62 { amber } (pkg-pscat) [ (packages of PSCat libraries) ] brick
+  4 460 332 62 { water } (pkg) [ (registry, resolver, install) ] brick
+  4 540 332 58 { sail } (core) [ (under all three: formats and ranking) ] brick
+} ifelse
