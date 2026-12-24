@@ -59,6 +59,7 @@ pscat = ">=0.8.0"                                  # exactly one runtime
 "demo/water" = "^0.1"
 ```
 
+- `license` is an SPDX expression. It is not checked.
 - `provided` and `[dependencies]` may be left out. Unknown fields are errors.
 - A name is `namespace/name` in `a-z` and `0-9`, up to 64 characters each, with `-` only inside the second part.
 - Versions are [semver](https://semver.org) without build metadata (`+...`). Requirements use Cargo's syntax.
@@ -69,13 +70,13 @@ pscat = ">=0.8.0"                                  # exactly one runtime
 
 ## Release
 
-`pack` writes this JSON. The SHA-256 of its exact bytes identifies the release.
+A release is this JSON, which `pack --output` writes to a file. The SHA-256 of its exact bytes identifies the release.
 
 ```json
 {
   "format": "capdb-release/1",
   "package": { "format": "capdb-package/1", "name": "demo/lake", "...": "all of package.toml" },
-  "files": [ { "path": "lake.ps", "size": 13021, "sha256": "..." } ]
+  "files": [ { "path": "lake.ps", "size": 16099, "sha256": "..." } ]
 }
 ```
 

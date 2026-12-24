@@ -353,12 +353,12 @@ pub fn verify(env: &Path, layout: Layout) -> Result<Vec<Problem>> {
             let entry = entry.map_err(io_error(&dir))?;
             let name = entry.file_name();
             let name = name.to_string_lossy();
-            if is_system_file(&name) {
-                continue;
-            }
             let path = format!("{prefix}{name}");
             let on_disk = entry.path();
             let kind = entry.file_type().map_err(io_error(&on_disk))?;
+            if kind.is_file() && is_system_file(&name) {
+                continue;
+            }
             if kind.is_dir() && folders.contains(path.as_str()) {
                 todo.push(format!("{path}/"));
             } else if let Some((size, sha256)) = known.get(&path) {
@@ -510,8 +510,9 @@ fn replaceable(env: &Path, layout: Layout) -> Result<Option<Lock>> {
     }
     let mut empty = true;
     for entry in fs::read_dir(env).map_err(io_error(env))? {
-        let name = entry.map_err(io_error(env))?.file_name();
-        empty &= is_system_file(&name.to_string_lossy());
+        let entry = entry.map_err(io_error(env))?;
+        let file = entry.file_type().map_err(io_error(env))?.is_file();
+        empty &= file && is_system_file(&entry.file_name().to_string_lossy());
     }
     if empty {
         return Ok(None);
@@ -881,18 +882,27 @@ mod tests {
             assert_eq!(fs::read_to_string(env.join(path)).unwrap(), "mine");
             fs::remove_file(env.join(path)).unwrap();
         }
+        // Named like a file of the system, but a folder.
+        let folder = env.join("lib/._mine");
+        fs::create_dir(&folder).unwrap();
+        fs::write(folder.join("keep"), "mine").unwrap();
+        let e = world.install("acme/wash").unwrap_err().to_string();
+        assert!(e.contains("lib/._mine"), "{e}");
+        assert_eq!(tree(&folder).len(), 1);
+        fs::rename(&folder, world.path("mine")).unwrap();
+
         fs::write(env.join("lib/acme-sky/main.x"), "edited").unwrap();
         let e = world.install("acme/wash").unwrap_err().to_string();
         assert!(e.contains("changed: lib/acme-sky/main.x"), "{e}");
 
-        let other = world.path("other");
-        fs::create_dir(&other).unwrap();
-        fs::write(other.join("mine.txt"), "mine").unwrap();
-        let e = world.with("other", |i| {
-            i.install(&want_of("acme/sky"), &world.registry())
-        });
-        assert!(e.unwrap_err().to_string().contains("did not install"));
-        assert_eq!(tree(&other).len(), 1);
+        for (name, file) in [("other", "mine.txt"), ("other2", ".DS_Store/mine")] {
+            let file = world.path(name).join(file);
+            fs::create_dir_all(file.parent().unwrap()).unwrap();
+            fs::write(&file, "mine").unwrap();
+            let e = world.with(name, |i| i.install(&want_of("acme/sky"), &world.registry()));
+            assert!(e.unwrap_err().to_string().contains("did not install"));
+            assert_eq!(tree(&world.path(name)).len(), 1);
+        }
 
         let work = world.path(".new.capdb-install");
         fs::create_dir(&work).unwrap();

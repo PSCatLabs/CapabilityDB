@@ -137,7 +137,7 @@ pub struct Manifest {
     pub format: String,
     pub name: Name,
     pub version: Version,
-    /// SPDX expression.
+    /// An SPDX expression, by convention: only its length and characters are checked.
     pub license: String,
     pub summary: String,
     /// The file that loads the package.
@@ -543,7 +543,7 @@ node = ">=1"
     }
 
     #[test]
-    fn clashing_files_are_refused() {
+    fn clashing_and_escaping_files_are_refused() {
         for (files, expect) in [
             (vec!["main.x", "a.x", "A.x"], "twice"),
             (vec!["main.x", "a", "A/b"], "both a file and a folder"),
@@ -551,6 +551,8 @@ node = ">=1"
                 vec!["main.x", "a", "a-b", "a/b"],
                 "both a file and a folder",
             ),
+            (vec!["main.x", "../x"], "cannot be a path"),
+            (vec!["main.x", "/etc/x"], "cannot be a path"),
             (vec!["a.x"], "entry"),
         ] {
             let e = release(&files).validate().unwrap_err().to_string();
