@@ -566,7 +566,7 @@
           "$ref": "#/$defs/Resource"
         },
         "truncated": {
-          "description": "True if files or edges were cut to fit.",
+          "description": "True if files or edges were left out to fit. A shortened text says so itself.",
           "type": "boolean"
         }
       },

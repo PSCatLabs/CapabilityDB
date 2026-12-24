@@ -275,6 +275,11 @@ async fn bad_requests_say_what_is_wrong() {
             "not_found: no such kind in [\"skill\"]; use some of: recipe",
         ),
         (
+            "search",
+            json!({ "query": "x", "tags": ["y"] }),
+            "not_found: no tag \"y\"; nothing searched here has tags",
+        ),
+        (
             "describe",
             json!({ "ref": "bread" }),
             "invalid_request: \"bread\" is not a ref",
@@ -368,7 +373,9 @@ async fn every_answer_has_a_size_limit() {
     assert_eq!(c.text.len(), 60_000);
 }
 
-/// The answer may still be read, so the server waits for it, but not long.
+/// The answer may still be read, so the server waits for it, but not long: at
+/// most 5 seconds, which rmcp fixes (`Event::Quit` in its `service.rs`). A
+/// search that is done sooner ends the server sooner.
 #[test]
 fn the_end_of_input_ends_a_running_search() {
     let dir = tempfile::tempdir().unwrap();

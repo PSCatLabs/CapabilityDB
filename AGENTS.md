@@ -27,6 +27,7 @@ A generic, local-first semantic search tool for agents, over MCP. Paintkit skill
 | `crates/capdb-eval`, `eval/` | Search quality: queries, metrics, results |
 | `crates/capdb-pkg` | Packages: formats, registry, resolver, install |
 | `crates/capdb-pkg-pscat` | Package manager command for PSCat libraries |
+| `crates/capdb-jail` | Tests that the programs open no connection and start no process |
 | `docs/adr` | Decisions |
 | `docs/audit` | What was found and measured before design |
 | `site`, `skills` | The website, built by `site/build.py`; a skill for agents that search. Overview: [architecture](docs/architecture.md) |

@@ -1,0 +1,34 @@
+# What `cargo deny check advisories licenses sources` accepts. CI runs it.
+
+[graph]
+all-features = true
+
+[advisories]
+# A vulnerability always fails, and so do unsound and yanked crates.
+unsound = "all"
+yanked = "deny"
+# Fails only for a crate we name ourselves. One further down is for the crate
+# that uses it to replace, and would stop our work without being a danger.
+unmaintained = "workspace"
+
+[licenses]
+# The list in AGENTS.md. Anything else fails, copyleft too.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "CDLA-Permissive-2.0",
+]
+
+[[licenses.exceptions]]
+# Public domain. Runs only while building: tokenizers > ahash > const-random.
+crate = "tiny-keccak"
+allow = ["CC0-1.0"]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

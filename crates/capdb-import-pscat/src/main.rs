@@ -1,6 +1,7 @@
 use std::fs::File;
 use std::io::Read;
 use std::path::PathBuf;
+use std::process::ExitCode;
 
 use anyhow::{Context, Result, ensure};
 use capdb_import::{Warnings, output};
@@ -34,8 +35,11 @@ struct Cli {
     output: Option<PathBuf>,
 }
 
-fn main() -> Result<()> {
-    let cli = Cli::parse();
+fn main() -> ExitCode {
+    output::exit(run(Cli::parse()))
+}
+
+fn run(cli: Cli) -> Result<()> {
     let mut capabilities = String::new();
     File::open(&cli.capabilities)
         .and_then(|f| {

@@ -117,7 +117,9 @@ fn filters_apply_before_the_best_are_taken() {
         "fits",
         "one glaze among a great many other words",
     ));
-    let (_dir, s) = opened(&[c, documents("other", &[("o", "glaze")])]);
+    let mut other = documents("other", &[("o", "glaze")]);
+    other.resources[0].tags = vec!["wood".into()];
+    let (_dir, s) = opened(&[c, other]);
     let filter = |r: SearchRequest| {
         refs(&search(&s, &r))
             .iter()
@@ -146,11 +148,31 @@ fn filters_apply_before_the_best_are_taken() {
         })
         .is_empty()
     );
-    let other = SearchRequest {
+    let other = |t: &[&str]| SearchRequest {
         collections: vec!["other".into()],
+        tags: tags(t),
         ..ask("glaze")
     };
-    assert_eq!(filter(other), ["other:o"]);
+    assert_eq!(filter(other(&[])), ["other:o"]);
+
+    // A tag nobody has is a wrong guess, not a search without results.
+    let clay = failure(&s, other(&["wood", "clay"])).to_string();
+    assert!(
+        clay.ends_with("no tag \"clay\"; use some of: wood"),
+        "{clay}"
+    );
+    let (_dir, s) = opened(&[documents("k", &[("a", "glaze")])]);
+    let none = failure(
+        &s,
+        SearchRequest {
+            tags: tags(&["x"]),
+            ..ask("glaze")
+        },
+    );
+    assert!(
+        matches!(&none, QueryError::NotFound(m) if m.contains("has tags")),
+        "{none}"
+    );
 }
 
 #[test]

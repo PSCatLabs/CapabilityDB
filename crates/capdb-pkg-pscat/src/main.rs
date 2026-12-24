@@ -1,8 +1,10 @@
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::process::ExitCode;
 
 use anyhow::{Context, Result, bail, ensure};
+use capdb_core::collection::printable;
 use capdb_pkg::Name;
 use capdb_pkg::install::{Environment, Installed, Installer, LOCK, read_lock, verify};
 use capdb_pkg::pack::{Packed, pack};
@@ -92,8 +94,18 @@ fn package(s: &str) -> Result<(Name, VersionReq)> {
     Ok((name.parse()?, req))
 }
 
-fn main() -> Result<()> {
-    match Cli::parse().command {
+fn main() -> ExitCode {
+    match run(Cli::parse().command) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("Error: {}", printable(&format!("{e:?}")));
+            ExitCode::FAILURE
+        }
+    }
+}
+
+fn run(command: Task) -> Result<()> {
+    match command {
         Task::Pack {
             source,
             output,
@@ -196,7 +208,8 @@ fn install(options: Install) -> Result<Installed> {
 
 fn show(environment: &Environment) {
     for p in &environment.packages {
-        println!("{}  {}", p.release.label(), p.release.package.summary);
+        let summary = printable(&p.release.package.summary);
+        println!("{}  {summary}", p.release.label());
     }
 }
 

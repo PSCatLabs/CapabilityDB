@@ -20,6 +20,7 @@ The two rows share no data, and only the version check and text clean-up of `cap
 | `capdb-embed` | bge-small with candle; the only network code of the search half, in `fetch` | core |
 | `capdb` | `Engine`, with the command line and the MCP server on top | core, store, embed |
 | `capdb-import`, `capdb-import-pscat` | Sources to collection files | core; the second also uses the first |
+| `capdb-jail` | Tests that searching opens no connection and importers start no process: the system kills a program that tries | core and store, only in tests |
 | `capdb-eval` | Ranking measured on labelled queries | core, store, embed |
 | `capdb-pkg` | Package formats, registry, resolver, install | a little of core |
 | `capdb-pkg-pscat` | The command for PSCat libraries: runtime version, folder layout | pkg |

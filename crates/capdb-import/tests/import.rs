@@ -305,6 +305,19 @@ fn likely_secrets_are_left_out() {
     assert!(!all.contains("hunter2") && !all.contains("QUJD"));
 }
 
+/// A warning names the file, and only control characters are refused in names.
+#[cfg(unix)]
+#[test]
+fn warnings_cannot_reorder_a_line() {
+    let dir = tempfile::tempdir().unwrap();
+    write(dir.path(), "a.md", "# A\nbody\n");
+    std::os::unix::fs::symlink("a.md", dir.path().join("l\u{202e}k.md")).unwrap();
+    let mut program = std::process::Command::new(env!("CARGO_BIN_EXE_capdb-import"));
+    program.args(["markdown", "--id", "x"]).arg(dir.path());
+    let shown = String::from_utf8(program.output().unwrap().stderr).unwrap();
+    assert!(shown.contains("l\u{fffd}k.md: skipped"), "{shown:?}");
+}
+
 #[test]
 fn large_text_is_named_by_hash_and_url() {
     let dir = tempfile::tempdir().unwrap();

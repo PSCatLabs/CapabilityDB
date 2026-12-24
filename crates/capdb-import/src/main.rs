@@ -1,4 +1,5 @@
 use std::path::PathBuf;
+use std::process::ExitCode;
 
 use anyhow::{Result, ensure};
 use capdb_core::collection::Collection;
@@ -61,8 +62,12 @@ struct Common {
     output: Option<PathBuf>,
 }
 
-fn main() -> Result<()> {
-    let (common, kind, is_skills) = match Cli::parse().command {
+fn main() -> ExitCode {
+    output::exit(run(Cli::parse().command))
+}
+
+fn run(command: Command) -> Result<()> {
+    let (common, kind, is_skills) = match command {
         Command::Markdown { common, kind } => (common, kind, false),
         Command::Skills { common, kind } => (common, kind, true),
     };
