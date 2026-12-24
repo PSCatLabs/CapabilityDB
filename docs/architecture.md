@@ -1,6 +1,6 @@
 # Architecture
 
-For agents and developers who are about to change something. How to use the tool is in [usage.md](usage.md); why it is built this way is in the [decisions](adr).
+For agents and developers who are about to change something. The same with drawings and a film: [the website](https://pscatlabs.github.io/nosewise/how.html). How to use the tool is in [usage.md](usage.md); why it is built this way is in the [decisions](adr).
 
 ```
 source ──importer──▶ collection file ──import──▶ catalog ──▶ engine ──▶ CLI
