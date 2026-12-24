@@ -41,6 +41,7 @@ capdb doctor
 
 - `--json` on a reading command prints the full answer. For `search`, `describe` and `get` it is the same as the MCP tools return.
 - The catalog is in `--dir`, or `CAPDB_HOME`, or `capdb` in your data folder (`~/Library/Application Support`, `$XDG_DATA_HOME` or `~/.local/share`, `%LOCALAPPDATA%`). The model is in `--model-dir`, or `CAPDB_MODEL_DIR`, or inside the catalog's folder.
+- A collection, kind or tag that does not exist is an error that lists some that do.
 - The first result is only the nearest one. Search cannot say that nothing fits.
 
 An error goes to stderr as `error: <code>: <what to do>`.
@@ -83,6 +84,8 @@ codex mcp add capdb -- capdb serve
 If the host does not find `capdb`, or your folders are not the default ones, give the full path of the program and add `--dir` and `--model-dir` after `serve`.
 
 A running server sees new imports at the next request. The collections it named at the start stay as they were until the host starts it again. If the catalog or the model is missing, the tools say so, and work once that is fixed, without a restart.
+
+The server ends when its input is closed. A search that still runs then has 5 seconds to answer, a limit set by the MCP library (`rmcp`).
 
 ### What was tried
 
