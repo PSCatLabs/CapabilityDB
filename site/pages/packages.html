@@ -34,7 +34,7 @@ secrets.</p></aside>
 
 <section>
 <h2 id="use">4. Paint</h2>
-<p>Put the four lines in a file, add one more, and run it as shown above:</p>
+<p>Put the four lines in a file, and add the call that paints:</p>
 <pre class="term" tabindex="0">(lib/artkit.ps) run
 (lib/paintkit.ps) run
 (lib/demo-water/water.ps) run
@@ -42,6 +42,8 @@ secrets.</p></aside>
 
 0 0 720 400 &lt;&lt; /Hour 18.6 /Seed 1 &gt;&gt; lake-scene
 showpage</pre>
+<p>Then run it with a page size and a file for the picture:</p>
+<pre class="term" tabindex="0"><span class="cmd">PSCAT_HOME=/path/to/env pscat --read-root /path/to/env --page 720x400 --png lake.png program.ps</span></pre>
 <p>The <a href="gallery.html">gallery</a> has what it looks like.</p>
 </section>
 
