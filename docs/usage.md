@@ -32,7 +32,7 @@ capdb doctor
 |---|---|
 | `import FILE...` | Adds collections. Each file replaces the collection with the same id, and only changed text is embedded |
 | `remove ID`, `list` | Removes one, or lists them all |
-| `search QUERY` | `-c ID`, `-k KIND` and `-t TAG` filter, `--runtime node=22.1.0` leaves out what cannot work with it, `-n 10` gives more results |
+| `search QUERY` | `-c ID`, `-k KIND` and `-t TAG` filter, `--runtime node=22.1.0` leaves out what cannot work with it, `-n 10` gives more results. `-r TEXT`, up to three times, adds the same request in other words, which finds much more when the request is in everyday language |
 | `describe REF` | How to use a resource, its files and what it relates to. `REF` is the `collection:id` of a search result |
 | `get REF PATH` | Prints a file, whole or `--lines 10-40`. In a pipe the bytes are exact, so `> file` copies it |
 | `model fetch`, `model path` | Downloads the model, or says where it is |

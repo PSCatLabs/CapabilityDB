@@ -1,12 +1,65 @@
 # Search quality, 2026-12-23
 
-**In short.** Meaning and words together rank better (nDCG) than either alone, also on queries that were not used to choose the setting. Everyday tasks and exact names work well. Oblique paraphrases are weak: for PSCat, about half or more of the good answers are missing from the first five.
+**In short.** Sending two other wordings with a request (`rephrased`) is the largest gain found: on 46 new queries it ranked 32 better and 4 worse. With one wording, exact names work well, plain tasks fairly well, and oblique paraphrases badly.
+
+**A correction.** The first test found meaning and words together better than meaning alone. The new PSCat queries do not confirm that for one wording: nDCG 0.600 together, 0.624 for meaning alone. With other wordings, together is clearly better (0.753 against 0.680).
 
 The labels come from one language model and nobody checked them ([README](README.md)). These numbers compare settings. They do not show how useful the tool is to people.
 
+## New test queries: one wording against three
+
+46 queries written and committed before any search over them, and before the setting was final, from the sources only (`queries/*-2.jsonl`). A second model (Claude Haiku) saw only the text of each query and one line about the collection, and wrote two other wordings (`rephrased/test-2.json`). Run once with the final setting.
+
+| Collection | Wordings | Queries | Recall@5 | MRR@10 | nDCG@10 | Evidence@5 | nDCG won, lost |
+|---|---|---|---|---|---|---|---|
+| PSCat | 1 | 34 | 0.604 | 0.550 | 0.600 | 0.452 | |
+| | **3** | 34 | **0.832** | **0.646** | **0.753** | **0.710** | 22, 4 |
+| Rust API Guidelines | 1 | 12 | 0.833 | 0.710 | 0.788 | 0.750 | |
+| | **3** | 12 | **1.000** | **0.896** | **0.920** | **1.000** | 10, 0 |
+
+| PSCat, by category | Queries | Recall@5: 1, 3 | nDCG@10: 1, 3 |
+|---|---|---|---|
+| exact | 4 | 1.00, 1.00 | 1.00, 0.89 |
+| task | 12 | 0.71, 0.88 | 0.68, 0.82 |
+| ambiguous | 4 | 0.75, 0.80 | 0.88, 0.89 |
+| **paraphrase** | 14 | **0.36, 0.76** | 0.34, 0.62 |
+
+- These queries are harder than the first ones: with one wording, PSCat Recall@5 is 0.604 here and 0.784 there. Take the lower number as the honest one for a new user.
+- An exact name should be sent alone. Guesses around it can only do harm, as `et-tonemap` shows, a procedure the importer does not list as a name.
+- The queries and the other wordings both come from Claude models. Another agent may guess less well, or better.
+
+## Will an agent use it?
+
+Claude Code with Claude Haiku, only the three search tools, four questions, each asked twice, nothing said about searching:
+
+| Server instructions | Sessions that searched | Of these, with `rephrased` |
+|---|---|---|
+| before this change | 1 of 8 | 0 |
+| "search before you answer from memory" | 8 of 8 | 8 |
+
+Searching is not yet a good answer: both times, the headstone question ended with an ordinary font and not the carved one that the collection has. One model, a small trial.
+
+## Tried for paraphrases
+
+On the tuning queries, in a separate Python copy of the ranking that gives nearly the same scores (nDCG 0.778 there, 0.772 here), PSCat, both lists, one wording unless stated:
+
+| Change | nDCG@10 | Paraphrase Recall@5 | Cost |
+|---|---|---|---|
+| none (bge-small) | 0.778 | 0.35 | |
+| title and summary in the embedded text | 0.782 | 0.29 | embed again |
+| bge-base | 0.772 | 0.28 | model 438 MB, not 133 |
+| arctic-embed-m-v1.5 | 0.766 | 0.30 | 436 MB |
+| Qwen3-Embedding-0.6B | 0.766 | 0.21 | 1.2 GB, about 4 times slower than bge-base |
+| reranker ms-marco-MiniLM-L6, fused | 0.789 | 0.23 | 91 MB more, and worse on Rust (0.779 from 0.853) |
+| **two other wordings** | **0.850** | **0.66** | two more query embeddings |
+
+No larger model helped enough to pay for its size. The agent that asks already has a large model: it can say "stipple" when the user says "specks".
+
+**Weight.** Two other wordings at full weight had a slightly better mean in that copy (0.850 against 0.836 at half) but pushed right answers for plain tasks out: Recall@5 0.84, against 0.89 at half and 0.88 without. They count half, so that two guesses do not outvote the request. Lists are cut at 400 records and no longer at 100, which helps only when there are several wordings.
+
 ## Chosen setting
 
-Words count half as much as meaning when ordering resources; exact names come first; the bge query prefix stays on. It was chosen on the tuning queries from word weights 0.25, 0.5, 1 and 2, with and without the prefix. The test queries were run after that.
+Words count half as much as meaning when ordering resources; exact names come first; the bge query prefix stays on. It was chosen on the tuning queries from word weights 0.25, 0.5, 1 and 2, with and without the prefix. The test queries were run after that. The tables from here on have one wording and lists of 100 records.
 
 ## Test queries
 
@@ -66,4 +119,4 @@ cargo run --release -p capdb-eval -- --catalog <empty folder> \
   eval/queries/pscat.jsonl eval/queries/rust-api-guidelines.jsonl
 ```
 
-`--show` lists imperfect queries with what came back, and `--mixed` searches all collections. The test queries have now been seen: a later change that claims better quality needs new ones.
+`--show` lists imperfect queries with what came back, and `--mixed` searches all collections. `--rephrased eval/rephrased/test-2.json` adds the other wordings. All test queries have now been seen: a later change that claims better quality needs new ones.

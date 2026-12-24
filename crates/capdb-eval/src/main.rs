@@ -288,6 +288,8 @@ fn main() -> Result<()> {
                     slowest.get().as_secs_f64() * 1e3
                 );
                 for ((q, r), s) in queries.iter().zip(&responses).zip(&scores) {
+                    let score = s.map_or("-".into(), |s| format!("{:.3}", s.ndcg10));
+                    println!("    {} nDCG {score}  {}", q.id, q.query);
                     if s.is_some_and(|s| s.mrr10 == 1.0 && s.recall5 == 1.0) {
                         continue;
                     }
@@ -297,7 +299,6 @@ fn main() -> Result<()> {
                             .find(|l| l.reference == reference)
                             .map_or(0, |l| l.grade)
                     };
-                    println!("    {} {}", q.id, q.query);
                     for h in r.hits.iter().take(5) {
                         let evidence = h.matches.first().map_or("", |m| m.title.as_str());
                         println!(
