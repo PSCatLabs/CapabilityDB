@@ -7,8 +7,8 @@ There are no packages yet, so build it from source. Everything runs on your mach
 You need Rust (rustup reads the version from `rust-toolchain.toml`) and a C++ compiler for DuckDB. The first build takes several minutes, almost all of it DuckDB.
 
 ```sh
-git clone https://github.com/PSCatLabs/CapabilityDB
-cd CapabilityDB
+git clone https://github.com/PSCatLabs/nosewise
+cd nosewise
 cargo install --locked --path crates/capdb
 cargo install --locked --path crates/capdb-import     # for Markdown and Agent Skills
 capdb model fetch                                     # 134 MB, checked against pinned hashes

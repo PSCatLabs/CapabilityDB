@@ -6,7 +6,7 @@ python3 -m http.server --bind 127.0.0.1 --directory site/out 8000
 python3 -I site/build.py --check    # links, no outside resources, no private paths; part of scripts/gate.sh
 ```
 
-It needs Python 3 and nothing else. The product's name is in two variables at the top of `build.py`.
+It needs Python 3 and nothing else. The product's name is in two variables at the top of `build.py`. `.github/workflows/pages.yml` publishes `main` at <https://pscatlabs.github.io/nosewise/>.
 
 | Path | What |
 |---|---|

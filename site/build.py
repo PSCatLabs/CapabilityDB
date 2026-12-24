@@ -18,8 +18,7 @@ import shutil
 import sys
 import tempfile
 
-# The product's name will change. These two lines are the only place for it.
-NAME = "CapabilityDB"  # in prose, and the repository on GitHub
+NAME = "Nosewise"  # in prose
 CMD = "capdb"  # the command, and the prefix of crates and file formats
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -29,7 +28,7 @@ sys.path.insert(0, str(HERE))  # -I leaves it out
 import check  # noqa: E402
 import diagrams  # noqa: E402
 
-REPO = f"https://github.com/PSCatLabs/{NAME}"
+REPO = f"https://github.com/PSCatLabs/{NAME.lower()}"
 PSCAT = "https://github.com/PSCatLabs/pscat"
 
 # In order. The text is the link's description in the contents at the foot.
@@ -406,7 +405,7 @@ def page_html(slug, label, _):
 <body class="p-{slug}">
 <a class="skip" href="#main">Skip to the text</a>
 <header class="top">
-<a class="brand" href="index.html">{NAME}</a><span class="working">working name</span>
+<a class="brand" href="index.html">{NAME}</a>
 <nav aria-label="Pages"><ul>{links(False)}</ul></nav>
 <a class="to-contents" href="#contents">Contents</a>
 </header>

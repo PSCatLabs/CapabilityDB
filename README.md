@@ -1,6 +1,4 @@
-# CapabilityDB
-
-*Working name; it will change.*
+# Nosewise
 
 A generic, local-first semantic search tool for agents, served over MCP
 (retrieval-augmented generation as an MCP server). Point it at a collection,
@@ -22,8 +20,8 @@ from the command line, or give an agent the three read-only MCP tools. See
 The [package manager](docs/packages.md) for PSCat libraries works too, but there
 is no public registry. Nothing is released yet, and formats and names can still
 change.
-Work is tracked in the [issues](https://github.com/PSCatLabs/CapabilityDB/issues).
-See also the [architecture](docs/architecture.md) and the [website](site/README.md), which you can build.
+Work is tracked in the [issues](https://github.com/PSCatLabs/nosewise/issues).
+See also the [website](https://pscatlabs.github.io/nosewise/) and the [architecture](docs/architecture.md).
 
 | Milestone | Scope |
 |---|---|
