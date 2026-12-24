@@ -6,7 +6,7 @@ cargo fmt --all --check
 cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --locked
 # The core must stay generic (ADR 0001).
-if grep -rniE 'pscat|postscript|paintkit' crates/capdb-core/src crates/capdb-store/src crates/capdb-embed/src crates/capdb/src; then
+if grep -rniE 'pscat|postscript|paintkit' crates/capdb-core/src crates/capdb-store/src crates/capdb-embed/src crates/capdb/src crates/capdb-pkg; then
     echo "source-specific name in a generic crate" >&2
     exit 1
 fi
