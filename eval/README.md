@@ -57,7 +57,7 @@ Report the mean over queries, for each category and overall, for each split, wit
 
 **Version queries** with an empty `relevant` are also left out of the means. Report how many pass: no `excluded` ref is among the hits, and `incompatible` is at least 1. This tests the importer's `requires` as well as the search, because a resource with no stated requirement is shown. An importer that gave everything the same requirement would pass these without being right; no query yet asks for something that works on an old runtime.
 
-`v03` was written after its author saw that `compatibility()` in `capdb-core` calls `0.9.0-rc.1` incompatible with `>=0.7.1`. It guards that bug. Until it is fixed, v03 fails under any weights once the importer writes `requires`. There is no 0.9.0-rc.1 release; the number stands for any later pre-release.
+`v03` was written after its author saw that `compatibility()` in `capdb-core` calls `0.9.0-rc.1` incompatible with `>=0.7.1`. It guards that bug, which is fixed (#20). There is no 0.9.0-rc.1 release; the number stands for any later pre-release.
 
 ## Adding a collection
 
