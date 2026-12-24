@@ -17,8 +17,9 @@ built on the generic tool, as a collection plus an importer.
 ## Status
 
 **There is no search yet.** The [collection format and its
-importers](docs/collection-format.md) work; the rest is being designed and
-built. Work is tracked in the
+importers](docs/collection-format.md) work, and so does the [package
+manager](docs/packages.md) for PSCat libraries, which has no public registry
+yet. The rest is being designed and built. Work is tracked in the
 [issues](https://github.com/PSCatLabs/CapabilityDB/issues).
 
 | Milestone | Scope |
