@@ -138,3 +138,53 @@ fn synthetic_scale() {
         });
     }
 }
+
+/// What is read back from a large catalog is what was written, bit for bit.
+///
+/// `cargo test --release -p nosewise-store --test scale -- --ignored large`
+#[test]
+#[ignore = "slow; run in release"]
+fn a_large_catalog_keeps_every_record() {
+    let e = Random(Space {
+        dimension: 384,
+        model: "random".into(),
+        ..StubEmbedder::default().space().clone()
+    });
+    let c = synthetic(100_000);
+    let dir = tempfile::tempdir().unwrap();
+    nosewise_store::import(dir.path(), &c, &e, &mut |_, _| {}).unwrap();
+
+    let conn = duckdb::Connection::open(catalog_path(dir.path())).unwrap();
+    let mut statement = conn
+        .prepare(
+            "SELECT r.ix, r.resource, r.text_hash, r.json, v.text_hash, CAST(v.embedding AS FLOAT[])
+             FROM records r JOIN vectors v USING (ix) ORDER BY r.ix",
+        )
+        .unwrap();
+    let mut rows = statement.query([]).unwrap();
+    let mut seen = 0;
+    while let Some(row) = rows.next().unwrap() {
+        let want = &c.records[seen];
+        assert_eq!(row.get::<_, i64>(0).unwrap(), seen as i64);
+        assert_eq!(row.get::<_, String>(1).unwrap(), want.resource);
+        assert_eq!(row.get::<_, String>(2).unwrap(), want.text_hash());
+        let json: String = row.get(3).unwrap();
+        assert_eq!(json, serde_json::to_string(want).unwrap());
+        assert_eq!(row.get::<_, String>(4).unwrap(), want.text_hash());
+        let duckdb::types::Value::List(vector) = row.get(5).unwrap() else {
+            panic!("record {seen}: the vector is not a list");
+        };
+        let vector: Vec<u32> = vector
+            .iter()
+            .map(|x| match x {
+                duckdb::types::Value::Float(x) => x.to_bits(),
+                other => panic!("record {seen}: {other:?}"),
+            })
+            .collect();
+        let expected = e.vector(&want.embedding_text()).unwrap();
+        let expected: Vec<u32> = expected.iter().map(|x| x.to_bits()).collect();
+        assert_eq!(vector, expected, "record {seen}");
+        seen += 1;
+    }
+    assert_eq!(seen, c.records.len());
+}
