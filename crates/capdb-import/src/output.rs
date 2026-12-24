@@ -2,12 +2,13 @@
 
 use std::borrow::Cow;
 use std::collections::{BTreeMap, HashSet};
-use std::io::Write;
+use std::io::{IsTerminal, Write};
 use std::path::Path;
+use std::process::ExitCode;
 
 use anyhow::{Context, Result};
 use capdb_core::collection::{
-    Collection, Ext, MAX_EXT_BYTES, MAX_ITEMS, MAX_LABEL_BYTES, clean_text,
+    Collection, Ext, MAX_EXT_BYTES, MAX_ITEMS, MAX_LABEL_BYTES, clean_text, printable,
 };
 
 use crate::{Warnings, text::Size};
@@ -121,7 +122,7 @@ pub fn finish(
 ) -> Result<()> {
     tidy(&mut collection, &mut warnings);
     for warning in &warnings.0 {
-        eprintln!("warning: {warning}");
+        eprintln!("warning: {}", printable(warning));
     }
     let mut bytes = Vec::new();
     collection.write(&mut bytes)?;
@@ -129,10 +130,28 @@ pub fn finish(
         Some(path) => {
             std::fs::write(path, &bytes).with_context(|| format!("{}", path.display()))?;
         }
-        None => std::io::stdout().lock().write_all(&bytes)?,
+        None => {
+            let mut out = std::io::stdout().lock();
+            if out.is_terminal() {
+                bytes = printable(&String::from_utf8(bytes)?).into_bytes();
+            }
+            out.write_all(&bytes)?;
+        }
     }
-    eprint!("{}", describe(&collection, bytes.len(), warnings.0.len()));
+    let summary = describe(&collection, bytes.len(), warnings.0.len());
+    eprint!("{}", printable(&summary));
     Ok(())
+}
+
+/// The end of an importer's `main`. An error can quote what was read.
+pub fn exit(result: Result<()>) -> ExitCode {
+    match result {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("Error: {}", printable(&format!("{e:?}")));
+            ExitCode::FAILURE
+        }
+    }
 }
 
 pub fn describe(collection: &Collection, bytes: usize, warnings: usize) -> String {

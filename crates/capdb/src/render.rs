@@ -3,6 +3,7 @@
 
 use std::fmt::Write;
 
+pub use capdb_core::collection::printable;
 use capdb_core::collection::{ContentRef, Requirement};
 use capdb_core::search::{Compatibility, ContentResponse, Description, Match, SearchResponse};
 use capdb_store::CollectionInfo;
@@ -10,16 +11,6 @@ use capdb_store::CollectionInfo;
 const LINE: usize = 160;
 /// Files or edges listed by `describe`. The structured result has more.
 const LISTED: usize = 20;
-
-/// Replaces characters that can drive a terminal or reorder a line, except
-/// line breaks and tabs.
-pub fn printable(s: &str) -> String {
-    let drives = |c: char| {
-        c.is_control() && !matches!(c, '\n' | '\t')
-            || matches!(c, '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}')
-    };
-    s.replace("\r\n", "\n").replace(drives, "\u{fffd}")
-}
 
 /// Untrusted text as one short line.
 fn line(s: &str, bytes: usize) -> String {
@@ -223,15 +214,6 @@ fn place(at: &ContentRef) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn nothing_printable_can_drive_a_terminal() {
-        let hostile = "a\x1b]0;x\x07\u{9b}2J\u{202e}b\x7f\r\nc\td\re";
-        assert_eq!(
-            printable(hostile),
-            "a\u{fffd}]0;x\u{fffd}\u{fffd}2J\u{fffd}b\u{fffd}\nc\td\u{fffd}e"
-        );
-    }
 
     #[test]
     fn names_stay_short_whatever_the_collections_say() {

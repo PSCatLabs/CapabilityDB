@@ -556,6 +556,16 @@ pub fn clean_text(s: &str) -> std::borrow::Cow<'_, str> {
     }
 }
 
+/// Replaces characters that can drive a terminal or reorder a line, except
+/// line breaks and tabs. Programs use it on what they show to a person.
+pub fn printable(s: &str) -> String {
+    let drives = |c: char| {
+        c.is_control() && !matches!(c, '\n' | '\t')
+            || matches!(c, '\u{61c}' | '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}')
+    };
+    s.replace("\r\n", "\n").replace(drives, "\u{fffd}")
+}
+
 impl Source {
     fn validate(&self) -> Result<(), FormatError> {
         web_url(&self.url)?;
@@ -915,6 +925,15 @@ mod tests {
         assert!(edge("bread", " ").is_err());
         assert!(edge("kitchen:bread", "x").is_ok());
         assert!(edge("pantry:flour", "x").is_ok());
+    }
+
+    #[test]
+    fn nothing_printable_can_drive_a_terminal() {
+        let hostile = "a\x1b]0;x\x07\u{9b}2J\u{202e}b\x7f\r\nc\td\re";
+        assert_eq!(
+            printable(hostile),
+            "a\u{fffd}]0;x\u{fffd}\u{fffd}2J\u{fffd}b\u{fffd}\nc\td\u{fffd}e"
+        );
     }
 
     #[test]

@@ -164,3 +164,29 @@ fn doctor_says_what_is_missing() {
     );
     assert!(text.contains("FAIL model: no_model"), "{text}");
 }
+
+/// `script` runs the program on a terminal of its own.
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+#[test]
+fn a_terminal_gets_no_control_characters() {
+    let dir = tempfile::tempdir().unwrap();
+    let text = "a\u{1b}]0;title\u{7}b\u{9b}2J\u{202e}c\n";
+    let mut c = collection("odd", &[("file", "document", "x")]);
+    c.contents = vec![common::file("file", "main.md", text)];
+    import(dir.path(), &c);
+    let args = ["get", "odd:file", "main.md"];
+    assert_eq!(stdout(&run(dir.path(), &args)), text);
+
+    let program = env!("CARGO_BIN_EXE_capdb");
+    let mut script = std::process::Command::new("script");
+    if cfg!(target_os = "macos") {
+        script.args(["-q", "/dev/null", program]).args(args);
+    } else {
+        let line = format!("'{program}' {}", args.join(" "));
+        script.args(["-qec", &line, "/dev/null"]);
+    }
+    script.env("CAPDB_HOME", dir.path());
+    let shown = stdout(&script.stdin(std::process::Stdio::null()).output().unwrap());
+    let clean = "a\u{fffd}]0;title\u{fffd}b\u{fffd}2J\u{fffd}c";
+    assert!(shown.contains(clean), "{shown:?}");
+}

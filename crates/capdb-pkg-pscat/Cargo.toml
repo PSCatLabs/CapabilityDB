@@ -13,6 +13,7 @@ workspace = true
 
 [dependencies]
 anyhow.workspace = true
+capdb-core.workspace = true
 capdb-pkg.workspace = true
 clap.workspace = true
 semver.workspace = true

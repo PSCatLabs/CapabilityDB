@@ -121,6 +121,35 @@ fn from_source_to_a_verified_environment() {
     assert_eq!(shown, "changed: lib/acme-sky/main.ps\n");
 }
 
+/// The format refuses control characters, but not those that reorder a line.
+#[test]
+fn untrusted_text_cannot_drive_a_terminal() {
+    let world = World::new(None);
+    world.source("wash", "1.0.0", "[runtime]\npscat = \"*\"");
+    let manifest = world.root.path().join("wash/package.toml");
+    let text = fs::read_to_string(&manifest).unwrap();
+    fs::write(&manifest, text.replace("A test.", "A \u{202e}test.")).unwrap();
+    world.ok("publish wash --registry registry");
+    let shown = world.ok("install acme/wash --registry registry --env env");
+    let line = "acme/wash 1.0.0  A \u{fffd}test.\n";
+    assert!(shown.starts_with(line), "{shown:?}");
+    assert_eq!(world.ok("list --env env"), line);
+
+    // The name of a file on the disk.
+    fs::write(world.root.path().join("env/lib/a\u{1b}[2J"), "").unwrap();
+    let shown = String::from_utf8(world.run("verify --env env").stdout).unwrap();
+    assert!(
+        shown.contains("lib/a") && !shown.contains('\u{1b}'),
+        "{shown:?}"
+    );
+
+    // An error that quotes the manifest.
+    fs::write(&manifest, "\u{202e}name = = 1\u{1b}[2J").unwrap();
+    let error = String::from_utf8(world.run("pack wash").stderr).unwrap();
+    assert!(error.contains("\u{fffd}name"), "{error:?}");
+    assert!(!error.contains(['\u{1b}', '\u{202e}']), "{error:?}");
+}
+
 #[test]
 fn what_cannot_work_is_refused() {
     let world = World::new(None);
