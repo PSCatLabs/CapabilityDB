@@ -121,4 +121,4 @@ content naming | naming.md | text/markdown text
 content necessities | necessities.md | text/markdown text
 content predictability | predictability.md | text/markdown text
 content type-safety | type-safety.md | text/markdown text
-sha256 95ed0b0edebf89ab13aff8df8b3222ec9caa57bd1232fbcba830672c3824ba47
+sha256 508a80a6c3876b8d41a5a3974bba116a32e1632ec8fcb2667be3883ec7edc239

@@ -145,4 +145,4 @@ edge example/paintkit_wash_demo | ExampleOf | library/paintkit | Declared | exam
 edge library/aspect | DependsOn | library/functional | Declared | lib/aspect.ps:4 @requires
 edge library/paintkit | DependsOn | library/artkit | Declared | lib/paintkit.ps:17 @requires
 edge library/styles/toon | DependsOn | library/artkit | Inferred | pscat --capabilities, load of bubble
-sha256 3b27ffada3859321d5cfd7e386e03d5d816410fc008fcdecf99308699314c0cf
+sha256 cbd8e5dc7804913559f3d877dbd412dd00a8f201feaec92ddf0311c29d071205

@@ -38,4 +38,4 @@ content skill/webapp-testing | examples/console_logging.py | text/plain text
 content skill/webapp-testing | examples/element_discovery.py | text/plain text
 content skill/webapp-testing | examples/static_html_automation.py | text/plain text
 content skill/webapp-testing | scripts/with_server.py | text/plain text
-sha256 d6f89aab48d90f9379cd7cfac46ebcfe89037d452e9f7962d00af4321adb5098
+sha256 3d0c85d80e82a1bb0083fd17e75b3699b986b32d37e08a23b9f2e680b8d059bd
