@@ -727,6 +727,14 @@ pub fn valid_path(path: &str) -> bool {
 mod tests {
     use super::*;
 
+    /// The example that the guide to writing a collection shows.
+    #[test]
+    fn the_fonts_example_is_valid() {
+        let text = include_str!("../../../examples/collections/fonts.jsonl");
+        let fonts = Collection::read(text.as_bytes()).unwrap();
+        assert_eq!((fonts.resources.len(), fonts.records.len()), (9, 9));
+    }
+
     fn sample() -> Collection {
         Collection {
             header: Header {

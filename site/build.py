@@ -35,7 +35,8 @@ PSCAT = "https://github.com/PSCatLabs/pscat"
 PAGES = [
     ("index", "Overview", "What it is, and what works"),
     ("start", "Start", "Build it, import, search, connect an agent"),
-    ("how", "How it works", "Three diagrams and the reasons"),
+    ("how", "How it works", "The design and the code, in a film and drawings"),
+    ("own", "Index your own", "Skills, documents, fonts, or anything else"),
     ("answers", "Answers", "Real queries with what came back, good and bad"),
     ("catalog", "Catalog", "Everything in three imported collections"),
     ("gallery", "Gallery", "Pictures painted with Paintkit"),
@@ -302,6 +303,77 @@ def m_diagram(key):
     return names(diagrams.figure(key))
 
 
+# file under site/explain/out: wide size, narrow size, text for those who cannot see it, caption
+DRAWINGS = {
+    "system": (
+        (920, 400), (340, 850),
+        "Sources go through an importer, which knows them, into a collection file. Past that border nothing knows the "
+        "source: the file is imported into the catalog, a DuckDB file. The engine reads the catalog and asks a local "
+        "model for vectors. The command line and the MCP server, which your agent talks to, both use the engine.",
+        "The whole system. The collection file is the border."),
+    "ranks": (
+        (920, 390), (340, 690),
+        "Three wordings give six ranked lists. A place in the list by meaning counts fully for the request and half for "
+        "the other wordings; by words it is half of that each time. The places are added, passages are grouped by source, "
+        "and the answer has up to three passages for each source. An exact name goes straight to the top. Sources known "
+        "not to fit the version you named are left out and counted.",
+        "How six ranked lists become one answer."),
+    "swap": (
+        (920, 342), (340, 560),
+        "Four moments. Searches use the old catalog. A new one is built beside it while searches go on. The new one takes "
+        "its place. Or the import fails: the unfinished one is thrown away and searches still use the old one.",
+        "An import never touches the catalog that is in use."),
+    "crates": (
+        (920, 330), (340, 600),
+        "At the bottom, core: the format and the ranking. On it store, embed, import and pkg. On store and embed stand "
+        "the command line with the MCP server, and eval. On import stands import-pscat, on pkg stands pkg-pscat: the only "
+        "two that know PSCat.",
+        "Each block uses what it stands on. Names without their common prefix."),
+}
+
+# The still before a film plays, its title and its length are in the program itself.
+FILMS = {"what": "What it is for", "search": "Inside one search", "index": "Index your own"}
+
+
+def m_drawing(key):
+    (w, h), (nw, nh), alt, caption = DRAWINGS[key]
+
+    def source(layout, mode, media, size):
+        return (f'<source media="{media}" srcset="explain/{key}-{layout}-{mode}.svg" '
+                f'width="{size[0]}" height="{size[1]}">')
+
+    dark, phone = "(prefers-color-scheme: dark)", "(max-width: 46rem)"
+    return (f'<figure class="drawing wide"><picture>{source("narrow", "dark", f"{phone} and {dark}", (nw, nh))}'
+            f'{source("narrow", "light", phone, (nw, nh))}{source("wide", "dark", dark, (w, h))}'
+            f'<img src="explain/{key}-wide-light.svg" width="{w}" height="{h}" alt="{esc(alt)}"></picture>'
+            f"<figcaption>{esc(caption)} Drawn by {m_src(f'site/explain/{key}.ps', 'this program')} in PSCat."
+            f"</figcaption></figure>")
+
+
+def film_text(key):
+    """The headings and captions of a film, from its program, so that they cannot differ."""
+    out, pattern = [], r"\(((?:[^()\\]|\\.)*)\) head\b|\[[\d.]+ [\d.]+ \(((?:[^()\\]|\\.)*)\)\]"
+    for heading, line in re.findall(pattern, read(f"site/explain/{key}.ps")):
+        text = esc(re.sub(r"\\(.)", r"\1", heading or line))
+        if heading:
+            out.append([text, []])
+        else:
+            out[-1][1].append(text)
+    return "".join(f"<dt>{h}</dt><dd>{' '.join(lines)}</dd>" for h, lines in out)
+
+
+def m_film(key):
+    title = FILMS[key]
+    beats = re.search(r"\[ (/title .*?)\] storyboard", read(f"site/explain/{key}.ps"), re.S)[1]
+    seconds = sum(map(float, re.findall(r"/\w+ ([\d.]+)", beats))) - sum(map(float, re.findall(r"\[([\d.]+) /", beats)))
+    return (f'<figure class="film wide"><video controls playsinline preload="none" width="1280" height="720" '
+            f'poster="explain/{key}.jpg" aria-label="{esc(title)}: film without sound, {seconds:.0f} seconds">'
+            f'<source src="explain/{key}.mp4" type="video/mp4"></video>'
+            f'<figcaption><strong>{esc(title)}</strong>, {seconds:.0f} seconds, no sound. Made by '
+            f"{m_src(f'site/explain/{key}.ps', 'this program')} in psanim.</figcaption>"
+            f'<details><summary>The film as text</summary><dl class="facts">{film_text(key)}</dl></details></figure>')
+
+
 def m_img(key):
     file, title, w, h, alt, note, url, source, licence = IMAGES[key]
     out = pathlib.PurePosixPath(file).name
@@ -436,6 +508,13 @@ def build(out):
         shutil.copyfile(HERE / name, out / name)
     for file, *_ in IMAGES.values():
         shutil.copyfile(ROOT / file, out / "img" / pathlib.PurePosixPath(file).name)
+    (out / "explain").mkdir()
+    for key in DRAWINGS:
+        for kind in ("wide-light", "wide-dark", "narrow-light", "narrow-dark"):
+            shutil.copyfile(HERE / f"explain/out/{key}-{kind}.svg", out / f"explain/{key}-{kind}.svg")
+    for key in FILMS:
+        for kind in ("mp4", "jpg"):
+            shutil.copyfile(HERE / f"explain/out/{key}.{kind}", out / f"explain/{key}.{kind}")
     # Pages would otherwise run Jekyll over the files.
     (out / ".nojekyll").touch()
 

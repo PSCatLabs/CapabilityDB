@@ -1,0 +1,120 @@
+%!PS
+% Index your own. A film for the website: psanim render index.ps -o index.mp4
+% The lines of the collection file are real, shortened: the psanim 0.3.0 skill.
+
+[ /title 4.5  [0.5 /dissolve]  /folder 9  [0.5 /dissolve]  /read 13  [0.5 /dissolve]
+  /file 13  [0.5 /dissolve]  /swap 17  [0.5 /dissolve]  /end 9 ] storyboard
+<< /Size [1280 720] /Duration storylength /FPS 30 /Title (Index your own)
+   /Description (From a folder of skills or documents to something an agent can search.) >> animation
+(look.ps) run
+
+/beat-title {
+  ground
+  gsave 90 200 moveto 330 60 560 290 760 190 curveto 900 120 1010 130 1130 210 curveto
+    0.3 3.0 /cubic-inout tween trail grestore
+  2.8 /pop { /accent ink 1150 216 17 disc } enters
+  /title 88 face /fg ink 90 430 moveto
+  0.2 { (Index your own) /words 0.12 /mask-up kinetic } after
+  1.2 /fade { /body 34 face /muted ink 96 366 moveto (From a folder to something an agent can search) show } enters
+} def
+
+% ------------------------------------------------------------ a folder
+/tree [ [0 (my-skills/)] [1 (watercolour/)] [2 (SKILL.md)] [2 (references/washes.md)]
+        [1 (sheet-music/)] [2 (SKILL.md)] ] def
+/beat-folder {
+  ground (Start with a folder) head
+  tree 0.28 { /i exch def /it exch def
+    0.4 { [/slide-right 0.4] {
+      /mono 31 face it 1 get (SKILL.md) eq { /accent2 } { /fg } ifelse ink
+      120 it 0 get 62 mul add 540 i 58 mul sub moveto it 1 get show } entering } after
+  } cascade
+  3.4 /fade { /body 29 face /muted ink 720 424 moveto (a folder with a SKILL.md) show 720 386 moveto (is one skill, with its files) show
+    /accent2 ink 2.5 setlinewidth 708 414 moveto 440 432 lineto stroke } enters
+  [ [0.5 4.2 (Skills, or any folder of Markdown documents.)]
+    [4.5 8.8 (Keep one subject per collection, and leave copies out.)] ] say
+} def
+
+% ------------------------------------------------------------ reading
+/parts [ [ 110 426 360 126 ] [ 110 292 360 126 ] [ 110 158 360 126 ] ] def
+/cards [ [ 700 450 450 100 ] [ 700 320 450 100 ] [ 700 190 450 100 ] ] def
+/heads [ (Loading a brush) (Wet on wet) (Letting it dry) ] def
+/beat-read {
+  ground (The importer cuts it into passages) head
+  0 1 2 { /i exch def
+    /w 3.6 i 0.6 mul add dup 0.9 add /cubic-inout tween def
+    /b w parts i get cards i get between def
+    0.4 /fade {
+      /surface ink b 5 roundpath fill /line ink 1.5 setlinewidth b 5 roundpath stroke
+      /accent ink b 0 get 1 w sub 0 mul add b 1 get 7 b 3 get rectfill
+      /title 27 face /fg ink b 0 get 24 add b 1 get b 3 get add 36 sub moveto heads i get show
+      /line ink 0 1 1 { /l exch def b 0 get 24 add b 1 get b 3 get add 60 sub l 16 mul sub b 2 get 60 sub l 60 mul sub 6 rectfill } for
+    } enters
+  } for
+  0.8 /fade { /mono 23 face /muted ink 110 566 moveto now 3.6 lt { (SKILL.md) show } if } enters
+  7.4 /pop { /accent2 ink 4 setlinewidth [ 110 300 440 110 ] 10 roundpath stroke
+    /title 31 face /accent2 ink 330 364 moveto (Read, never run) showcenter
+    /body 23 face /muted ink 330 328 moveto (no script, no hook, no network) showcenter } enters
+  [ [0.5 3.4 (A whole file is too long to compare with a request.)]
+    [3.7 7.1 (Sections become passages, each with its file and line numbers.)]
+    [7.4 12.7 (What you import is treated as text, never as a program.)] ] say
+} def
+
+% ------------------------------------------------------------ the collection file
+/src ({"type": "collection", "id": "psanim", "source": ...}\n{"type": "resource", "id": "skill/psanim", "kind": "skill"}\n{"type": "record", "role": "section",\n   "title": "animation as a PostScript program",\n   "text": "A movie is one .ps file: a declaration, ..."}\n) /json codetokens def
+/panel [ 100 240 1080 330 ] def
+/beat-file {
+  ground (The result is one readable file) head
+  src panel << /Title (psanim.jsonl) /Size 27 /Reveal 0.4 3.6 ramp
+    /Focus now 6.4 lt { [1] } { [2 3 4] } ifelse
+    /FocusAmount [ 0 0 4.2 0 4.6 1 6.2 1 6.4 0 6.8 1 8.8 1 9.2 0 ] keyframes >> codeblock
+  4.4 6.3 /fade /fade { /body 27 face /accent2 ink 1180 196 moveto (what a hit points to) showright } onstage
+  6.6 8.9 /fade /fade { /body 27 face /accent2 ink 1180 196 moveto (what a request is compared with) showright } onstage
+  [ [0.5 4.0 (One line for each thing. Look at it before you use it.)]
+    [4.3 8.8 (Resources are what you find. Records are how you find them.)]
+    [9.1 12.7 (Any program can write this file: for fonts, notes or a database.)] ] say
+} def
+
+% ------------------------------------------------------------ the swap
+/old [ 700 330 210 200 ] def /new [ 330 330 210 200 ] def /agt [ 1000 380 190 100 ] def
+/cyl { % (label) box u role cyl
+  4 dict begin /r exch def /u exch def /b exch def /s exch def
+  gsave b boxpath clip /surface ink b 0 get b 1 get b 2 get b 3 get rectfill
+    r ink 0.25 setalpha b 0 get b 1 get b 2 get b 3 get u mul rectfill grestore
+  r ink 3 setlinewidth b boxpath stroke
+  /title 29 face /fg ink s b /c showin end } def
+/beat-swap {
+  ground (Built whole, then swapped in) head
+  /away 9.2 10.0 /cubic-in tween def
+  /mv 9.6 10.6 /cubic-inout tween def
+  away 1 lt { 0.4 /fade { gsave 1 away sub setalpha (old catalog) old 0 away 260 mul sub 0 exch shifted 1 /muted cyl grestore } enters } if
+  0.8 /pop { (agent) agt /surface node } enters
+  1.2 { [ 1000 420 0 20 ] [ 910 420 0 20 ] << /Route /straight /Draw 0 0.5 ramp /Width 2.5 >> edge } after
+  2.6 { [/pop 0.5] { mv 0.5 lt { (new catalog) } { (catalog) } ifelse mv new old between 0.6 5.4 ramp /accent cyl } entering } after
+  2.2 { now 3.6 lt { 0 1 5 { /k exch def
+      /q now k 0.6 mul sub 0.9 div def q 0 gt q 1 lt and {
+        /accent2 ink q [ 90 420 60 20 ] [ 330 420 60 20 ] between boxpath fill } if } for } if } after
+  2.4 /fade { now 5 lt { /mono 23 face /accent2 ink 90 470 moveto (passages) show } if } enters
+  11.2 /fade { /title 27 face /accent2 ink 100 280 moveto (If it fails halfway) show
+     /body 26 face /fg ink 100 240 moveto (the unfinished one is thrown away, and the old catalog stays.) show } enters
+  [ [0.5 2.2 (The agent keeps using the old catalog.)]
+    [2.5 8.6 (The import builds a complete new one beside it. The model turns passages into points.)]
+    [9.0 11.8 (Only a finished one takes its place.)]
+    [12.1 16.7 (A search never sees half an update.)] ]
+  capbox << /Size 29 /Plate false >> captions
+} def
+
+% ------------------------------------------------------------ the commands
+/cmds ($ nosewise-import skills my-skills --id my-skills -o my.jsonl\n$ nosewise import my.jsonl\n$ nosewise search "soft edges in watercolour"\n) /plain codetokens def
+/beat-end {
+  ground (Three commands) head
+  cmds [ 100 380 1080 160 ] << /Size 26 /Reveal 0.3 4.2 ramp >> codeblock
+  4.6 /fade { /body 29 face /fg ink 100 306 moveto (Documents instead of skills? Use) show
+     /mono 27 face /accent ink ( nosewise-import markdown) show } enters
+  5.6 /fade { /body 26 face /muted ink 100 252 moveto (Your agent sees the new collection in its next search.) show } enters
+} def
+
+/scene {
+  /title { beat-title } inbeat  /folder { beat-folder } inbeat  /read { beat-read } inbeat
+  /file { beat-file } inbeat  /swap { beat-swap } inbeat  /end { beat-end } inbeat
+  progress-bar
+} def

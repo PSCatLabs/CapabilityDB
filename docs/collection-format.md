@@ -32,7 +32,7 @@ A collection is a UTF-8 file with one JSON object per line. The first line is th
 
 ## Writing good records
 
-Only records are searched. The title and text are embedded together, and the model reads about 512 tokens, so split long files by heading. Put exact identifiers in `names`. Say only what the source says.
+Only records are searched. The title and text are embedded together, and the model reads about 512 tokens, so split long files by heading. Put exact identifiers in `names`. Say only what the source says. [`fonts.jsonl`](../examples/collections/fonts.jsonl) is a small collection written by hand.
 
 ## Importers
 

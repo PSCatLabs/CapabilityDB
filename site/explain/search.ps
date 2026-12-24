@@ -1,0 +1,196 @@
+%!PS
+% Inside one search. A film for the website: psanim render search.ps -o search.mp4
+% The map and the letters A to E are drawings of the idea. The query, the passage, the other
+% wordings, the rarity of the words (BM25) and the results are real: PSCat 0.8.0 collection.
+
+[ /title 5  [0.5 /dissolve]  /ask 11  [0.5 /dissolve]  /meaning 14  [0.5 /dissolve]
+  /words 11.5  [0.5 /dissolve]  /fuse 17  [0.5 /dissolve]  /answer 13  [0.5 /dissolve]  /recap 8 ] storyboard
+<< /Size [1280 720] /Duration storylength /FPS 30 /Title (Inside one search)
+   /Description (How Nosewise answers one request: other wordings, meaning, words, rank fusion, evidence.)
+>> animation
+(look.ps) run
+
+/query (paint calm water with reflections) def
+/more [ (still lake mirror surface) (ripples and glints on water) ] def
+
+% ------------------------------------------------------------ title
+/beat-title {
+  ground
+  gsave 90 150 moveto 330 330 470 60 660 180 curveto 830 290 960 330 1130 210 curveto
+    0.4 3.4 /cubic-inout tween trail grestore
+  3.1 /pop { /accent ink 1150 200 17 disc } enters
+  /title 84 face /fg ink 90 430 moveto
+  0.2 { (Inside one search) /words 0.12 /mask-up kinetic } after
+  1.3 /fade { /body 32 face /muted ink 94 370 moveto (From a request in plain words to the lines that answer it) show } enters
+} def
+
+% ------------------------------------------------------------ the request
+/qbox [ 190 440 900 84 ] def
+/mbox [ [ 190 290 435 70 ] [ 655 290 435 70 ] ] def
+/beat-ask {
+  ground (The agent asks in plain words) head
+  0.6 /rise {
+    /surface ink qbox 42 roundpath fill /accent ink 3 setlinewidth qbox 42 roundpath stroke
+  } enters
+  1 { /body 36 face /fg ink qbox 0 get 44 add qbox 1 get 30 add moveto query 0 1.8 ramp typewrite } after
+  0 1 1 { /i exch def
+    4.6 i 0.5 mul add /pop { more i get mbox i get /accent2 chip } enters
+    4.9 i 0.5 mul add { qbox mbox i get [/s /n] pop
+      << /Route /straight /Draw 0 0.6 /cubic-inout tween /Role /accent2 /Width 2.5 >> edge } after
+  } for
+  [ [0.8 4.2 (No keywords to guess, no folder to know.)]
+    [4.5 7.6 (It adds the same request in other words.)]
+    [7.9 10.8 (A small local model cannot do that part. The agent can.)] ] say
+} def
+
+% ------------------------------------------------------------ meaning
+/map [ 90 140 1100 440 ] def
+/centres [ [470 390] [840 430] [280 230] [960 230] [640 200] ] def
+/names [ (water, lakes) (charts) (fonts) (parsing) (charcoal) ] def
+/npts 90 def
+/spot {   % i spot x y : where passage i lies
+  4 dict begin /k exch def
+  centres k 5 mod get aload pop /cy exch def /cx exch def
+  k 7 mul hash01 360 mul k 13 mul 3 add hash01 sqrt 105 mul
+  2 copy exch cos mul cx add 3 1 roll exch sin mul 0.72 mul cy add
+  end
+} def
+/qx 458 def /qy 398 def
+/near [ 0 1 npts 1 sub { /k exch def k spot qy sub dup mul exch qx sub dup mul add sqrt 46 le { k } if } for ] def
+/beat-meaning {
+  ground (Similar meanings lie close together) head
+  0 1 npts 1 sub { /i exch def
+    0.6 i 0.014 mul add /pop { /muted ink i spot 5.5 disc } enters
+  } for
+  /body 23 face /muted ink
+  0 1 4 { /i exch def
+    2.2 i 0.12 mul add /fade { centres i get aload pop 104 add moveto names i get showcenter } enters
+  } for
+  5.0 { % the request lands
+    /accent2 ink 3 setlinewidth
+    newpath qx qy 0 1.2 /cubic-out tween 50 mul 0 360 arc stroke
+    gsave /accent2 ink 0.10 setalpha newpath qx qy 0 1.2 /cubic-out tween 50 mul 0 360 arc fill grestore
+    near { /i exch def /accent ink i spot 0.9 1.4 /back-out tween 3 mul 5.5 add disc } forall
+  } after
+  4.4 /drop { /accent2 ink qx qy 11 disc } enters
+  5.2 /fade { /body 25 face /accent2 ink 555 480 moveto (the request) show
+     2 setlinewidth 549 484 moveto qx 12 add qy 12 add lineto stroke } enters
+  [ [0.6 4.2 (A model on your disk turns every passage into a point.)]
+    [4.5 8.6 (The request becomes a point too.)]
+    [8.9 13.7 (Its nearest neighbours are the first list. This is a flat sketch: the real map has 384 dimensions.)] ]
+  capbox << /Size 27 /Plate false >> captions
+} def
+
+% ------------------------------------------------------------ words
+/psg [ 130 236 1020 226 ] def
+% gallery/alpine_lake.ps of PSCat 0.8.0, lines 45 to 48, CC0-1.0
+/ptext [ (and cut with glints. The snow goes in well toward the) (water\'s colour, as a reflection is darker than what it) (mirrors, and ripples in the reflected range\'s colour) ] def
+/hits [ [0 (glints)] [1 (water)] [2 (ripples)] ] def
+/beat-words {
+  ground (The words count as well) head
+  0.3 /fade { more 1 get [ 130 498 435 60 ] /accent2 chip } enters
+  0.7 /rise { /surface ink psg 10 roundpath fill /line ink 1.5 setlinewidth psg 10 roundpath stroke } enters
+  1.0 /fade {
+    /serif 38 face
+    0 1 2 { /i exch def
+      /x 170 def /y 398 i 62 mul sub def
+      x y moveto
+      0 1 2 { /j exch def
+        hits j get 0 get i eq {
+          /accent3 ink ptext i get hits j get 1 get partbox
+          1.4 j 0.5 mul add dup 0.5 add ramp marker
+          x y moveto } if
+      } for
+      /fg ink ptext i get show
+    } for
+  } enters
+  5.2 /fade { /body 25 face /muted ink 130 178 moveto (rare words weigh more) show } enters
+  [ [(glints) 6.0] [(ripples) 5.4] [(water) 3.6] [(on) 0.9] ] 0.18 {
+    /i exch def /it exch def
+    5.5 { /k i 190 mul 420 add def
+      /accent3 ink k 164 it 1 get 0 0.6 /cubic-out tween mul 25 mul 9 rectfill
+      /body 23 face /fg ink k 184 moveto it 0 get show } after
+  } cascade
+  [ [0.6 4.8 (A second list ranks passages by the words they share with the request.)]
+    [5.1 11.2 (That finds names and rare terms that a small model does not know.)] ]
+  capbox << /Size 29 /Plate false >> captions
+} def
+
+% ------------------------------------------------------------ fusion
+/lm [ (A) (B) (C) (D) ] def  /lw [ (C) (A) (E) ] def
+/lf [ (A) (C) (B) (D) (E) ] def
+/rankof { % name list rankof r (or -1)
+  2 dict begin /l exch def /n exch def -1 0 1 l length 1 sub { dup l exch get n eq { exch } if pop } for end } def
+/share { % rank weight share: width of a bar
+  exch dup 0 lt { pop pop 0 } { 61 add div 9200 mul } ifelse } def
+/tile { % (A) box role tile
+  3 dict begin /r exch def /b exch def /s exch def
+  /surface ink b 6 roundpath fill r ink 2 setlinewidth b 6 roundpath stroke
+  /title 28 face /fg ink s b /c showin end } def
+/beat-fuse {
+  ground (Two lists become one) head
+  /title 27 face
+  0.5 /fade { /accent ink 90 548 moveto (by meaning) show } enters
+  0.9 /fade { /accent2 ink 290 548 moveto (by words) show } enters
+  0 1 3 { /i exch def 0.6 i 0.15 mul add /rise { lm i get [ 90 480 i 72 mul sub 150 56 ] /accent tile } enters } for
+  0 1 2 { /i exch def 1.0 i 0.15 mul add /rise { lw i get [ 290 480 i 72 mul sub 150 56 ] /accent2 tile } enters } for
+  4.6 /fade { /title 27 face /fg ink 560 548 moveto (together) show } enters
+  0 1 4 { /i exch def /nm lf i get def /y 480 i 72 mul sub def
+    /a nm lm rankof 1 share def /b nm lw rankof 0.5 share def
+    4.8 i 0.25 mul add { [/rise 0.5] { nm [ 560 y 80 56 ] /fg tile } entering
+      /accent ink 664 y 14 add a 0.3 0.9 /cubic-out tween mul 28 rectfill
+    } after
+    8.6 i 0.2 mul add { /accent2 ink 664 a add y 14 add b 0 0.6 /cubic-out tween mul 28 rectfill } after
+  } for
+  12.6 /fade { /body 24 face /muted ink 664 142 moveto (one length for each place in a list) show } enters
+  [ [0.6 4.4 (The scores of the two lists cannot be compared. The places can.)]
+    [4.7 8.3 (A good place in a list earns a longer bar.)]
+    [8.5 12.3 (Words weigh half as much as meaning, and so do the other wordings.)]
+    [12.6 16.8 (What both lists agree on rises. An exact name always comes first.)] ]
+  capbox << /Size 29 /Plate false >> captions
+} def
+
+% ------------------------------------------------------------ the answer
+/found [ [(Alpine Lake) (example)] [(psart) (skill)] [(Evening Stream) (example)] [(paintkit) (library)] ] def
+/beat-answer {
+  ground (You get sources, with the place to read) head
+  0 1 3 { /i exch def
+    0.5 i 0.22 mul add /slide-right { found i get aload pop [ 90 500 i 92 mul sub 440 72 ] i 0 eq { /accent2 } { /accent } ifelse card } enters
+  } for
+  3.4 { [ 530 500 0 72 ] [ 640 330 550 242 ] << /Route /straight /Draw 0 0.5 /cubic-inout tween /Role /accent2 /Width 2.5 >> edge } after
+  3.8 /pop { /surface ink [ 640 330 550 242 ] 10 roundpath fill /accent2 ink 2 setlinewidth [ 640 330 550 242 ] 10 roundpath stroke
+     /mono 22 face /accent2 ink 670 530 moveto (gallery/alpine_lake.ps) show
+     /mono 22 face /muted ink 670 498 moveto (lines 36-52) show
+     /serif 28 face /fg ink
+     670 446 moveto (cut with glints. The snow goes) show
+     670 410 moveto (in well toward the water) show
+     /body 21 face /muted ink 670 356 moveto (licence CC0-1.0, needs pscat 0.6.0 or later) show } enters
+  8.2 /rise { (get_content) [ 640 214 550 72 ] << /Fill /accent /Ink /bg /Size 30 /Font /mono >> node } enters
+  [ [0.6 3.4 (One line per source, not ten passages from the same file.)]
+    [3.7 7.9 (Each shows why it was found: file, lines, licence, needs.)]
+    [8.2 12.7 (Then the agent reads only those lines.)] ] say
+} def
+
+% ------------------------------------------------------------ recap
+/beat-recap {
+  ground
+  /title 50 face /fg ink 90 580 moveto (In short) show
+  [ (Ask in plain words, and in other words.) (Rank by meaning and by words, join the places.)
+    (Return sources with evidence, not a verdict.) ] 0.7 {
+    /i exch def /l exch def
+    [/rise 0.5] { [/accent /accent3 /accent2] i get ink 108 471 i 90 mul sub 12 disc
+      /body 35 face /fg ink 146 459 i 90 mul sub moveto l show } entering
+  } cascade
+  3.4 /fade { /body 27 face /muted ink 146 160 moveto (There is always a nearest result. The agent judges whether it fits.) show } enters
+} def
+
+/scene {
+  /title { beat-title } inbeat
+  /ask { beat-ask } inbeat
+  /meaning { beat-meaning } inbeat
+  /words { beat-words } inbeat
+  /fuse { beat-fuse } inbeat
+  /answer { beat-answer } inbeat
+  /recap { beat-recap } inbeat
+  progress-bar
+} def
