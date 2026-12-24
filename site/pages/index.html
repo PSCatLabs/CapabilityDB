@@ -1,0 +1,46 @@
+title: Overview
+description: A local search tool for AI agents, served over MCP. What it is, and what works today.
+---
+<div class="open wide">
+<div>
+<h1>Semantic search for agents, on your own machine</h1>
+<p class="lede">An agent cannot hold every skill, library and document in its context. With {{name}} it asks in plain
+words, sees where the answer is, and reads only those lines.</p>
+<p>You choose what can be found: import a folder of documents, skills or libraries as a <em>collection</em>. An agent gets
+three read-only tools over MCP, the protocol that agent programs use for tools. A small model on your disk compares meanings,
+so searching needs no network.</p>
+<p>The first use is Paintkit: finding the right painting skill, library or example for
+<a href="https://github.com/PSCatLabs/pscat">PSCat</a>, a PostScript interpreter. The search itself knows nothing about
+painting.</p>
+<p class="go"><a href="start.html">Build it and try it</a>, or <a href="answers.html">read more answers</a>, including bad ones.</p>
+</div>
+{{answer|water|3}}
+</div>
+{{band|alpine_lake|What result 3 paints, drawn with PSCat 0.8.0 and cut to a strip.}}
+
+<section>
+<h2 id="state">What works, and what does not exist yet</h2>
+<aside class="note"><p>Sources: {{src|README.md}} and {{src|docs/usage.md}}. Sources stand in notes like
+this one.</p></aside>
+<p>Nothing is released. You build it from source, and names and file formats can still change.</p>
+<dl class="facts">
+<dt>{{status|works}}</dt><dd>Importing Markdown, Agent Skills and PSCat. Searching from the command line and from an agent.
+Making and installing packages of PSCat libraries, from a registry that you host yourself.</dd>
+<dt>{{status|hand}}</dt><dd>Going from a search result to an installed package or an active skill. Search installs nothing
+and runs nothing.</dd>
+<dt>{{status|planned}}</dt><dd>Portable catalog snapshots with atomic updates. See the <a href="limits.html#roadmap">roadmap</a>.</dd>
+<dt>{{status|idea}}</dt><dd>A public registry, a hosted store, and feeds over Speakeasy. None of these exists.</dd>
+</dl>
+</section>
+
+<section>
+<h2 id="know">Three things to know first</h2>
+<ul>
+<li><strong>It never says “no match”.</strong> There is always a nearest result, also for a question about
+<a href="answers.html#nothing">sourdough</a>. The agent has to read the evidence.</li>
+<li><strong>Plain tasks and exact names work well. Oblique wording often fails.</strong> The
+<a href="measured.html#quality">measurements</a> show both.</li>
+<li><strong>What it returns is text by other people.</strong> It is data, not instructions, and nobody has checked that
+it is safe.</li>
+</ul>
+</section>

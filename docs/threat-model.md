@@ -1,6 +1,6 @@
 # Threat model
 
-What can go wrong between an agent's question and code running on a user's machine, and what stops it. Written 2026-12-23, and kept up to date as parts land. There is no package layer yet.
+What can go wrong between an agent's question and code running on a user's machine, and what stops it. Written 2026-12-23, and kept up to date as parts land.
 
 Every check has one state:
 

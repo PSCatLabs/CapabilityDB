@@ -1,0 +1,53 @@
+title: Limits and plans
+description: Trade-offs that were chosen, the roadmap, and where Speakeasy, Agora and a hosted store could fit.
+---
+<h1>What was given up, and what may come</h1>
+
+<section>
+<h2 id="tradeoffs">Trade-offs</h2>
+<aside class="note"><p>Reasons: the records in {{src|docs/adr}}, and for the last two the {{src|docs/threat-model.md|threat model}}.</p></aside>
+<dl class="facts">
+<dt>A small local model</dt><dd>Queries stay on your machine and take milliseconds. It understands distant wording less
+well. Trying a larger one is on the list ({{issue|26}}).</dd>
+<dt>Always an answer</dt><dd>No fixed cut-off separates good from bad scores, so there is none. The agent must judge.</dd>
+<dt>A new file for each import</dt><dd>Readers never wait and never see half an update. Each import writes the whole
+catalog again, but embeds only what changed.</dd>
+<dt>An exact scan</dt><dd>There is no vector index to build or tune. Search time grows with the catalog: in an early
+test, {{q|docs/adr/0003-catalog-lifecycle.md|31 ms p50 at 100,000 vectors}}.</dd>
+<dt>DuckDB</dt><dd>One file and ordinary SQL. The first build takes minutes and needs a C++ compiler.</dd>
+<dt>No archives</dt><dd>There is nothing to unpack and so no archive tricks. Installing asks for each file separately.</dd>
+<dt>One version of a package</dt><dd>PostScript libraries share one table of names, so two versions would clash. Packages
+that disagree cannot be installed together.</dd>
+<dt>Hashes, not signatures</dt><dd>Changed files are found. A dishonest publisher or registry is not.</dd>
+<dt>No isolation</dt><dd>The tool runs nothing itself, and it does not protect you from what you run.</dd>
+</dl>
+</section>
+
+<section>
+<h2 id="roadmap">Roadmap</h2>
+<aside class="note"><p>Milestones: {{src|README.md}}. Work is tracked in
+<a href="https://github.com/PSCatLabs/{{name}}/issues">the issues</a>.</p></aside>
+{{table|README.md|Status|Milestones, in order}}
+<p>M1 and M2 can be used from source today, with issues still open. M3 is under way, and this site is part of
+it. Nothing of M4 or M5 is built, and there are no dates.</p>
+</section>
+
+<section>
+<h2 id="ideas">Where other projects could fit {{status|idea}}</h2>
+<aside class="note"><p>Read from the projects' own repositories on 2026-12-23, not run:
+{{src|docs/audit/process-and-ecosystem.md|audit, section 4}}.</p></aside>
+<p>These are possibilities. None is agreed with anyone or started.</p>
+<h3 id="speakeasy">Speakeasy: updates that arrive by themselves</h3>
+<p><a href="https://github.com/jeromebanks/speakeasy">Speakeasy</a> is a design for signed feeds between machines, with a
+prototype on a branch. A feed carries a folder and proves who published it. A catalog snapshot could be such a folder, and
+subscribers would get new versions without a central server. A feed keeps only its latest versions, so it could not replace a
+registry, where old releases must stay.</p>
+<h3 id="agora">Agora: finding things for its registry</h3>
+<p><a href="https://github.com/PSCatLabs/Agora">Agora</a> is a set of design documents for applications that share
+services. It proposes a registry with steps for checking and approving software, and has no search in it. This tool could
+be that search. Agora has no code yet, so there is nothing to connect to.</p>
+<h3 id="store">A hosted store: one catalog for many</h3>
+<p>A registry is already a folder of static files, so anyone can put one on a web server. A store would add a shared
+catalog, names that belong to someone ({{issue|21}}) and pictures to browse. It would also see every query, which the
+local tool avoids. The local tool should keep working without it.</p>
+</section>

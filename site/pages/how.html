@@ -1,0 +1,51 @@
+title: How it works
+description: Diagrams of discovery, registry and distribution, of a package from search to run, and of local and hosted use.
+---
+<h1>Finding, listing and fetching are separate jobs</h1>
+<p class="lede">Finding something never installs it. Installing never runs it. Each step needs its own decision.</p>
+
+<section>
+<h2 id="jobs">Discovery, registry, distribution</h2>
+<aside class="note"><p>Sources: {{src|docs/threat-model.md}}, {{src|docs/adr/0006-package-layer.md|decision 0006}} and
+{{src|docs/adr/0007-package-format.md|decision 0007}}.</p></aside>
+<p>These three are easy to confuse. Search does not need the other two: a catalog of company documents has no packages
+at all.</p>
+{{diagram|jobs}}
+</section>
+
+<section>
+<h2 id="life">A package, from search to run</h2>
+<aside class="note"><p>The steps with their real output: <a href="packages.html">Packages</a>.</p></aside>
+<p>The two rows are not connected by code. The example packages are not in a catalog either: you would have to import
+them as a collection first.</p>
+{{diagram|life}}
+</section>
+
+<section>
+<h2 id="inside">Inside a search</h2>
+<aside class="note"><p>Sources: {{src|docs/adr/0002-embeddings.md|decision 0002}},
+{{src|docs/adr/0003-catalog-lifecycle.md|0003}} and {{src|docs/adr/0005-ranking.md|0005}}.</p></aside>
+<ol>
+<li><strong>Passages, not files.</strong> The importer cuts each source into short records: a section of a guide, or one
+procedure of a library.</li>
+<li><strong>Two orders.</strong> Resources are ranked once by meaning, with vectors from the local model
+<code>bge-small-en-v1.5</code>, and once by words, with BM25. The two orders are combined by rank. Words count half as
+much as meaning.</li>
+<li><strong>Names win.</strong> If the query is exactly an id, a title or a name, that resource comes first.</li>
+<li><strong>Grouped by resource.</strong> You get libraries and guides, each with up to three passages as evidence, not
+ten passages of the same library.</li>
+<li><strong>Versions.</strong> Tell it which runtime you have, and it leaves out what is known not to work, and says how
+many it left out.</li>
+</ol>
+<p>The catalog is one DuckDB file. An import builds a complete new file and then swaps it in, so a search never sees half
+an update.</p>
+</section>
+
+<section>
+<h2 id="where">On your machine now, hosted perhaps later</h2>
+<aside class="note"><p>Your agent's own provider sees its queries and our answers, today as well. A local tool cannot
+change that ({{src|docs/threat-model.md|threat model}}).</p></aside>
+{{diagram|hosting}}
+<p>A hosted store would save each user the import and the model. It would also need accounts, limits, and proof of who
+published what. None of that is designed.</p>
+</section>

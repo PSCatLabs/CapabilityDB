@@ -8,4 +8,4 @@
 - Libraries built into pscat are provided by the runtime, not installed.
 - Released pscat only: 0.7.1 or later, tested on 0.8.0.
 
-**Open.** The best resolver crate, `pubgrub`, is MPL-2.0; the owner decides.
+The resolver is decided in [ADR 0007](0007-package-format.md).

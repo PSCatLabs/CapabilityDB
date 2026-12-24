@@ -23,6 +23,7 @@ The [package manager](docs/packages.md) for PSCat libraries works too, but there
 is no public registry. Nothing is released yet, and formats and names can still
 change.
 Work is tracked in the [issues](https://github.com/PSCatLabs/CapabilityDB/issues).
+See also the [architecture](docs/architecture.md) and the [website](site/README.md), which you can build.
 
 | Milestone | Scope |
 |---|---|

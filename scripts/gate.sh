@@ -6,6 +6,7 @@ cargo fmt --all --check
 cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --locked
 python3 -I eval/check.py
+python3 -I site/build.py --check
 # The core must stay generic (ADR 0001).
 if grep -rniE 'pscat|postscript|paintkit' crates/capdb-core/src crates/capdb-store/src crates/capdb-embed/src crates/capdb/src crates/capdb-pkg; then
     echo "source-specific name in a generic crate" >&2

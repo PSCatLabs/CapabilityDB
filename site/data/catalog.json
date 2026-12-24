@@ -1,0 +1,1042 @@
+{
+ "collections": [
+  {
+   "id": "pscat",
+   "title": "PSCat libraries, skills and gallery",
+   "url": "https://github.com/PSCatLabs/pscat",
+   "revision": "a684c21a4d44d6e4f0463cb53ebbe90b2bc40989",
+   "records": 1005,
+   "stored_bytes": 2985374,
+   "resources": [
+    {
+     "id": "builtin/font",
+     "kind": "postscript-library",
+     "title": "Built-in fonts",
+     "summary": "The 68 fonts that pscat has without loading a library: AvantGarde, AvantGarde-Book…",
+     "license": null
+    },
+    {
+     "id": "builtin/operator",
+     "kind": "postscript-library",
+     "title": "Built-in operators",
+     "summary": "The 29 operators that pscat has without loading a library: .appendovals, .sameclip…",
+     "license": null
+    },
+    {
+     "id": "example/alpine_lake",
+     "kind": "example",
+     "title": "Alpine Lake",
+     "summary": "A snow-capped range over a still lake, painted wet-on-wet from paintkit's brushes alone.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/alpine_trail",
+     "kind": "example",
+     "title": "Piz Calderan",
+     "summary": "The hybrid turned round: pscat drew the layout, an image model made it a photograph, and pscat laid the exact layer back on at the same coordinates.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/basin_and_range",
+     "kind": "example",
+     "title": "Basin and Range",
+     "summary": "A shaded-relief map of a country that does not exist, every pixel computed from pscat's native noise.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/blueprint_rose",
+     "kind": "example",
+     "title": "Blueprint of a Rose",
+     "summary": "Cathedral Rose, unmodified, redrawn as an engineer's blueprint lying on a drafting table.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/cathedral_rose",
+     "kind": "example",
+     "title": "Cathedral Rose",
+     "summary": "A Maurer rose: straight chords walking a six-petal curve in 71 and 97 degree strides.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/chalkboard_lecture",
+     "kind": "example",
+     "title": "Lecture 14",
+     "summary": "A chalkboard as the professor left it: Euler's formula derived step by step from the Taylor series, braced, starred and boxed in yellow.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/compositors_proof",
+     "kind": "example",
+     "title": "The Compositor's Proof",
+     "summary": "A printer's proof sheet showing artkit's paragraph flow: a round medallion, a justified block, two columns.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/crayon_drawing",
+     "kind": "example",
+     "title": "My Family and Our House",
+     "summary": "A six-year-old's crayon drawing on printer paper: a house, a family of stick figures and an oversized sun.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/dreaming_network",
+     "kind": "example",
+     "title": "Dreaming Network",
+     "summary": "A random neural network evaluated at every pixel: model inference in PostScript.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/drychalk_specimen",
+     "kind": "example",
+     "title": "drychalk.ps",
+     "summary": "Chalk on a board: strokes that land heavy, tire and lift thin, dust beside them, side-of-chalk underlines, soft coloured chalk, and boards dressed with erased writing and eraser swipes.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/drycharcoal_specimen",
+     "kind": "example",
+     "title": "drycharcoal.ps",
+     "summary": "Charcoal on drykit: vine, compressed and pencil grades, value scales by hatching and by smudging, a hatched sphere, stump smudge, kneaded and hard-eraser lifts, and construction lines under a drawing.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/drycrayon_specimen",
+     "kind": "example",
+     "title": "drycrayon.ps",
+     "summary": "Wax crayon on paper: the 16-crayon box at three pressures, coverage building with each pass, a new point against a worn flat, one colour laid over another, and scribble fills that go past the lines.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/drykit_specimen",
+     "kind": "example",
+     "title": "drykit.ps",
+     "summary": "A dry stick across a toothed surface: chalk on slate and green board, charcoal on newsprint and drawing paper, crayon on construction paper, at three pressures and three tilts, with the gaps…",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/ember_tree",
+     "kind": "example",
+     "title": "Ember Tree",
+     "summary": "Recursive branching from a seeded random generator, a banded dusk sky and layered sun glow.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/evening_stream",
+     "kind": "example",
+     "title": "Evening Stream",
+     "summary": "An autumn evening: a stream comes out of the sunset glow, over a little fall, past a cabin with its lamp lit.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/family_tree",
+     "kind": "example",
+     "title": "Family Tree",
+     "summary": "Fourteen flowers bred from two drawing procedures, their code crossed and mutated as data.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/fern",
+     "kind": "example",
+     "title": "Fern, After Barnsley",
+     "summary": "The chaos game: 48,000 points over four affine maps, with no outline drawn.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/field_notes",
+     "kind": "example",
+     "title": "Field Notes",
+     "summary": "A marsh census set as a field journal: bar and line charts on one axis, a donut chart, handwritten labels.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/firefly_census",
+     "kind": "example",
+     "title": "Firefly Census",
+     "summary": "A meadow after dark in which every mark is placed by artkit's scatter, and none by hand.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/first_rain",
+     "kind": "example",
+     "title": "First Rain",
+     "summary": "A river valley in layered watercolour, palest and wettest first, each ridge darker and drier.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/flying_white_reeds",
+     "kind": "example",
+     "title": "Flying White: Reeds at Dusk",
+     "summary": "A wetland at dusk in dry brush: reeds that run dry toward their tips, a broken reflection, thin mist.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/four_readings",
+     "kind": "example",
+     "title": "One File, Four Readings",
+     "summary": "Another gallery piece run four times, never edited, through a lens, a whirlpool and a perspective.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/frost_mandala",
+     "kind": "example",
+     "title": "Frost Mandala",
+     "summary": "Six-fold circle recursion with an 11 degree twist per generation, over 1,555 circles.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/fugitive_pigments",
+     "kind": "example",
+     "title": "Fugitive Pigments",
+     "summary": "A poetry broadside: an original poem under a spray-stencilled title, illustrated entirely with paintkit brushes.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/golden_bloom",
+     "kind": "example",
+     "title": "Golden Bloom",
+     "summary": "Phyllotaxis: 1,300 florets at the golden angle, spaced like a sunflower.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/hortus",
+     "kind": "example",
+     "title": "Hortus Machinalis",
+     "summary": "A herbarium plate: three L-system plants grown by turtle, with blossoms stamped along each stem.",
+     "license": "CC0-1.0 AND (MIT OR Apache-2.0)"
+    },
+    {
+     "id": "example/hundred_lines",
+     "kind": "example",
+     "title": "Hundred Lines",
+     "summary": "A chalkboard on which the same sentence is handwritten nine times, and no two letters match.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/infinite_descent",
+     "kind": "example",
+     "title": "Infinite Descent",
+     "summary": "A hyperbolic tessellation: one heptagon reflected across its own edges, four generations deep.",
+     "license": "CC0-1.0 AND (MIT OR Apache-2.0)"
+    },
+    {
+     "id": "example/keepin_it_real",
+     "kind": "example",
+     "title": "Keepin' it Real",
+     "summary": "A recreated shirt front in two groovy faces, filled with GIMP-style plasma, over a typewriter punchline.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/lincoln_charcoal",
+     "kind": "example",
+     "title": "Study after Berger, 1864",
+     "summary": "An art student's charcoal portrait of Lincoln, drawn to the tones of an 1864 photograph.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/lodestone",
+     "kind": "example",
+     "title": "Lodestone",
+     "summary": "1,400 iron filings tracing a flow field around a rock, like the field lines of a magnet.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/mandelbulb",
+     "kind": "example",
+     "title": "Mandelbulb",
+     "summary": "The power-8 Mandelbulb, ray-marched by its distance estimate.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/menu_card",
+     "kind": "example",
+     "title": "The Lantern Pear",
+     "summary": "A café menu over a watercolour of pears: the painting from an image model, every dish, price and the QR code from pscat.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/mirror_garden",
+     "kind": "example",
+     "title": "Mirror Garden",
+     "summary": "A ray tracer in PostScript: chrome and glazed spheres on polished marble in late sun.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/mochi_denim_blue",
+     "kind": "example",
+     "title": "Mochi in Denim Blue",
+     "summary": "A portrait study of a Pomeranian in broad oil strokes against a scraped denim-blue canvas.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/mochi_in_oils",
+     "kind": "example",
+     "title": "Mochi in Oils",
+     "summary": "A photograph turned into a painting by a Kuwahara filter written in PostScript.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/nightfall_triptych",
+     "kind": "example",
+     "title": "Nightfall, Three Cuts",
+     "summary": "A moonlit ridge over water in three print styles at once: engraving, woodcut and linocut.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/out_of_register",
+     "kind": "example",
+     "title": "Out of Register",
+     "summary": "A three-plate risograph sunset, misregistered on purpose: every tone is a halftone dot.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/painters_city",
+     "kind": "example",
+     "title": "Painter's City",
+     "summary": "196 towers in true perspective, sorted far to near and painted in that order.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_broad_demo",
+     "kind": "example",
+     "title": "Paintkit — the broad flat brush",
+     "summary": "Specimen for paintkit's pkbroad (lib/paintkit.ps): the block-in tool.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_brushedge_demo",
+     "kind": "example",
+     "title": "Paintkit — brushed edges for filled masses",
+     "summary": "Specimen for pkbrushedge and pkfeather (lib/paintkit.ps, \"Brushed edges\"). A filled path has a ruled vector edge, and paint never does. pkbrushedge feathers it: short strokes of the mass's colour…",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_canvas_demo",
+     "kind": "example",
+     "title": "Paintkit — the canvas surface: pkcanvas and /Touch",
+     "summary": "Specimen for pkcanvas and the /Touch key (lib/paintkit.ps, design in docs/dev/design/CANVAS_SURFACE.md). Every other \"less paint\" control in paintkit models the tool, so it is private to one stroke…",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_dab_demo",
+     "kind": "example",
+     "title": "Paintkit — the foliage / dab brush",
+     "summary": "Specimen for paintkit's pkdab (lib/paintkit.ps): clustered irregular dabs of paint, for bushes, leafy masses and vegetation texture.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_demo",
+     "kind": "example",
+     "title": "Paintkit — pressure-sensitive ribbon strokes",
+     "summary": "Specimen for paintkit's pkribbon (lib/paintkit.ps): the reusable filled ribbon primitive later painterly brushes (issue #42+) build on.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_dry_demo",
+     "kind": "example",
+     "title": "Paintkit — dry-bristle brush with deterministic broken coverage",
+     "summary": "Specimen for paintkit's pkdry (lib/paintkit.ps): a bounded family of thin offset bristles scattered across the centerline, each broken into ink/no-ink runs by a seeded two-state Markov chain -- built…",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_fan_demo",
+     "kind": "example",
+     "title": "Paintkit — fan-brush strokes",
+     "summary": "Specimen for paintkit's pkfan (lib/paintkit.ps): a spread bundle of bristles that leaves a flattened ferrule and splays apart as the stroke travels.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_liner_demo",
+     "kind": "example",
+     "title": "Paintkit — the liner / detail brush",
+     "summary": "Specimen for paintkit's pkliner (lib/paintkit.ps): the fine-detail tool, the marks made last and over everything else.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_loading_demo",
+     "kind": "example",
+     "title": "Paintkit — loaded brushes: /Colors, /Light and the highlight and shadow hues",
+     "summary": "Specimen for the loaded-colour keys (lib/paintkit.ps, design in docs/dev/design/PAINT_LOADING.md). Every paintkit mark used to be one colour: whatever setrgbcolor had set, varied by /ColorJitter.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_massing_demo",
+     "kind": "example",
+     "title": "Paintkit — light-aware massing, a lit side on a scumbled region",
+     "summary": "Specimen for pkscumblein's /Light, /Reach and /Feather (lib/paintkit.ps, \"Brush motions\"). A scumbled mass painted in one load is flat: every circle is painted the same way, so the lit side had to be…",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_motion_demo",
+     "kind": "example",
+     "title": "Paintkit — brush motions",
+     "summary": "Specimen for paintkit's brush motions (lib/paintkit.ps): path builders for the named strokes of wet-on-wet painting. A brush preset takes a path; a motion makes one. Nothing here paints except the…",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_nib_demo",
+     "kind": "example",
+     "title": "Paintkit — angled-nib calligraphy brush",
+     "summary": "Specimen for paintkit's pknib (lib/paintkit.ps): a chisel/broad-edge calligraphic-nib preset built on pkribbon (issue #41). Row 1 shows the same curved path rendered at three different /Angle values…",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_oil_demo",
+     "kind": "example",
+     "title": "Paintkit — stylized oil-paint impasto",
+     "summary": "Specimen for paintkit's pkoil (lib/paintkit.ps): layered pressure ribbons and bristle ridges suggesting a loaded oil brush, with restrained highlight/shadow that reads as impasto thickness — built on…",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_pigment_demo",
+     "kind": "example",
+     "title": "Paintkit — a pigment palette that mixes like paint",
+     "summary": "Specimen for the pigment palette (lib/paintkit.ps, \"Pigments\"). artkit's mix3 is an RGB lerp: blue and yellow lerp to grey, white only lightens, a dark mix never goes rich.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_plane_demo",
+     "kind": "example",
+     "title": "Paintkit — palette-knife planes",
+     "summary": "Specimen for pktrowelplane (lib/paintkit.ps): fill the current path's area with overlapping palette-knife pulls so it reads as one flat facet that carries the blade's texture. pktrowel alone walks a…",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_spray_demo",
+     "kind": "example",
+     "title": "Paintkit — spray-paint deposition brush with seeded particle scatter",
+     "summary": "Specimen for paintkit's pkspray (lib/paintkit.ps): seeded opaque particles deposited around each sampled centerline stop, thinning outward under a radial falloff -- built on artkit's walkpath (issue…",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_trowel_demo",
+     "kind": "example",
+     "title": "Paintkit — trowel / palette-knife strokes",
+     "summary": "Specimen for paintkit's pktrowel (lib/paintkit.ps): a rigid flat blade dragging viscous paint. Unlike every other preset in the file this one is not built on pkribbon — a bristle brush offsets a band…",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_wash_demo",
+     "kind": "example",
+     "title": "Paintkit — watercolor washes, edge pooling and paper grain",
+     "summary": "Specimen for paintkit's pkwash/pkpaper (lib/paintkit.ps): translucent washes built on pscat's setalpha/setblendmode (issue #47's renderer extension, the architecture issue #46's spike selected -- see…",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_wet_bands_demo",
+     "kind": "example",
+     "title": "Paintkit -- a backdrop per band: pkwet /Box and /Bands",
+     "summary": "Specimen for pkwet's banded /Under (lib/paintkit.ps). pkwet grades each softening pass toward /Under, \"the colour already on the canvas there\".",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_wet_demo",
+     "kind": "example",
+     "title": "Paintkit — wet interaction for soft layered paint",
+     "summary": "Specimen for paintkit's pkwet (lib/paintkit.ps): the wet-on-wet softener. It takes a mark-drawing procedure and re-runs it, each pass displaced a little further and mixed a little further toward…",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_wet_pull_demo",
+     "kind": "example",
+     "title": "Paintkit — directional wet: pulled reflections, lifted mist, sweeps",
+     "summary": "Specimen for pkwet's directional mode (lib/paintkit.ps). Plain pkwet softens a mark by re-running it with each pass displaced a little further and mixed a little further toward /Under, scattered all…",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/paintkit_wet_under_demo",
+     "kind": "example",
+     "title": "Paintkit -- a backdrop that varies: pkwet /Under as a procedure",
+     "summary": "Specimen for pkwet's procedural /Under (lib/paintkit.ps). pkwet grades each softening pass toward /Under, \"the colour already on the canvas there\".",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/plum_branch",
+     "kind": "example",
+     "title": "Plum Branch in Ink",
+     "summary": "A sumi-e plum branch in which width is everything: each stroke narrows to a brush-lifted point.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/pscat_card",
+     "kind": "example",
+     "title": "The Program Card",
+     "summary": "A two-sided business card for pscat, ready to print, whose QR code is drawn by the same program as the type.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/recursive_peaks",
+     "kind": "example",
+     "title": "Recursive Peaks",
+     "summary": "A night mountain range built entirely from artkit's fractals: nested-triangle peaks, a carpet-pattern starfield and snowflake curves.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/released_memo",
+     "kind": "example",
+     "title": "Released in Part",
+     "summary": "A typed 1962 memo about two lost cans of aerial film, its marking ruled through, its names blacked out, stamped and photocopied twice for release decades later.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/ring_of_type",
+     "kind": "example",
+     "title": "Ring of Type",
+     "summary": "One sentence set glyph by glyph around eleven shrinking rings.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/ring_unrolled",
+     "kind": "example",
+     "title": "Ring of Type, Unrolled",
+     "summary": "Ring of Type, untouched, with every glyph read back through an inverse polar map.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/ripple_range",
+     "kind": "example",
+     "title": "Ripple Range",
+     "summary": "Two decaying ripples summed into a height field and drawn as a 3D surface.",
+     "license": "CC0-1.0 AND (MIT OR Apache-2.0)"
+    },
+    {
+     "id": "example/silk_waves",
+     "kind": "example",
+     "title": "Silk Waves",
+     "summary": "Sixty-six threads displaced by two interfering sine waves.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/sky_talk",
+     "kind": "example",
+     "title": "Why Is the Sky Blue?",
+     "summary": "A talk poster made in two layers: an image model painted the sky once, and pscat sets every exact thing on top.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/time_traveler_memo",
+     "kind": "example",
+     "title": "The Man from 2026",
+     "summary": "A TOP SECRET memorandum of 1962 that was never released: an interviewing officer's flat account of a man who says he came from 2026 and built his time machine by talking to another machine.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/varsity_backs",
+     "kind": "example",
+     "title": "Varsity Backs",
+     "summary": "Two team jerseys seen from behind, with arched names over large layered-outline numbers.",
+     "license": "CC0-1.0"
+    },
+    {
+     "id": "example/woven_labyrinth",
+     "kind": "example",
+     "title": "Woven Labyrinth",
+     "summary": "Truchet's 1704 two-triangle tile, randomly quarter-turned 256 times, chains into a flowing quilt.",
+     "license": "CC0-1.0 AND (MIT OR Apache-2.0)"
+    },
+    {
+     "id": "library/apparel",
+     "kind": "postscript-library",
+     "title": "apparel",
+     "summary": "two-sided (plus optional sleeve) apparel graphic template. Public names: apmain",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/artkit",
+     "kind": "postscript-library",
+     "title": "artkit",
+     "summary": "a toolkit for generative art in PostScript. Public names: advect, alongpath, axialsh, carnival, carpet, chance, ctext, ctextctr, curl2, dusk, edgefractal, edgepoly, ellipse, ellipsearc, ellipsearcn…",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/aspect",
+     "kind": "postscript-library",
+     "title": "aspect",
+     "summary": "Functional PostScript — explicit procedure advice. Public names: aop-after, aop-around, aop-before, aop-count, aop-trace, aop-wrap-def",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/dataviz",
+     "kind": "postscript-library",
+     "title": "dataviz",
+     "summary": "data-visualization chart library for pscat. Public names: DVFrame, setdvframe, dvmapy, dvcatx, dvbarw, dvbounds, dvsum, barchart, linechart, areachart, DVScatterFrame, setscatterframe, scatterchart…",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/drychalk",
+     "kind": "postscript-library",
+     "title": "drychalk",
+     "summary": "chalk on a board: the chalk preset and board dressing. Public names: dcboard, dcchalk, dcchalkcolor, dcleader, dctext",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/drycharcoal",
+     "kind": "postscript-library",
+     "title": "drycharcoal",
+     "summary": "charcoal on drykit: vine, compressed and pencil; hatching, smudging, lifting, construction lines. Public names: dhhatch, dhlift, dhsketch, dhsmudge, dhstroke",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/drycrayon",
+     "kind": "postscript-library",
+     "title": "drycrayon",
+     "summary": "wax crayon on paper, and a child's ways of drawing with it. Public names: dybox, dycolor, dycolors, dycrayon, dyfigure, dygrass, dyloop, dypaper, dyrays, dyscribble, dywobble",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/drykit",
+     "kind": "postscript-library",
+     "title": "drykit",
+     "summary": "dry media core: a stick drawn across a toothed surface. Public names: dkbatch, dkclip, dkstroke, dksurface",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/etching",
+     "kind": "postscript-library",
+     "title": "etching",
+     "summary": "photo-to-line-etching library. Public names: et-dims, et-draw",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/fillkit",
+     "kind": "postscript-library",
+     "title": "fillkit",
+     "summary": "GIMP-style fill algorithms (plasma, solid noise, clouds, gradient shapes). Public names: diffcloudsfill, gradshapefill, plasmafill, solidnoisefill",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/fonts/circuitry",
+     "kind": "postscript-library",
+     "title": "fonts/circuitry",
+     "summary": "/Circuitry, printed-circuit capitals. Public names: Circuitry",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/fonts/confetti",
+     "kind": "postscript-library",
+     "title": "fonts/confetti",
+     "summary": "/Confetti, party-scatter capitals. Public names: Confetti",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/fonts/constellation",
+     "kind": "postscript-library",
+     "title": "fonts/constellation",
+     "summary": "/Constellation, letters as star charts. Public names: Constellation",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/fonts/diode5",
+     "kind": "postscript-library",
+     "title": "fonts/diode5",
+     "summary": "/Diode5, a 5-row LED strip font. Public names: Diode5",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/fonts/diode7",
+     "kind": "postscript-library",
+     "title": "fonts/diode7",
+     "summary": "/Diode7, a 7-row LED sign font. Public names: Diode7",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/fonts/lapidary",
+     "kind": "postscript-library",
+     "title": "fonts/lapidary",
+     "summary": "/Lapidary, chiseled capitals. Public names: Lapidary",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/fonts/marquee",
+     "kind": "postscript-library",
+     "title": "fonts/marquee",
+     "summary": "/Marquee, theater-sign bulbs. Public names: Marquee",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/fonts/neon",
+     "kind": "postscript-library",
+     "title": "fonts/neon",
+     "summary": "/Neon, glass-tube capitals. Public names: Neon",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/fonts/phosphor",
+     "kind": "postscript-library",
+     "title": "fonts/phosphor",
+     "summary": "/Phosphor, a video-terminal font on an 8x16 cell. Public names: Phosphor, Phosphor-Scan",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/fonts/pinpoint",
+     "kind": "postscript-library",
+     "title": "fonts/pinpoint",
+     "summary": "/Pinpoint-Draft, /Pinpoint-NLQ and /Pinpoint-Sparse, 9-pin dot-matrix printer fonts. Public names: Pinpoint-Draft, Pinpoint-NLQ",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/fonts/stitchwork",
+     "kind": "postscript-library",
+     "title": "fonts/stitchwork",
+     "summary": "/Stitchwork, cross-stitch capitals. Public names: Stitchwork",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/functional",
+     "kind": "postscript-library",
+     "title": "functional",
+     "summary": "Functional PostScript — explicit quotations and array combinators. Public names: fp-compose, fp-curry, fp-dip, fp-each, fp-field, fp-filter, fp-fold, fp-keep, fp-map, fp-map-indexed, fp-map2…",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/graph",
+     "kind": "postscript-library",
+     "title": "graph",
+     "summary": "2D/3D function-graphing procedures for pscat. Public names: setframe, gmapx, gmapy, gmoveto, glineto, plotfn, plotparam, plotpolar, axes, setview, project3, surfacerow, surfacecol, plotsurface, axes3",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/halftonekit",
+     "kind": "postscript-library",
+     "title": "halftonekit",
+     "summary": "reusable halftone screens and misregistration offsets. Public names: halftone",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/handscript",
+     "kind": "postscript-library",
+     "title": "handscript",
+     "summary": "the /HandScript handwriting library. Public names: HandScript, hs-linecount, hs-write",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/hangul",
+     "kind": "postscript-library",
+     "title": "hangul",
+     "summary": "the /HangulScript procedural jamo-composition font. Public names: HangulScript, hg-linecount, hg-write",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/hatchkit",
+     "kind": "postscript-library",
+     "title": "hatchkit",
+     "summary": "reusable hatching and cross-hatching primitives. Public names: hatch",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/headline",
+     "kind": "postscript-library",
+     "title": "headline",
+     "summary": "composition helpers for expressive headline and supporting type. Public names: hlcharink, hldraw, hlink, hllayout, hlrunink",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/jersey",
+     "kind": "postscript-library",
+     "title": "jersey",
+     "summary": "arched team name over a dominant player number. Public names: jersey, jerseyarch, jerseydraw, jerseylayout",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/kernel",
+     "kind": "postscript-library",
+     "title": "kernel",
+     "summary": "a kernelimage and kernelarray shim for other PostScript interpreters. Public names: kernelimage, kernelcompile, kernelarray, kernelarrays",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/lettering",
+     "kind": "postscript-library",
+     "title": "lettering",
+     "summary": "psychedelic display lettering from outline text. Public names: psyletter, psyletterpath",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/mathkit",
+     "kind": "postscript-library",
+     "title": "mathkit",
+     "summary": "TeX-subset math layout to stroke skeletons. Public names: mkalign, mkarrow, mkbrace, mkframe, mkmetrics, mkpath, mkproblems, mkunderline",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/noiseref",
+     "kind": "postscript-library",
+     "title": "noiseref",
+     "summary": "the PostScript reference for pscat's native noise operators (issue #734): noiseseed, gnoise2, gnoise3, gnoise2d, vnoise2, vnoise3, fbm2, fbm3, vfbm2, vfbm3, ridged2, ridged3. Public names: nrfbm2…",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/pagekit",
+     "kind": "postscript-library",
+     "title": "pagekit",
+     "summary": "parameterized page templates for artkit. Public names: marigold, pgcard, pgcertificate, pginvitation, pgletter, pgposter, vellum",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/paintkit",
+     "kind": "postscript-library",
+     "title": "paintkit",
+     "summary": "pressure-sensitive ribbon strokes for artkit. Public names: PigmentNames, Pigments, pigcolor, pigcolors, pigment, pigmix, pigshade, pigtint, pkalphaok, pkbell, pkbroad, pkbrushedge, pkcanvas…",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/printkit",
+     "kind": "postscript-library",
+     "title": "printkit",
+     "summary": "woodcut, linocut, and engraving mark presets. Public names: engraving, linocut, woodcut",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/qr",
+     "kind": "postscript-library",
+     "title": "qr",
+     "summary": "Native QR Model 2 library: byte-mode data, versions 1-40, all four error-correction levels, automatic or forced masks, vector drawing. Load with (lib/qr.ps) run. Public names: qrdraw, qrencode",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/released",
+     "kind": "postscript-library",
+     "title": "released",
+     "summary": "the released-document look. Public names: rel-note, rel-page, rel-page-end, rel-page-start, rel-paper, rel-redact, rel-stamp",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/stipplekit",
+     "kind": "postscript-library",
+     "title": "stipplekit",
+     "summary": "density-driven stippling and point-shading primitives. Public names: stipple",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/strokeglyphs",
+     "kind": "postscript-library",
+     "title": "strokeglyphs",
+     "summary": "centerline skeleton glyphs for board math. Public names: sgaxis, sggrow, sgmetrics, sgpath, sgwidth",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/styles/psychedelic",
+     "kind": "postscript-library",
+     "title": "styles/psychedelic",
+     "summary": "sunbursts, wobble, and rainbow for artkit. Public names: acid, blacklight, blob, kaleido, rainbow, rays, sherbet, spiral, wavy",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/styles/scifi",
+     "kind": "postscript-library",
+     "title": "styles/scifi",
+     "summary": "starfields, planets, and HUD chrome for artkit. Public names: glowstroke, gridfloor, hexfield, hologram, hudcorners, planet, planetring, reticle, sfworld, starfield, synthwave, void",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/styles/steampunk",
+     "kind": "postscript-library",
+     "title": "styles/steampunk",
+     "summary": "brass, boilers, and clockwork for artkit. Public names: boiler, brass, gauge, gear, pipe, plateframe, rivet, spmetal, verdigris",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/styles/toon",
+     "kind": "postscript-library",
+     "title": "styles/toon",
+     "summary": "flat color, fat outlines, and comic furniture for artkit. Public names: bubble, burst, celfill, dotfill, dripbox, eye, latenight, pastelpop, saturday, speedlines, tnink",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/surfacekit",
+     "kind": "postscript-library",
+     "title": "surfacekit",
+     "summary": "paper, canvas, and print-surface textures. Public names: fiber, grain, misreg, scuff, weave",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/typewriter",
+     "kind": "postscript-library",
+     "title": "typewriter",
+     "summary": "the /Typewriter font. Public names: Typewriter, tw-linecount, tw-pageheight, tw-set, tw-setup, tw-type",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "library/typewriter_outlines",
+     "kind": "postscript-library",
+     "title": "typewriter_outlines",
+     "summary": "Courier Prime outlines for /Typewriter",
+     "license": "OFL-1.1"
+    },
+    {
+     "id": "library/warp",
+     "kind": "postscript-library",
+     "title": "warp",
+     "summary": "Warp — non-affine path transforms and decorated drawing. Public names: wp-decorators, wp-emit, wp-lens, wp-lift, wp-path, wp-perspective, wp-points, wp-polar, wp-ripple, wp-run, wp-run-decorated…",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "skill/functional-postscript",
+     "kind": "skill",
+     "title": "functional-postscript",
+     "summary": "Write pscat PostScript in a data-in, marks-out style with lib/functional.ps (fp-map, fp-filter, fp-fold, fp-each, fp-compose, fp-curry, fp-dip) and wrap procedures with lib/aspect.ps (aop-before…",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "skill/psart",
+     "kind": "skill",
+     "title": "psart",
+     "summary": "Make generative art with the pscat PostScript interpreter — the artkit library (turtle, L-systems, palettes, path brushes, scatter, tiling, fractals), paint and dry media (watercolor, oil, chalk…",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "skill/pscat",
+     "kind": "skill",
+     "title": "pscat",
+     "summary": "Render, preview, and debug PostScript with the pscat interpreter — PNG/SVG/PDF out, lint, seed sweeps, handwriting-style notes, typewritten letters and memos, photo-to-engraving, watch-it-draw…",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "skill/psviz",
+     "kind": "skill",
+     "title": "psviz",
+     "summary": "Create paper-ready data visualizations with lib/graph.ps and lib/dataviz.ps — function plots, surfaces, and bar/line/area/scatter/pie charts for papers and documents.",
+     "license": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "id": "rust-api-guidelines",
+   "title": "Rust API Guidelines",
+   "url": "https://github.com/rust-lang/api-guidelines",
+   "revision": "97a0969cb07fe4cabb0eed8a56234053f47d83dc",
+   "records": 93,
+   "stored_bytes": 92265,
+   "resources": [
+    {
+     "id": "SUMMARY",
+     "kind": "document",
+     "title": "Summary",
+     "summary": "About Checklist",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "about",
+     "kind": "document",
+     "title": "Rust API Guidelines",
+     "summary": "This is a set of recommendations on how to design and present APIs for the Rust programming language. They are authored largely by the Rust library team, based on experiences building the Rust…",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "checklist",
+     "kind": "document",
+     "title": "Rust API Guidelines Checklist",
+     "summary": "Rust API Guidelines Checklist",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "debuggability",
+     "kind": "document",
+     "title": "Debuggability",
+     "summary": "All public types implement Debug (C-DEBUG); Debug representation is never empty (C-DEBUG-NONEMPTY)",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "dependability",
+     "kind": "document",
+     "title": "Dependability",
+     "summary": "Functions validate their arguments (C-VALIDATE); Destructors never fail (C-DTOR-FAIL); Destructors that may block have alternatives (C-DTOR-BLOCK)",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "documentation",
+     "kind": "document",
+     "title": "Documentation",
+     "summary": "Crate level docs are thorough and include examples (C-CRATE-DOC); All items have a rustdoc example (C-EXAMPLE); Examples use ?, not try!, not unwrap (C-QUESTION-MARK); Function docs include error…",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "external-links",
+     "kind": "document",
+     "title": "External links",
+     "summary": "External links",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "flexibility",
+     "kind": "document",
+     "title": "Flexibility",
+     "summary": "Functions expose intermediate results to avoid duplicate work (C-INTERMEDIATE); Caller decides where to copy and place data (C-CALLER-CONTROL); Functions minimize assumptions about parameters by…",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "future-proofing",
+     "kind": "document",
+     "title": "Future proofing",
+     "summary": "Sealed traits protect against downstream implementations (C-SEALED); Structs have private fields (C-STRUCT-PRIVATE); Newtypes encapsulate implementation details (C-NEWTYPE-HIDE); Data structures do…",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "interoperability",
+     "kind": "document",
+     "title": "Interoperability",
+     "summary": "Types eagerly implement common traits (C-COMMON-TRAITS); Conversions use the standard traits From, AsRef, AsMut (C-CONV-TRAITS); Collections implement FromIterator and Extend (C-COLLECT); Data…",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "macros",
+     "kind": "document",
+     "title": "Macros",
+     "summary": "Input syntax is evocative of the output (C-EVOCATIVE); Item macros compose well with attributes (C-MACRO-ATTR); Item macros work anywhere that items are allowed (C-ANYWHERE); Item macros support…",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "naming",
+     "kind": "document",
+     "title": "Naming",
+     "summary": "Casing conforms to RFC 430 (C-CASE); Ad-hoc conversions follow as_, to_, into_ conventions (C-CONV); Getter names follow Rust convention (C-GETTER); Methods on collections that produce iterators…",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "necessities",
+     "kind": "document",
+     "title": "Necessities",
+     "summary": "Public dependencies of a stable crate are stable (C-STABLE); Crate and its dependencies have a permissive license (C-PERMISSIVE)",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "predictability",
+     "kind": "document",
+     "title": "Predictability",
+     "summary": "Smart pointers do not add inherent methods (C-SMART-PTR); Conversions live on the most specific type involved (C-CONV-SPECIFIC); Functions with a clear receiver are methods (C-METHOD); Functions do…",
+     "license": "MIT OR Apache-2.0"
+    },
+    {
+     "id": "type-safety",
+     "kind": "document",
+     "title": "Type safety",
+     "summary": "Newtypes provide static distinctions (C-NEWTYPE); Arguments convey meaning through types, not bool or Option (C-CUSTOM-TYPE); Types for a set of flags are bitflags, not enums (C-BITFLAG); Builders…",
+     "license": "MIT OR Apache-2.0"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-skills",
+   "title": "Two Agent Skills from Anthropic",
+   "url": "https://github.com/anthropics/skills",
+   "revision": "719bc4d770751e89b8937629f83a2f87bcdef070",
+   "records": 26,
+   "stored_bytes": 44787,
+   "resources": [
+    {
+     "id": "skill/internal-comms",
+     "kind": "skill",
+     "title": "internal-comms",
+     "summary": "A set of resources to help me write all kinds of internal…",
+     "license": null
+    },
+    {
+     "id": "skill/webapp-testing",
+     "kind": "skill",
+     "title": "webapp-testing",
+     "summary": "Toolkit for interacting with and testing local web applications using Playwright. Supports…",
+     "license": null
+    }
+   ]
+  }
+ ]
+}

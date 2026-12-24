@@ -29,5 +29,6 @@ A generic, local-first semantic search tool for agents, over MCP. Paintkit skill
 | `crates/capdb-pkg-pscat` | Package manager command for PSCat libraries |
 | `docs/adr` | Decisions |
 | `docs/audit` | What was found and measured before design |
+| `site`, `skills` | The website, built by `site/build.py`; a skill for agents that search. Overview: [architecture](docs/architecture.md) |
 
 Local files that are not in git go in `.local/`. `CAPDB_MODEL_DIR` points at the model folder; tests that need a model are `#[ignore]`d and read it.

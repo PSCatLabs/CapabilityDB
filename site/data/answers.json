@@ -1,0 +1,935 @@
+{
+ "searches": {
+  "water": {
+   "query": "paint calm water with reflections",
+   "args": [
+    "-c",
+    "pscat"
+   ],
+   "bytes": 8104,
+   "incompatible": 0,
+   "hits": [
+    {
+     "ref": "pscat:example/paintkit_wet_pull_demo",
+     "kind": "example",
+     "title": "Paintkit — directional wet: pulled reflections, lifted mist, sweeps",
+     "summary": "Specimen for pkwet's directional mode (lib/paintkit.ps). Plain pkwet softens a mark by re-running it with each pass displaced a little further and…",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "Paintkit — directional wet: pulled reflections, lifted mist, sweeps",
+     "path": "examples/paintkit_wet_pull_demo.ps",
+     "lines": [
+      41,
+      41
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:skill/psart",
+     "kind": "skill",
+     "title": "psart",
+     "summary": "Make generative art with the pscat PostScript interpreter — the artkit library (turtle, L-systems, palettes, path brushes, scatter, tiling…",
+     "needs": [],
+     "match": "psart > Paint media: lib/paintkit.ps (load after artkit)",
+     "path": "references/paint.md",
+     "lines": [
+      239,
+      250
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:example/alpine_lake",
+     "kind": "example",
+     "title": "Alpine Lake",
+     "summary": "A snow-capped range over a still lake, painted wet-on-wet from paintkit's brushes alone.",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "Alpine Lake",
+     "path": "gallery/alpine_lake.ps",
+     "lines": [
+      36,
+      52
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/paintkit",
+     "kind": "postscript-library",
+     "title": "paintkit",
+     "summary": "pressure-sensitive ribbon strokes for artkit. Public names: PigmentNames, Pigments, pigcolor, pigcolors, pigment, pigmix, pigshade, pigtint…",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "pkbroad (paintkit procedure)",
+     "path": "lib/paintkit.ps",
+     "lines": [
+      4424,
+      4439
+     ],
+     "via": [
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:example/evening_stream",
+     "kind": "example",
+     "title": "Evening Stream",
+     "summary": "An autumn evening: a stream comes out of the sunset glow, over a little fall, past a cabin with its lamp lit.",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "Evening Stream",
+     "path": "gallery/evening_stream.ps",
+     "lines": [
+      16,
+      43
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    }
+   ]
+  },
+  "wash": {
+   "query": "watercolour wash that bleeds at the edges",
+   "args": [
+    "-c",
+    "pscat"
+   ],
+   "bytes": 6628,
+   "incompatible": 0,
+   "hits": [
+    {
+     "ref": "pscat:example/first_rain",
+     "kind": "example",
+     "title": "First Rain",
+     "summary": "A river valley in layered watercolour, palest and wettest first, each ridge darker and drier.",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "First Rain",
+     "path": "gallery/first_rain.ps",
+     "lines": null,
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:skill/psart",
+     "kind": "skill",
+     "title": "psart",
+     "summary": "Make generative art with the pscat PostScript interpreter — the artkit library (turtle, L-systems, palettes, path brushes, scatter, tiling…",
+     "needs": [],
+     "match": "psart > Paint media: lib/paintkit.ps (load after artkit)",
+     "path": "references/paint.md",
+     "lines": [
+      122,
+      150
+     ],
+     "via": [
+      "meaning"
+     ]
+    },
+    {
+     "ref": "pscat:example/paintkit_wash_demo",
+     "kind": "example",
+     "title": "Paintkit — watercolor washes, edge pooling and paper grain",
+     "summary": "Specimen for paintkit's pkwash/pkpaper (lib/paintkit.ps): translucent washes built on pscat's setalpha/setblendmode (issue #47's renderer extension…",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "Paintkit — watercolor washes, edge pooling and paper grain",
+     "path": "examples/paintkit_wash_demo.ps",
+     "lines": [
+      6,
+      19
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/paintkit",
+     "kind": "postscript-library",
+     "title": "paintkit",
+     "summary": "pressure-sensitive ribbon strokes for artkit. Public names: PigmentNames, Pigments, pigcolor, pigcolors, pigment, pigmix, pigshade, pigtint…",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "pkwash (paintkit procedure)",
+     "path": "lib/paintkit.ps",
+     "lines": [
+      7030,
+      7042
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:example/evening_stream",
+     "kind": "example",
+     "title": "Evening Stream",
+     "summary": "An autumn evening: a stream comes out of the sunset glow, over a little fall, past a cabin with its lamp lit.",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "Evening Stream",
+     "path": "gallery/evening_stream.ps",
+     "lines": [
+      45,
+      62
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    }
+   ]
+  },
+  "name": {
+   "query": "pkwash",
+   "args": [
+    "-c",
+    "pscat"
+   ],
+   "bytes": 7781,
+   "incompatible": 0,
+   "hits": [
+    {
+     "ref": "pscat:library/paintkit",
+     "kind": "postscript-library",
+     "title": "paintkit",
+     "summary": "pressure-sensitive ribbon strokes for artkit. Public names: PigmentNames, Pigments, pigcolor, pigcolors, pigment, pigmix, pigshade, pigtint…",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "pkwash (paintkit procedure)",
+     "path": "lib/paintkit.ps",
+     "lines": [
+      7030,
+      7042
+     ],
+     "via": [
+      "name",
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:skill/psart",
+     "kind": "skill",
+     "title": "psart",
+     "summary": "Make generative art with the pscat PostScript interpreter — the artkit library (turtle, L-systems, palettes, path brushes, scatter, tiling…",
+     "needs": [],
+     "match": "psart > Paint media: lib/paintkit.ps (load after artkit)",
+     "path": "references/paint.md",
+     "lines": [
+      122,
+      150
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:example/paintkit_wash_demo",
+     "kind": "example",
+     "title": "Paintkit — watercolor washes, edge pooling and paper grain",
+     "summary": "Specimen for paintkit's pkwash/pkpaper (lib/paintkit.ps): translucent washes built on pscat's setalpha/setblendmode (issue #47's renderer extension…",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "Paintkit — watercolor washes, edge pooling and paper grain",
+     "path": "examples/paintkit_wash_demo.ps",
+     "lines": null,
+     "via": [
+      "meaning",
+      "words"
+     ]
+    }
+   ]
+  },
+  "convert": {
+   "query": "what should I call a method that converts a value",
+   "args": [
+    "-c",
+    "rust-api-guidelines"
+   ],
+   "bytes": 9079,
+   "incompatible": 0,
+   "hits": [
+    {
+     "ref": "rust-api-guidelines:predictability",
+     "kind": "document",
+     "title": "Predictability",
+     "summary": "Smart pointers do not add inherent methods (C-SMART-PTR); Conversions live on the most specific type involved (C-CONV-SPECIFIC); Functions with a…",
+     "needs": [],
+     "match": "Predictability > Functions with a clear receiver are methods (C-METHOD)",
+     "path": "predictability.md",
+     "lines": [
+      65,
+      94
+     ],
+     "via": [
+      "words"
+     ]
+    },
+    {
+     "ref": "rust-api-guidelines:naming",
+     "kind": "document",
+     "title": "Naming",
+     "summary": "Casing conforms to RFC 430 (C-CASE); Ad-hoc conversions follow as_, to_, into_ conventions (C-CONV); Getter names follow Rust convention (C-GETTER)…",
+     "needs": [],
+     "match": "Naming > Ad-hoc conversions follow as_, to_, into_ conventions (C-CONV)",
+     "path": "naming.md",
+     "lines": [
+      49,
+      74
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "rust-api-guidelines:flexibility",
+     "kind": "document",
+     "title": "Flexibility",
+     "summary": "Functions expose intermediate results to avoid duplicate work (C-INTERMEDIATE); Caller decides where to copy and place data (C-CALLER-CONTROL)…",
+     "needs": [],
+     "match": "Flexibility > Caller decides where to copy and place data (C-CALLER-CONTROL)",
+     "path": "flexibility.md",
+     "lines": [
+      34,
+      72
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    }
+   ]
+  },
+  "browser": {
+   "query": "test a web page in a browser",
+   "args": [],
+   "bytes": 7731,
+   "incompatible": 0,
+   "hits": [
+    {
+     "ref": "anthropic-skills:skill/webapp-testing",
+     "kind": "skill",
+     "title": "webapp-testing",
+     "summary": "Toolkit for interacting with and testing local web applications using Playwright. Supports…",
+     "needs": [],
+     "match": "webapp-testing > Web Application Testing > Reference Files",
+     "path": "SKILL.md",
+     "lines": [
+      91,
+      96
+     ],
+     "via": [
+      "meaning"
+     ]
+    },
+    {
+     "ref": "pscat:skill/pscat",
+     "kind": "skill",
+     "title": "pscat",
+     "summary": "Render, preview, and debug PostScript with the pscat interpreter — PNG/SVG/PDF out, lint, seed sweeps, handwriting-style notes, typewritten letters…",
+     "needs": [],
+     "match": "pscat — PostScript as a tool > In the browser or Node",
+     "path": "SKILL.md",
+     "lines": [
+      53,
+      67
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:skill/psviz",
+     "kind": "skill",
+     "title": "psviz",
+     "summary": "Create paper-ready data visualizations with lib/graph.ps and lib/dataviz.ps — function plots, surfaces, and bar/line/area/scatter/pie charts for…",
+     "needs": [],
+     "match": "psviz — paper-ready charts with pscat > Pitfalls",
+     "path": "SKILL.md",
+     "lines": [
+      101,
+      107
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    }
+   ]
+  },
+  "headstone": {
+   "query": "an inscription for a headstone",
+   "args": [
+    "-c",
+    "pscat",
+    "-n",
+    "20"
+   ],
+   "bytes": 26978,
+   "incompatible": 0,
+   "hits": [
+    {
+     "ref": "pscat:library/lettering",
+     "kind": "postscript-library",
+     "title": "lettering",
+     "summary": "psychedelic display lettering from outline text. Public names: psyletter, psyletterpath",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "lettering: psychedelic display lettering from outline text",
+     "path": "lib/lettering.ps",
+     "lines": [
+      11,
+      34
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/jersey",
+     "kind": "postscript-library",
+     "title": "jersey",
+     "summary": "arched team name over a dominant player number. Public names: jersey, jerseyarch, jerseydraw, jerseylayout",
+     "needs": [],
+     "match": "jersey: what it provides",
+     "path": null,
+     "lines": null,
+     "via": [
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/headline",
+     "kind": "postscript-library",
+     "title": "headline",
+     "summary": "composition helpers for expressive headline and supporting type. Public names: hlcharink, hldraw, hlink, hllayout, hlrunink",
+     "needs": [],
+     "match": "headline: composition helpers for expressive headline and supporting type",
+     "path": "lib/headline.ps",
+     "lines": [
+      39,
+      66
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/typewriter",
+     "kind": "postscript-library",
+     "title": "typewriter",
+     "summary": "the /Typewriter font. Public names: Typewriter, tw-linecount, tw-pageheight, tw-set, tw-setup, tw-type",
+     "needs": [],
+     "match": "typewriter: the /Typewriter font",
+     "path": "lib/typewriter.ps",
+     "lines": [
+      6,
+      25
+     ],
+     "via": [
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/halftonekit",
+     "kind": "postscript-library",
+     "title": "halftonekit",
+     "summary": "reusable halftone screens and misregistration offsets. Public names: halftone",
+     "needs": [],
+     "match": "halftonekit: reusable halftone screens and misregistration offsets",
+     "path": "lib/halftonekit.ps",
+     "lines": [
+      140,
+      166
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:example/blueprint_rose",
+     "kind": "example",
+     "title": "Blueprint of a Rose",
+     "summary": "Cathedral Rose, unmodified, redrawn as an engineer's blueprint lying on a drafting table.",
+     "needs": [
+      "pscat >=0.7.0"
+     ],
+     "match": "Blueprint of a Rose",
+     "path": "gallery/blueprint_rose.ps",
+     "lines": null,
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/printkit",
+     "kind": "postscript-library",
+     "title": "printkit",
+     "summary": "woodcut, linocut, and engraving mark presets. Public names: engraving, linocut, woodcut",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "printkit: woodcut, linocut, and engraving mark presets",
+     "path": "lib/printkit.ps",
+     "lines": [
+      116,
+      141
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/strokeglyphs",
+     "kind": "postscript-library",
+     "title": "strokeglyphs",
+     "summary": "centerline skeleton glyphs for board math. Public names: sgaxis, sggrow, sgmetrics, sgpath, sgwidth",
+     "needs": [],
+     "match": "strokeglyphs: centerline skeleton glyphs for board math",
+     "path": "lib/strokeglyphs.ps",
+     "lines": [
+      11,
+      35
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/apparel",
+     "kind": "postscript-library",
+     "title": "apparel",
+     "summary": "two-sided (plus optional sleeve) apparel graphic template. Public names: apmain",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "apparel: two-sided (plus optional sleeve) apparel graphic template",
+     "path": "lib/apparel.ps",
+     "lines": [
+      66,
+      83
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/fonts/stitchwork",
+     "kind": "postscript-library",
+     "title": "fonts/stitchwork",
+     "summary": "/Stitchwork, cross-stitch capitals. Public names: Stitchwork",
+     "needs": [],
+     "match": "fonts/stitchwork",
+     "path": null,
+     "lines": null,
+     "via": [
+      "meaning"
+     ]
+    },
+    {
+     "ref": "pscat:library/mathkit",
+     "kind": "postscript-library",
+     "title": "mathkit",
+     "summary": "TeX-subset math layout to stroke skeletons. Public names: mkalign, mkarrow, mkbrace, mkframe, mkmetrics, mkpath, mkproblems, mkunderline",
+     "needs": [],
+     "match": "mkproblems (mathkit procedure)",
+     "path": "lib/mathkit.ps",
+     "lines": [
+      3416,
+      3421
+     ],
+     "via": [
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:example/time_traveler_memo",
+     "kind": "example",
+     "title": "The Man from 2026",
+     "summary": "A TOP SECRET memorandum of 1962 that was never released: an interviewing officer's flat account of a man who says he came from 2026 and built his…",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "The Man from 2026",
+     "path": "gallery/time_traveler_memo.ps",
+     "lines": [
+      6,
+      26
+     ],
+     "via": [
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:skill/psart",
+     "kind": "skill",
+     "title": "psart",
+     "summary": "Make generative art with the pscat PostScript interpreter — the artkit library (turtle, L-systems, palettes, path brushes, scatter, tiling…",
+     "needs": [],
+     "match": "psart — making art with pscat > Composition habits that keep pieces good",
+     "path": "SKILL.md",
+     "lines": [
+      250,
+      260
+     ],
+     "via": [
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/artkit",
+     "kind": "postscript-library",
+     "title": "artkit",
+     "summary": "a toolkit for generative art in PostScript. Public names: advect, alongpath, axialsh, carnival, carpet, chance, ctext, ctextctr, curl2, dusk…",
+     "needs": [],
+     "match": "artkit: what it provides",
+     "path": null,
+     "lines": null,
+     "via": [
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/paintkit",
+     "kind": "postscript-library",
+     "title": "paintkit",
+     "summary": "pressure-sensitive ribbon strokes for artkit. Public names: PigmentNames, Pigments, pigcolor, pigcolors, pigment, pigmix, pigshade, pigtint…",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "paintkit: pressure-sensitive ribbon strokes for artkit",
+     "path": "lib/paintkit.ps",
+     "lines": [
+      99,
+      121
+     ],
+     "via": [
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/fonts/lapidary",
+     "kind": "postscript-library",
+     "title": "fonts/lapidary",
+     "summary": "/Lapidary, chiseled capitals. Public names: Lapidary",
+     "needs": [],
+     "match": "fonts/lapidary: /Lapidary, chiseled capitals",
+     "path": "lib/fonts/lapidary.ps",
+     "lines": [
+      6,
+      19
+     ],
+     "via": [
+      "meaning"
+     ]
+    },
+    {
+     "ref": "pscat:library/qr",
+     "kind": "postscript-library",
+     "title": "qr",
+     "summary": "Native QR Model 2 library: byte-mode data, versions 1-40, all four error-correction levels, automatic or forced masks, vector drawing. Load with…",
+     "needs": [
+      "pscat >=0.7.0"
+     ],
+     "match": "qrencode (qr procedure)",
+     "path": "lib/qr.ps",
+     "lines": [
+      915,
+      921
+     ],
+     "via": [
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/fonts/phosphor",
+     "kind": "postscript-library",
+     "title": "fonts/phosphor",
+     "summary": "/Phosphor, a video-terminal font on an 8x16 cell. Public names: Phosphor, Phosphor-Scan",
+     "needs": [],
+     "match": "fonts/phosphor: /Phosphor, a video-terminal font on an 8x16 cell",
+     "path": "lib/fonts/phosphor.ps",
+     "lines": [
+      33,
+      59
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/drykit",
+     "kind": "postscript-library",
+     "title": "drykit",
+     "summary": "dry media core: a stick drawn across a toothed surface. Public names: dkbatch, dkclip, dkstroke, dksurface",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "drykit: what it provides",
+     "path": null,
+     "lines": null,
+     "via": [
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:example/ring_of_type",
+     "kind": "example",
+     "title": "Ring of Type",
+     "summary": "One sentence set glyph by glyph around eleven shrinking rings.",
+     "needs": [],
+     "match": "Ring of Type",
+     "path": "gallery/ring_of_type.ps",
+     "lines": [
+      7,
+      12
+     ],
+     "via": [
+      "meaning"
+     ]
+    }
+   ]
+  },
+  "chisel": {
+   "query": "chiseled stone lettering",
+   "args": [
+    "-c",
+    "pscat"
+   ],
+   "bytes": 6459,
+   "incompatible": 0,
+   "hits": [
+    {
+     "ref": "pscat:library/fonts/lapidary",
+     "kind": "postscript-library",
+     "title": "fonts/lapidary",
+     "summary": "/Lapidary, chiseled capitals. Public names: Lapidary",
+     "needs": [],
+     "match": "fonts/lapidary: /Lapidary, chiseled capitals",
+     "path": "lib/fonts/lapidary.ps",
+     "lines": [
+      6,
+      19
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/lettering",
+     "kind": "postscript-library",
+     "title": "lettering",
+     "summary": "psychedelic display lettering from outline text. Public names: psyletter, psyletterpath",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "lettering",
+     "path": null,
+     "lines": null,
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/artkit",
+     "kind": "postscript-library",
+     "title": "artkit",
+     "summary": "a toolkit for generative art in PostScript. Public names: advect, alongpath, axialsh, carnival, carpet, chance, ctext, ctextctr, curl2, dusk…",
+     "needs": [],
+     "match": "stone (artkit palette)",
+     "path": "lib/artkit.ps",
+     "lines": [
+      120,
+      120
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    }
+   ]
+  },
+  "sourdough": {
+   "query": "How long should sourdough prove in a cold kitchen?",
+   "args": [],
+   "bytes": 8188,
+   "incompatible": 0,
+   "hits": [
+    {
+     "ref": "pscat:library/drychalk",
+     "kind": "postscript-library",
+     "title": "drychalk",
+     "summary": "chalk on a board: the chalk preset and board dressing. Public names: dcboard, dcchalk, dcchalkcolor, dcleader, dctext",
+     "needs": [
+      "pscat >=0.6.0"
+     ],
+     "match": "dcchalk (drychalk procedure)",
+     "path": "lib/drychalk.ps",
+     "lines": [
+      1016,
+      1036
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:library/mathkit",
+     "kind": "postscript-library",
+     "title": "mathkit",
+     "summary": "TeX-subset math layout to stroke skeletons. Public names: mkalign, mkarrow, mkbrace, mkframe, mkmetrics, mkpath, mkproblems, mkunderline",
+     "needs": [],
+     "match": "mkproblems (mathkit procedure)",
+     "path": "lib/mathkit.ps",
+     "lines": [
+      3416,
+      3421
+     ],
+     "via": [
+      "meaning"
+     ]
+    },
+    {
+     "ref": "pscat:skill/psart",
+     "kind": "skill",
+     "title": "psart",
+     "summary": "Make generative art with the pscat PostScript interpreter — the artkit library (turtle, L-systems, palettes, path brushes, scatter, tiling…",
+     "needs": [],
+     "match": "psart > Paint media: lib/paintkit.ps (load after artkit)",
+     "path": "references/paint.md",
+     "lines": [
+      71,
+      86
+     ],
+     "via": [
+      "words"
+     ]
+    }
+   ]
+  },
+  "old": {
+   "query": "paint calm water with reflections",
+   "args": [
+    "-c",
+    "pscat",
+    "--runtime",
+    "pscat=0.5.0"
+   ],
+   "bytes": 6218,
+   "incompatible": 28,
+   "hits": [
+    {
+     "ref": "pscat:skill/psart",
+     "kind": "skill",
+     "title": "psart",
+     "summary": "Make generative art with the pscat PostScript interpreter — the artkit library (turtle, L-systems, palettes, path brushes, scatter, tiling…",
+     "needs": [],
+     "match": "psart > Paint media: lib/paintkit.ps (load after artkit)",
+     "path": "references/paint.md",
+     "lines": [
+      239,
+      250
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:example/mirror_garden",
+     "kind": "example",
+     "title": "Mirror Garden",
+     "summary": "A ray tracer in PostScript: chrome and glazed spheres on polished marble in late sun.",
+     "needs": [],
+     "match": "Mirror Garden",
+     "path": "gallery/mirror_garden.ps",
+     "lines": [
+      7,
+      32
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    },
+    {
+     "ref": "pscat:example/out_of_register",
+     "kind": "example",
+     "title": "Out of Register",
+     "summary": "A three-plate risograph sunset, misregistered on purpose: every tone is a halftone dot.",
+     "needs": [],
+     "match": "Out of Register",
+     "path": "gallery/out_of_register.ps",
+     "lines": [
+      7,
+      33
+     ],
+     "via": [
+      "meaning",
+      "words"
+     ]
+    }
+   ]
+  }
+ },
+ "reads": {
+  "wash": {
+   "ref": "pscat:skill/psart",
+   "path": "references/paint.md",
+   "lines": "122-150",
+   "bytes": 1618,
+   "total_lines": 341,
+   "text": "- **`pkwash`** / **`pkpaper`** — watercolor and its ground. The only\n  presets needing pscat's `setalpha`; under plain `gs` they fall back\n  to flattening against white and overlaps stop mixing, so verify real\n  alpha output with `pscat --pdf`, not `gs file.ps`. `pkwash` multiplies\n  each layer's `/Alpha` by the caller's `setalpha`, so\n  `gsave 0.6 setalpha ... pkwash grestore` fades a wash, and `pkpaper`\n  does the same for its ground and grain. `pkpaper` is a\n  watercolor ground only; for paper, canvas or print surfaces in\n  general use `lib/surfacekit.ps`.\n\n  `pkpaper` takes the rectangle it covers first, then its options dict:\n  `x y w h << ... >> pkpaper`. Call it with only the dict and it stops\n  with an error naming the missing rectangle.\n\n  ```postscript\n  (lib/artkit.ps) run\n  (lib/paintkit.ps) run\n  0 0 612 792 << /Tone [0.97 0.955 0.92] /Grain 0.6 >> pkpaper   % x y w h opts\n  showpage\n  ```\n- **`pkwet`** — not a brush: a *softener* that wraps any of the above.\n  It re-runs your mark-drawing proc several times, each pass nudged\n  further off the path and mixed further toward `/Under`, the color you\n  declare is already on the canvas there — so the mark settles into the\n  layer beneath instead of sitting on it. This is the wet-on-wet\n  vocabulary: skies, clouds, mist, distant planes.\n\n  ```postscript\n  (lib/artkit.ps) run (lib/paintkit.ps) run\n"
+  },
+  "convert": {
+   "ref": "rust-api-guidelines:naming",
+   "path": "naming.md",
+   "lines": "49-57",
+   "bytes": 643,
+   "total_lines": 339,
+   "text": "## Ad-hoc conversions follow `as_`, `to_`, `into_` conventions (C-CONV)\n\nConversions should be provided as methods, with names prefixed as follows:\n\n| Prefix | Cost | Ownership |\n| ------ | ---- | --------- |\n| `as_` | Free | borrowed -\\> borrowed |\n| `to_` | Expensive | borrowed -\\> borrowed<br>borrowed -\\> owned (non-Copy types)<br>owned -\\> owned (Copy types) |\n| `into_` | Variable | owned -\\> owned (non-Copy types) |\n"
+  }
+ },
+ "paintkit_ps_bytes": 607852
+}

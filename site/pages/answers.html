@@ -1,0 +1,67 @@
+title: Answers
+description: Real queries and what the tool answered, with good results, a miss, and a question that nothing answers.
+---
+<h1>Real queries, real answers</h1>
+<p class="lede">The queries were chosen to show good and bad cases. The cards are the first results, in the order that the program gave them.</p>
+<aside class="note"><p>Run on 2026-12-23 against three collections with {{total|records}} passages: PSCat 0.8.0, the Rust
+API Guidelines and two Agent Skills. Summaries are shortened, and only the first of up to three passages is shown.
+Data: {{src|site/data/answers.json}}.</p></aside>
+
+<section>
+<h2 id="task">A task in plain words</h2>
+<p>The first hit is a demo of exactly this. The second is the guide, with the lines to read.</p>
+{{answer|water|5}}
+</section>
+
+<section>
+<h2 id="read">Then read only the lines</h2>
+<aside class="note"><p>This step returned {{bytes|answers.reads.wash.bytes}} bytes. The whole guide has
+{{bytes|answers.reads.wash.total_lines}} lines.</p></aside>
+<p>A search for a watercolour wash points to lines 122 to 150 of a painting guide.</p>
+{{answer|wash|3}}
+{{read|wash}}
+</section>
+
+<section>
+<h2 id="name">An exact name</h2>
+<p>The library that defines the procedure comes first, then its guide, then its demo.</p>
+{{answer|name|3}}
+</section>
+
+<section>
+<h2 id="other">Not about painting</h2>
+<p>The same program, with other collections. The best answer to the first question is the <em>second</em> card: the
+rule about <code>as_</code>, <code>to_</code> and <code>into_</code>. An agent that trusts the first place would read the
+wrong page.</p>
+{{answer|convert|3}}
+{{read|convert}}
+<p>Here the first card is right and the others are only near:</p>
+{{answer|browser|3}}
+</section>
+
+<section>
+<h2 id="version">With a version</h2>
+<aside class="note"><p>Only stated minimums count. A resource whose source states none is shown, whatever version you give.</p></aside>
+<p>The first query again, for someone with an old PSCat. What is known to need a newer one is left out and counted.</p>
+{{answer|old|3}}
+</section>
+
+<section>
+<h2 id="miss">A miss</h2>
+<aside class="note"><p>A known weakness: {{issue|26}}.</p></aside>
+<p>The right answer is <code>library/fonts/lapidary</code>, a font of chiseled capitals. It is number
+{{rank|headstone|pscat:library/fonts/lapidary}} of 20. The first card is psychedelic lettering.</p>
+{{answer|headstone|5}}
+<p>The query says what the letters are <em>for</em>. The library says only what they <em>look like</em>. Saying that
+finds it at once:</p>
+{{answer|chisel|3}}
+</section>
+
+<section>
+<h2 id="nothing">Nothing to find</h2>
+<aside class="note"><p>Scores of unrelated text are high with this model, so a cut-off would not help
+({{src|docs/adr/0002-embeddings.md|decision 0002}}).</p></aside>
+<p>There is no baking in these collections. The tool still returns its nearest results and has no way to say that
+nothing fits. The agent has to notice that chalk is not bread.</p>
+{{answer|sourdough|3}}
+</section>

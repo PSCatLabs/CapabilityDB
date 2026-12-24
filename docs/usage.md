@@ -103,7 +103,7 @@ In bytes, with the three collections below; four bytes are about one token:
 | Every session: instructions | 665 | |
 | Every session: `search` (name, description, input schema) | 1,288 | |
 | When first used: `describe`, `get_content` | 363 and 764 | |
-| `search`, 5 results | 7,100 to 8,500 | 1,400 to 1,700 |
+| `search`, 5 results: median, and range over 55 queries of [eval](../eval/README.md) | 7,533, from 5,939 to 9,105 | 1,469, from 1,048 to 1,805 |
 | `describe` | 750 to 5,200 | 400 to 1,600 |
 | `get_content`, one section | 1,100 to 1,300 | 900 to 1,200 |
 | `get_content`, a 15,261 byte file | 15,847 | 15,318 |
