@@ -187,7 +187,7 @@ pub struct Description {
     pub files: Vec<FileEntry>,
     /// Edges from and to this resource.
     pub edges: Vec<Edge>,
-    /// True if files or edges were cut to fit.
+    /// True if files or edges were left out to fit. A shortened text says so itself.
     pub truncated: bool,
 }
 

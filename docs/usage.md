@@ -92,7 +92,8 @@ The server ends when its input is closed. A search that still runs then has 5 se
 On macOS (Apple M4), 2026-12-23:
 
 - Claude Code 2.1.357 with a small model (Haiku), only these three tools allowed, and the server given with `--mcp-config` rather than `claude mcp add`. Three questions that did not name the server were answered from `search` and then the right lines or files of `get_content`. Two about a named resource were answered from `describe`. With the model missing, it reported the error and what to run.
-- **Codex was not tried.** We read in its source (0.180.0) how it handles schemas and results, and changed one schema because of it.
+- Codex 0.180.0, one question, with `codex exec` and the server given by `-c mcp_servers...` rather than `codex mcp add`. It added other wordings by itself, then looked up the exact name it had found, read the source and answered correctly. We also read in its source how it handles schemas and results, and changed one schema because of it.
+- `capdb model fetch` into an empty folder (13 s here), then `import`, `search` and `doctor`, on macOS.
 - Linux and Windows were not tried by hand.
 
 ### What it costs in context
