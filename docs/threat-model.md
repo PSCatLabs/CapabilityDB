@@ -57,7 +57,7 @@ Each step needs its own decision. Finding something never downloads it, download
 | Paths that differ only in case, or `a` beside `a/b`, when files are written out | `validate` refuses both | in place |
 | Stored text that does not match its hash | `validate` compares size and SHA-256. The file states its own hash, so this finds damage, not forgery | in place |
 | A file given only as a `url` | The hash must be 64 hex digits and the URL http or https. We never fetch it, and nothing checks the file an agent downloads | in place |
-| Control characters in titles, summaries and usage lines, which can drive a terminal | `validate` refuses them. A file's own text keeps them, so the CLI must filter what it prints (#19) | in place |
+| Control characters in titles, summaries and usage lines, which can drive a terminal | `validate` refuses them. A file's own text keeps them, so the CLI replaces them, and characters that reorder a line, when it prints to a terminal or as plain text. A file or pipe gets a file's exact bytes | in place |
 
 **Importers.**
 
@@ -72,9 +72,10 @@ Each step needs its own decision. Finding something never downloads it, download
 
 | Threat | Check | State |
 |---|---|---|
-| Retrieved text tells the agent to do something | The type docs and [ADR 0004](adr/0004-mcp-surface.md) call it data. A model may still obey it; nothing here prevents that | not covered |
-| Injected text uses this server to change something | Exactly three tools, all read-only | planned (#12) |
-| A huge result fills the agent's context | Size limits on every response | planned (#12) |
+| Retrieved text tells the agent to do something | The server's instructions, the type docs and [ADR 0004](adr/0004-mcp-surface.md) call it data. A model may still obey it; nothing here prevents that | not covered |
+| A collection's title or kinds, which the server puts in every session's instructions, carry an instruction | One line each, cleaned, at most 60 and 30 bytes, for at most 10 collections, and marked as their authors' names. A short instruction still fits | in place |
+| Injected text uses this server to change something | Exactly three tools, all read-only; a test pins the list | in place |
+| A huge result fills the agent's context | Size limits on every response, tested with a hostile collection. `get_content` gives up to 60,000 characters if asked | in place |
 | A collection claims a well-known name, which [ADR 0005](adr/0005-ranking.md) puts first | None yet. `names` and titles are not tied to an owner | planned (#21) |
 | Look-alike ids, such as a Cyrillic letter in `paintkit` | Ids are ASCII only. Titles are not, and `paintklt` still looks like `paintkit` | in place |
 | A top hit taken as proof of a match | A response cannot say that nothing fits | not covered |
@@ -88,8 +89,8 @@ Each step needs its own decision. Finding something never downloads it, download
 | A catalog from another schema or embedding space | Another schema is refused. Searching with another model is refused; importing with one embeds everything again | in place |
 | A catalog file changed on disk, or taken from someone else, is opened as it is | None: no hash or signature. Exchange collection files, not catalogs ([ADR 0003](adr/0003-catalog-lifecycle.md)) | not covered |
 | A zero or non-finite vector poisons scores | `normalize` in [`embed.rs`](../crates/capdb-core/src/embed.rs) refuses it; an embedder has to call it | in place |
-| Queries leave the machine | The model runs locally ([ADR 0002](adr/0002-embeddings.md)). No test shows that searching opens no connection | not covered |
-| Queries kept in logs | No rule on what is logged | not covered |
+| Queries leave the machine | The model runs locally ([ADR 0002](adr/0002-embeddings.md)). No automatic test shows that searching opens no connection; one search was run by hand on macOS with the network denied, and worked | not covered |
+| Queries kept in logs | The server logs its folder and the code of each error, to stderr, and never a query or a result. Tested. The host may keep its own log | in place |
 
 The agent's own provider sees its queries and our answers. A local tool cannot change that.
 
@@ -133,7 +134,7 @@ What `capdb-pkg` and `capdb-pkg-pscat` do ([formats](packages.md)). The code is 
 
 | Threat | Check | State |
 |---|---|---|
-| The tool activates what it finds | It has no tool for that | planned (#12) |
+| The tool activates what it finds | It has no tool for that | in place |
 | An agent is talked into copying a skill into its skills folder | The host's permission rules, not ours | not covered |
 | A skill asks for wide permissions (`allowed-tools`) or carries scripts | Not shown to the user | not covered |
 | A library redefines names another one uses | PSCat packages share one name table. One version of each package per environment (ADR 0006) reduces this and does not isolate them | not covered |

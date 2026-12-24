@@ -16,12 +16,13 @@ built on the generic tool, as a collection plus an importer.
 
 ## Status
 
-**Search works as a library; the CLI and MCP server are in review.** The
-[collection format and its importers](docs/collection-format.md), the local
-model and the catalog are in place, and search quality is
-[measured](eval/RESULTS.md). The [package manager](docs/packages.md) for PSCat
-libraries works too, but there is no public registry. Work is tracked in the
-[issues](https://github.com/PSCatLabs/CapabilityDB/issues).
+**Search works if you build it from source**: import collections, search them
+from the command line, or give an agent the three read-only MCP tools. See
+[using it](docs/usage.md), and [how good the results are](eval/RESULTS.md).
+The [package manager](docs/packages.md) for PSCat libraries works too, but there
+is no public registry. Nothing is released yet, and formats and names can still
+change.
+Work is tracked in the [issues](https://github.com/PSCatLabs/CapabilityDB/issues).
 
 | Milestone | Scope |
 |---|---|
