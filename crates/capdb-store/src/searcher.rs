@@ -461,11 +461,12 @@ impl State {
         if r.rephrased.iter().any(|s| s.trim().is_empty()) {
             return bad("a text in `rephrased` is empty; leave it out".into());
         }
-        for text in std::iter::once(&r.query).chain(&r.rephrased) {
+        let texts = r.rephrased.iter().map(|s| ("a text in `rephrased`", s));
+        for (name, text) in std::iter::once(("query", &r.query)).chain(texts) {
             let length = text.trim().chars().count();
             if length > MAX_QUERY_CHARS {
                 return bad(format!(
-                    "a query has {length} characters, the most is {MAX_QUERY_CHARS}; shorten it to the task"
+                    "{name} has {length} characters, the most is {MAX_QUERY_CHARS}; shorten it to the task"
                 ));
             }
         }
