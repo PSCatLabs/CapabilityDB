@@ -1,9 +1,9 @@
 # 0007: Packages are lists of hashed files in a static registry
 
-**Context.** [ADR 0006](0006-package-layer.md) keeps installation apart from search. PostScript is the first ecosystem, not the only one: `capdb-pkg` knows nothing about it, and `capdb-pkg-pscat` adds the runtime and the folder layout.
+**Context.** [ADR 0006](0006-package-layer.md) keeps installation apart from search. PostScript is the first ecosystem, not the only one: `nosewise-pkg` knows nothing about it, and `nosewise-pkg-pscat` adds the runtime and the folder layout.
 
 **Decision.**
-- **Manifest:** `package.toml` beside the sources, written by the author: `format = "capdb-package/1"`, `name = "namespace/name"`, `version`, `license`, `summary`, `[runtime]` and `[dependencies]` with version requirements, `entry`, and the files that the runtime itself has to provide, in load order.
+- **Manifest:** `package.toml` beside the sources, written by the author: `format = "nosewise-package/1"`, `name = "namespace/name"`, `version`, `license`, `summary`, `[runtime]` and `[dependencies]` with version requirements, `entry`, and the files that the runtime itself has to provide, in load order.
 - **Names:** lower-case ASCII letters, digits and `-`; no `-` in a namespace. Otherwise `a-b/c` and `a/b-c` would share the folder `a-b-c`.
 - **Release:** a JSON document with the manifest's facts and each file's path, size and SHA-256. The SHA-256 of that document identifies the release. Published releases never change.
 - **No archives.** Files are stored by hash. There is nothing to unpack, so no archive bombs and no paths decided by an archive.

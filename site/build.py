@@ -19,7 +19,7 @@ import sys
 import tempfile
 
 NAME = "Nosewise"  # in prose
-CMD = "capdb"  # the command, and the prefix of crates and file formats
+CMD = "nosewise"  # the command, and the prefix of crates and file formats
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent

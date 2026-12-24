@@ -11,11 +11,11 @@ repository = "https://github.com/PSCatLabs/nosewise"
 publish = false
 
 [workspace.dependencies]
-capdb-core = { path = "crates/capdb-core" }
-capdb-store = { path = "crates/capdb-store" }
-capdb-embed = { path = "crates/capdb-embed" }
-capdb-import = { path = "crates/capdb-import" }
-capdb-pkg = { path = "crates/capdb-pkg" }
+nosewise-core = { path = "crates/nosewise-core" }
+nosewise-store = { path = "crates/nosewise-store" }
+nosewise-embed = { path = "crates/nosewise-embed" }
+nosewise-import = { path = "crates/nosewise-import" }
+nosewise-pkg = { path = "crates/nosewise-pkg" }
 anyhow = "1"
 candle-core = "0.11.1"
 candle-nn = "0.11.1"

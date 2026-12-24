@@ -1,4 +1,4 @@
-format = "capdb-package/1"
+format = "nosewise-package/1"
 name = "demo/water"
 version = "0.1.0"
 license = "MIT OR Apache-2.0"

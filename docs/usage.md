@@ -1,6 +1,6 @@
-# Using `capdb`
+# Using `nosewise`
 
-There are no packages yet, so build it from source. Everything runs on your machine, and only `capdb model fetch` uses the network.
+There are no packages yet, so build it from source. Everything runs on your machine, and only `nosewise model fetch` uses the network.
 
 ## Install
 
@@ -9,23 +9,23 @@ You need Rust (rustup reads the version from `rust-toolchain.toml`) and a C++ co
 ```sh
 git clone https://github.com/PSCatLabs/nosewise
 cd nosewise
-cargo install --locked --path crates/capdb
-cargo install --locked --path crates/capdb-import     # for Markdown and Agent Skills
-capdb model fetch                                     # 134 MB, checked against pinned hashes
+cargo install --locked --path crates/nosewise
+cargo install --locked --path crates/nosewise-import     # for Markdown and Agent Skills
+nosewise model fetch                                     # 134 MB, checked against pinned hashes
 ```
 
 ## Import and search
 
-Importers turn a source into a [collection file](collection-format.md), and `capdb import` adds that file to the catalog. This uses the Rust API guidelines from the repository's test data:
+Importers turn a source into a [collection file](collection-format.md), and `nosewise import` adds that file to the catalog. This uses the Rust API guidelines from the repository's test data:
 
 ```sh
-capdb-import markdown fixtures/rust-api-guidelines/src --id rust-api-guidelines \
+nosewise-import markdown fixtures/rust-api-guidelines/src --id rust-api-guidelines \
   --title "Rust API Guidelines" -o guidelines.jsonl
-capdb import guidelines.jsonl
-capdb search what should I call a method that converts a value
-capdb describe rust-api-guidelines:naming
-capdb get rust-api-guidelines:naming naming.md --lines 1-40
-capdb doctor
+nosewise import guidelines.jsonl
+nosewise search what should I call a method that converts a value
+nosewise describe rust-api-guidelines:naming
+nosewise get rust-api-guidelines:naming naming.md --lines 1-40
+nosewise doctor
 ```
 
 | Command | What it does |
@@ -40,7 +40,7 @@ capdb doctor
 | `serve` | The MCP server on stdin and stdout |
 
 - `--json` on a reading command prints the full answer. For `search`, `describe` and `get` it is the same as the MCP tools return.
-- The catalog is in `--dir`, or `CAPDB_HOME`, or `capdb` in your data folder (`~/Library/Application Support`, `$XDG_DATA_HOME` or `~/.local/share`, `%LOCALAPPDATA%`). The model is in `--model-dir`, or `CAPDB_MODEL_DIR`, or inside the catalog's folder.
+- The catalog is in `--dir`, or `NOSEWISE_HOME`, or `nosewise` in your data folder (`~/Library/Application Support`, `$XDG_DATA_HOME` or `~/.local/share`, `%LOCALAPPDATA%`). The model is in `--model-dir`, or `NOSEWISE_MODEL_DIR`, or inside the catalog's folder.
 - A collection, kind or tag that does not exist is an error that lists some that do.
 - The first result is only the nearest one. Search cannot say that nothing fits.
 
@@ -57,7 +57,7 @@ An error goes to stderr as `error: <code>: <what to do>`.
 
 ## Use it from an agent
 
-`capdb serve` is an MCP server with three read-only tools:
+`nosewise serve` is an MCP server with three read-only tools:
 
 | Tool | Returns |
 |---|---|
@@ -65,23 +65,23 @@ An error goes to stderr as `error: <code>: <what to do>`.
 | `describe` | One resource: usage, version, licence, requirements, files, relations |
 | `get_content` | A file, or some lines of it |
 
-Nothing it finds is installed or run. To use a skill it found, copy the files yourself with `capdb get`.
+Nothing it finds is installed or run. To use a skill it found, copy the files yourself with `nosewise get`.
 
 **Claude Code**
 
 ```sh
-claude mcp add capdb -- capdb serve            # this project; --scope user for all
+claude mcp add nosewise -- nosewise serve            # this project; --scope user for all
 ```
 
-To allow the tools without a question each time, allow `mcp__capdb__search`, `mcp__capdb__describe` and `mcp__capdb__get_content`.
+To allow the tools without a question each time, allow `mcp__nosewise__search`, `mcp__nosewise__describe` and `mcp__nosewise__get_content`.
 
 **Codex**
 
 ```sh
-codex mcp add capdb -- capdb serve
+codex mcp add nosewise -- nosewise serve
 ```
 
-If the host does not find `capdb`, or your folders are not the default ones, give the full path of the program and add `--dir` and `--model-dir` after `serve`.
+If the host does not find `nosewise`, or your folders are not the default ones, give the full path of the program and add `--dir` and `--model-dir` after `serve`.
 
 A running server sees new imports at the next request. The collections it named at the start stay as they were until the host starts it again. If the catalog or the model is missing, the tools say so, and work once that is fixed, without a restart.
 
@@ -93,7 +93,7 @@ On macOS (Apple M4), 2026-12-23:
 
 - Claude Code 2.1.357 with a small model (Haiku), only these three tools allowed, and the server given with `--mcp-config` rather than `claude mcp add`. Three questions that did not name the server were answered from `search` and then the right lines or files of `get_content`. Two about a named resource were answered from `describe`. With the model missing, it reported the error and what to run.
 - Codex 0.180.0, one question, with `codex exec` and the server given by `-c mcp_servers...` rather than `codex mcp add`. It added other wordings by itself, then looked up the exact name it had found, read the source and answered correctly. We also read in its source how it handles schemas and results, and changed one schema because of it.
-- `capdb model fetch` into an empty folder (13 s here), then `import`, `search` and `doctor`, on macOS.
+- `nosewise model fetch` into an empty folder (13 s here), then `import`, `search` and `doctor`, on macOS.
 - Linux and Windows were not tried by hand.
 
 ### What it costs in context
@@ -128,4 +128,4 @@ Release build, Apple M4, 1,124 records in three collections (PSCat 0.8.0, the Ru
 
 Two other wordings make a search about 2.8 times as long: 341 against 939 ms in the median of 39 queries, on the same machine under so much load that only the ratio means anything.
 
-One `capdb search` from the shell takes about 0.14 s and 330 MB of memory. Importing all three took 63 s and 1.3 GB. Importing one again without changes took 0.25 s.
+One `nosewise search` from the shell takes about 0.14 s and 330 MB of memory. Importing all three took 63 s and 1.3 GB. Importing one again without changes took 0.25 s.

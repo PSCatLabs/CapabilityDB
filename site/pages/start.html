@@ -8,8 +8,8 @@ description: Build the tool from source, import a collection, search it, and con
 <h2 id="build">Build</h2>
 <aside class="note"><p>Source: {{src|docs/usage.md}}. Only <code>model fetch</code> uses the network once the programs are
 built.</p></aside>
-<pre class="term" tabindex="0"><span class="cmd">git clone https://github.com/PSCatLabs/{{name}}</span>
-<span class="cmd">cd {{name}}</span>
+<pre class="term" tabindex="0"><span class="cmd">git clone https://github.com/PSCatLabs/{{cmd}}</span>
+<span class="cmd">cd {{cmd}}</span>
 <span class="cmd">cargo install --locked --path crates/{{cmd}}</span>
 <span class="cmd">cargo install --locked --path crates/{{cmd}}-import</span>
 <span class="cmd">{{cmd}} model fetch</span></pre>
